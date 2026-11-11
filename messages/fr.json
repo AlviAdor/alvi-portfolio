@@ -45,14 +45,12 @@
     "modeDefenseDesc": "Matrice de défense contre les menaces",
     "hint": "bouger · cliquer · défiler"
   },
-  "reel": {
-    "label": "Les preuves, en accéléré",
-    "play": "Lecture",
-    "pause": "Pause",
-    "replay": "Rejouer",
-    "shot": "Plan {n} sur {total} : {title}",
+  "proof": {
+    "label": "Les preuves, à votre rythme",
+    "chapter": "Chapitre {n} sur {total} : {title}",
     "openCase": "Ouvrir l'étude de cas : {title}",
     "cta": "Voir les projets",
+    "hint": "Faites défiler pour les parcourir",
     "hookA": "Affirmer, c'est facile.",
     "hookB": "Voici les preuves.",
     "claims": {

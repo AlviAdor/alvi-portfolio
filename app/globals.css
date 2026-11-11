@@ -22,7 +22,7 @@
   --font-display: var(--font-grotesk), var(--font-noto-jp), var(--font-noto-bn), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), var(--font-noto-jp), var(--font-noto-bn), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --text-mega: clamp(2.75rem, 7.2vw, 6.5rem);
+  --text-mega: clamp(2.4rem, 7.2vw, 6.5rem);
   --text-mega--line-height: 0.92;
   --text-mega--letter-spacing: -0.045em;
 
@@ -256,16 +256,16 @@
     to { background-position: 420px 210px, -380px 190px, 520px -260px, 300px 300px, -460px 230px, 350px -175px, 610px 305px, -280px 140px, 0 0, 0 0; }
   }
 
-  /* ── evidence reel ─────────────────────────────────────────────────────────
+  /* ── proof sequence ─────────────────────────────────────────────────────────
      Type is sized against the stage (cqw), not the viewport, so a frame reads
      the same on a phone and on a wall display. */
-  .reel-claim {
+  .proof-claim {
     font-size: clamp(1.9rem, 8.6cqw, 6.75rem);
     font-weight: 600;
     line-height: 0.96;
     letter-spacing: -0.045em;
   }
-  .reel-figure {
+  .proof-figure {
     margin-top: 1.4cqw;
     font-size: clamp(3.75rem, 16cqw, 12.5rem);
     font-weight: 600;
@@ -274,12 +274,12 @@
     font-variant-numeric: tabular-nums;
   }
   /* long figures (AES-256) hold one line at a smaller size */
-  .reel-figure[data-long] {
+  .proof-figure[data-long] {
     font-size: clamp(3rem, 11.4cqw, 9rem);
     white-space: nowrap;
   }
   /* lines quoted from the artefact: live text, so they stay sharp at any pixel density */
-  .reel-readout {
+  .proof-readout {
     margin: 0;
     padding-inline: 1.2cqw;
     border-inline-start: 1px solid var(--color-neon);
@@ -289,11 +289,11 @@
     color: var(--color-ink);
     white-space: pre;
   }
-  .reel-readout.text-right {
+  .proof-readout.text-right {
     border-inline-start: 0;
     border-inline-end: 1px solid var(--color-neon);
   }
-  .reel-line {
+  .proof-line {
     margin-top: 1.6cqw;
     font-size: clamp(0.95rem, 2.2cqw, 1.7rem);
     line-height: 1.2;
@@ -301,14 +301,14 @@
     text-wrap: balance;
   }
   /* Japanese has no spaces to break on: break between phrases where the browser can */
-  html:lang(ja) .reel-claim, html:lang(ja) .reel-line { word-break: auto-phrase; }
-  html:lang(ja) .reel-claim { line-height: 1.14; }
-  html:lang(bn) .reel-claim { line-height: 1.28; }
-  html:lang(ja) .reel-line, html:lang(bn) .reel-line { line-height: 1.4; }
+  html:lang(ja) .proof-claim, html:lang(ja) .proof-line { word-break: auto-phrase; }
+  html:lang(ja) .proof-claim { line-height: 1.14; }
+  html:lang(bn) .proof-claim { line-height: 1.28; }
+  html:lang(ja) .proof-line, html:lang(bn) .proof-line { line-height: 1.4; }
 
   /* each word sits behind its own mask and is slammed up through it; the
      padding keeps tall glyphs and tight tracking from being clipped */
-  .reel-mask {
+  .proof-mask {
     display: inline-block;
     overflow: hidden;
     vertical-align: bottom;
@@ -316,18 +316,33 @@
     margin: -0.14em -0.06em;
   }
 
-  /* a beat is off until the timeline (or, without motion, the active index) turns it on */
-  .reel-shot { visibility: hidden; opacity: 0; }
-  [data-reel-still] .reel-shot[data-active="true"] { visibility: visible; opacity: 1; }
-  .reel-fill { transform: scaleX(0); }
-  [data-reel-still] li[data-state="done"] .reel-fill,
-  [data-reel-still] li[data-state="active"] .reel-fill { transform: scaleX(1); }
+  /* The track is as long as the sequence's scroll; the stage pins inside it. Without
+     motion it collapses to a normal block and the stage scrolls past like anything else. */
+  .proof-track { height: var(--track); }
+  [data-proof-still] .proof-track { height: auto; }
+  /* the stage is as large as the viewport allows, keeping its aspect */
+  .proof-frame { width: min(100%, calc((100svh - 12.5rem) * 2 / 3)); margin-inline: auto; }
+  .proof-stage { width: 100%; aspect-ratio: 2 / 3; }
+  @media (min-width: 48rem) {
+    .proof-frame { width: min(100%, calc((100svh - 10.5rem) * 16 / 9), 80rem); }
+    .proof-stage { aspect-ratio: 16 / 9; }
+  }
+  [data-proof-still] .proof-frame { width: min(100%, 80rem); }
+  .proof-nudge { animation: proof-nudge 1.6s var(--ease-snap) infinite; }
+  @keyframes proof-nudge { 50% { transform: translateY(0.3em); } }
+
+  /* a chapter is off until the timeline (or, without motion, the active index) turns it on */
+  .proof-shot { visibility: hidden; opacity: 0; }
+  [data-proof-still] .proof-shot[data-active="true"] { visibility: visible; opacity: 1; }
+  .proof-fill { transform: scaleX(0); }
+  [data-proof-still] li[data-state="done"] .proof-fill,
+  [data-proof-still] li[data-state="active"] .proof-fill { transform: scaleX(1); }
 
   /* The artefact plate is a size container, so the image box is computed in
      CSS (cover or contain around a focus point) and the punch-in can be aimed
      at an exact point of the image whatever the crop. */
-  .reel-plate { container-type: size; }
-  .reel-canvas {
+  .proof-plate { container-type: size; }
+  .proof-canvas {
     --cw: max(100cqw, calc(100cqh * var(--ar)));
     position: absolute;
     width: var(--cw);
@@ -337,15 +352,15 @@
     transform-origin: var(--ox) var(--oy);
     will-change: transform;
   }
-  .reel-canvas[data-fit="contain"] { --cw: min(100cqw, calc(100cqh * var(--ar))); }
+  .proof-canvas[data-fit="contain"] { --cw: min(100cqw, calc(100cqh * var(--ar))); }
   /* without motion the artefact simply sits at the crop the cut would have settled on */
-  [data-reel-still] .reel-canvas { transform: scale(var(--rest)); }
-  [data-reel-still] .reel-ring { scale: calc(1 / var(--rest)); }
+  [data-proof-still] .proof-canvas { transform: scale(var(--rest)); }
+  [data-proof-still] .proof-ring { scale: calc(1 / var(--rest)); }
   /* light-background plots are redrawn dark, so a cut never flashes white */
-  .reel-plot { filter: invert(1) hue-rotate(180deg); }
+  .proof-plot { filter: invert(1) hue-rotate(180deg); }
 
   /* marks the detail the figure was read from */
-  .reel-ring {
+  .proof-ring {
     position: absolute;
     width: clamp(1.75rem, 6cqw, 3.5rem);
     aspect-ratio: 1;
@@ -354,7 +369,7 @@
     border-radius: 999px;
     box-shadow: 0 0 0 1px rgb(6 8 13 / 0.6), 0 0 22px rgb(0 240 255 / 0.55);
   }
-  .reel-ring::after {
+  .proof-ring::after {
     content: "";
     position: absolute;
     inset: 42%;
@@ -363,16 +378,16 @@
   }
 
   /* neutral scrim where the figure overlaps the artefact */
-  .reel-scrim { background: linear-gradient(to top, var(--color-abyss), transparent 26%); }
+  .proof-scrim { background: linear-gradient(to top, var(--color-abyss), transparent 26%); }
   @media (min-width: 48rem) {
-    .reel-scrim[data-side="right"] { background: linear-gradient(to right, var(--color-abyss), rgb(6 8 13 / 0.45) 12%, transparent 30%); }
-    .reel-scrim[data-side="left"] { background: linear-gradient(to left, var(--color-abyss), rgb(6 8 13 / 0.45) 12%, transparent 30%); }
-    .reel-scrim[data-side="top"] { background: linear-gradient(to top, var(--color-abyss), transparent 22%); }
-    .reel-scrim[data-side="tall"] { background: none; }
+    .proof-scrim[data-side="right"] { background: linear-gradient(to right, var(--color-abyss), rgb(6 8 13 / 0.45) 12%, transparent 30%); }
+    .proof-scrim[data-side="left"] { background: linear-gradient(to left, var(--color-abyss), rgb(6 8 13 / 0.45) 12%, transparent 30%); }
+    .proof-scrim[data-side="top"] { background: linear-gradient(to top, var(--color-abyss), transparent 22%); }
+    .proof-scrim[data-side="tall"] { background: none; }
   }
 
   /* the light that crosses the stage on every cut (a line, never a full-frame flash) */
-  .reel-sweep {
+  .proof-sweep {
     position: absolute;
     inset: 0;
     visibility: hidden;
@@ -382,7 +397,7 @@
   }
 
   /* the six endonyms share one grid cell and hard-cut through it */
-  .reel-langs {
+  .proof-langs {
     display: grid;
     font-size: clamp(2.5rem, 10.5cqw, 8rem);
     font-weight: 600;
@@ -390,7 +405,7 @@
     letter-spacing: -0.04em;
     color: var(--color-neon);
   }
-  .reel-langs > span {
+  .proof-langs > span {
     grid-area: 1 / 1;
     justify-self: center;
     visibility: hidden;
@@ -398,9 +413,9 @@
     white-space: nowrap;
   }
   @media (min-width: 48rem) {
-    .reel-langs > span { justify-self: end; }
+    .proof-langs > span { justify-self: end; }
   }
-  [data-reel-still] .reel-langs {
+  [data-proof-still] .proof-langs {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -408,7 +423,7 @@
     padding-inline: 6cqw;
     font-size: clamp(1.25rem, 4.4cqw, 3rem);
   }
-  [data-reel-still] .reel-langs > span { visibility: visible; opacity: 1; }
+  [data-proof-still] .proof-langs > span { visibility: visible; opacity: 1; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

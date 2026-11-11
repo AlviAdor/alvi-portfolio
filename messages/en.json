@@ -45,14 +45,12 @@
     "modeDefenseDesc": "Threat-defense matrix",
     "hint": "move · click · scroll"
   },
-  "reel": {
-    "label": "The proof, at speed",
-    "play": "Play",
-    "pause": "Pause",
-    "replay": "Replay",
-    "shot": "Shot {n} of {total}: {title}",
+  "proof": {
+    "label": "The proof, at your speed",
+    "chapter": "Chapter {n} of {total}: {title}",
     "openCase": "Open the case study: {title}",
     "cta": "See the builds",
+    "hint": "Scroll to fly through it",
     "hookA": "Claims are cheap.",
     "hookB": "Here's the proof.",
     "claims": {

@@ -45,14 +45,12 @@
     "modeDefenseDesc": "Matriz de defensa ante amenazas",
     "hint": "mueve · clic · desplaza"
   },
-  "reel": {
-    "label": "Las pruebas, a toda velocidad",
-    "play": "Reproducir",
-    "pause": "Pausar",
-    "replay": "Repetir",
-    "shot": "Toma {n} de {total}: {title}",
+  "proof": {
+    "label": "Las pruebas, a tu ritmo",
+    "chapter": "Capítulo {n} de {total}: {title}",
     "openCase": "Abrir el caso de estudio: {title}",
     "cta": "Ver los proyectos",
+    "hint": "Desplázate para recorrerlas",
     "hookA": "Afirmar es fácil.",
     "hookB": "Aquí están las pruebas.",
     "claims": {
