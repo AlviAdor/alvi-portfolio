@@ -100,9 +100,9 @@ await check("security.txt is served and not expired", async () => {
   assert(Number.isFinite(expires) && expires > Date.now(), "Expires is missing or in the past: redeploy");
   return `expires ${new Date(expires).toISOString().slice(0, 10)}`;
 });
-await check("home page carries the evidence reel", async () => {
+await check("home page carries the proof sequence", async () => {
   const html = await (await get("/")).text();
-  assert(html.includes('id="reel"'), "no #reel section in the HTML");
+  assert(html.includes('id="proof"'), "no #proof section in the HTML");
 });
 
 // ── APIs ───────────────────────────────────────────────────────────────────

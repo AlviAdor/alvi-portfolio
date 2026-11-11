@@ -45,14 +45,12 @@
     "modeDefenseDesc": "Bedrohungsabwehr-Matrix",
     "hint": "bewegen · klicken · scrollen"
   },
-  "reel": {
-    "label": "Die Belege im Schnelldurchlauf",
-    "play": "Abspielen",
-    "pause": "Pausieren",
-    "replay": "Wiederholen",
-    "shot": "Szene {n} von {total}: {title}",
+  "proof": {
+    "label": "Die Belege in deinem Tempo",
+    "chapter": "Kapitel {n} von {total}: {title}",
     "openCase": "Fallstudie öffnen: {title}",
     "cta": "Projekte ansehen",
+    "hint": "Scrollen, um hindurchzufliegen",
     "hookA": "Behaupten ist leicht.",
     "hookB": "Hier sind die Belege.",
     "claims": {

@@ -260,7 +260,10 @@ function GraphScene({ hovered, onHover, labelLayer }: SceneProps) {
       // auto-fit: scale the whole graph so its widest node stays inside the frame
       let extent = 0;
       for (let i = 0; i < N; i++) extent = Math.max(extent, Math.hypot(pos[i * 3]!, pos[i * 3 + 1]!, pos[i * 3 + 2]!));
-      const fit = Math.min(1.15, FIT_RADIUS / Math.max(extent, 1e-3));
+      // a portrait canvas (phones) is narrower than it is tall: fit the width, and leave room for labels
+      const { width, height } = state.size;
+      const radius = width < height ? FIT_RADIUS * (width / height) * 0.78 : FIT_RADIUS;
+      const fit = Math.min(1.15, radius / Math.max(extent, 1e-3));
       g.scale.setScalar(THREE.MathUtils.damp(g.scale.x, fit, 3, dt));
       g.rotation.y += dt * (focus === null ? 0.12 : 0.03);
       g.rotation.x = THREE.MathUtils.damp(g.rotation.x, pointer.current.y * 0.25, 2, dt);

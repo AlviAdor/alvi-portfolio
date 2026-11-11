@@ -23,9 +23,10 @@ function contentSecurityPolicy(nonce: string, dev: boolean): string {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval' https:${dev ? " 'unsafe-eval'" : ""}`,
     // Stylesheets and <style> elements must be same-origin or carry the nonce; only style
     // attributes (React `style` props, canvas sizing) may be inline. `style-src` itself is
-    // the fallback for browsers that predate the -elem / -attr split.
+    // the fallback for browsers that predate the -elem / -attr split. The dev server injects
+    // un-nonced <style> tags for hot reload, so development allows them; production never does.
     "style-src 'self' 'unsafe-inline'",
-    `style-src-elem 'self' 'nonce-${nonce}'`,
+    `style-src-elem 'self' ${dev ? "'unsafe-inline'" : `'nonce-${nonce}'`}`,
     "style-src-attr 'unsafe-inline'",
     "img-src 'self' data: blob: https://avatars.githubusercontent.com",
     "font-src 'self'",

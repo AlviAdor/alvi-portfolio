@@ -81,7 +81,9 @@ export default function Roadmap() {
             ))}
           </div>
 
-          <svg viewBox={`0 0 ${VB.w} ${VB.h}`} role="group" aria-labelledby={titleId} className="w-full" style={{ minHeight: 320 }} onPointerLeave={() => setActive(null)}>
+          {/* below sm the graph keeps a legible size and pans sideways instead of shrinking to dots */}
+          <div className="overflow-x-auto overscroll-x-contain" data-lenis-prevent-horizontal>
+          <svg viewBox={`0 0 ${VB.w} ${VB.h}`} role="group" aria-labelledby={titleId} className="w-full min-w-[720px] sm:min-w-0" style={{ minHeight: 320 }} onPointerLeave={() => setActive(null)}>
             <title id={titleId}>{t("eyebrow")}</title>
             <defs>
               <filter id="rm-glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -156,6 +158,7 @@ export default function Roadmap() {
               );
             })}
           </svg>
+          </div>
 
           {/* legend */}
           <div className="flex flex-wrap gap-4 border-t border-line px-4 py-3 font-mono text-[10px] tracking-[0.16em] text-mute uppercase">

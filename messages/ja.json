@@ -45,14 +45,12 @@
     "modeDefenseDesc": "脅威防御マトリクス",
     "hint": "動かす · クリック · スクロール"
   },
-  "reel": {
-    "label": "証拠をハイスピードで",
-    "play": "再生",
-    "pause": "一時停止",
-    "replay": "もう一度再生",
-    "shot": "ショット {n} / {total}：{title}",
+  "proof": {
+    "label": "証拠を、あなたのペースで",
+    "chapter": "チャプター {n} / {total}：{title}",
     "openCase": "ケーススタディを開く：{title}",
     "cta": "制作物を見る",
+    "hint": "スクロールして進む",
     "hookA": "主張するのは簡単。",
     "hookB": "これが証拠です。",
     "claims": {
