@@ -36,6 +36,7 @@ function headers(): HeadersInit {
 
 async function gh<T>(path: string): Promise<T> {
   const res = await fetch(`${API}${path}`, {
+    signal: AbortSignal.timeout(8_000),
     headers: headers(),
     next: { revalidate: REVALIDATE_SECONDS, tags: ["github"] },
   });

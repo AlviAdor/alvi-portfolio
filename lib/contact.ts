@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 import { z } from "zod";
 import { issueFormToken, verifyFormToken } from "./security/form-token";
-import { rateLimit } from "./security/rate-limit";
+import { rateLimit, upstashConfigured } from "./security/rate-limit";
 import { escapeHtml, sanitizeText } from "./security/sanitize";
 import { relayConfigured } from "./relay";
 import { verifyTurnstile } from "./security/turnstile";
@@ -56,6 +56,16 @@ export async function submitContact(input: ContactSubmission): Promise<ContactRe
   const verdict = await verifyFormToken(typeof input.formToken === "string" ? input.formToken : null);
   if (verdict !== "ok" && verdict !== "disabled") return fail(verdict === "expired" ? "token-expired" : "token-invalid");
 
+  // Cheap length check before the HTML parser runs, so oversized fields cost no parsing.
+  // (Generous: markup that sanitising will strip still counts here.)
+  const rawLimits = { name: 400, email: 400, company: 600, message: 12_000 } as const;
+  for (const field of Object.keys(rawLimits) as (keyof typeof rawLimits)[]) {
+    const value = input.fields[field];
+    if (typeof value === "string" && value.length > rawLimits[field]) {
+      return fail("invalid", { [field]: field === "email" ? "email.invalid" : `${field}.long` });
+    }
+  }
+
   const cleaned = {
     name: sanitizeText(input.fields.name),
     email: sanitizeText(input.fields.email).toLowerCase(),
@@ -78,6 +88,12 @@ export async function submitContact(input: ContactSubmission): Promise<ContactRe
   // checked before the send quota, so a misconfigured relay never burns a visitor's allowance
   if (!relayConfigured()) {
     console.error("[contact] RESEND_API_KEY is missing or still the .env.example placeholder");
+    return fail("not-configured");
+  }
+  // Without a shared store the send quota (and single-use tokens) live per serverless instance and
+  // reset on every cold start, so the 3-per-10-minutes cap would really be 3 × instances. Fail closed.
+  if (!upstashConfigured()) {
+    console.error("[contact] mail relay refused: set UPSTASH_REDIS_REST_URL/TOKEN so the send quota is shared");
     return fail("not-configured");
   }
 

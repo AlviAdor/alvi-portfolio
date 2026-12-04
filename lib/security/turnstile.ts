@@ -7,7 +7,20 @@
 
 const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
-export const turnstileEnabled = (): boolean => Boolean(process.env.TURNSTILE_SECRET_KEY && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+/** Cloudflare's public test secrets (always pass, always fail, token already spent). */
+const TEST_SECRET = /^[123]x0{33}AA$/;
+const production = () => (process.env.VERCEL_ENV ?? process.env.NODE_ENV) === "production";
+
+/**
+ * On only with both keys, and never with a public test secret in production: those
+ * accept every token, so the bot check would pass everything while reporting itself on.
+ */
+export const turnstileEnabled = (): boolean => {
+  const secret = process.env.TURNSTILE_SECRET_KEY ?? "";
+  if (!secret || !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) return false;
+  if (TEST_SECRET.test(secret) && production()) return false;
+  return true;
+};
 
 interface SiteverifyResponse {
   success: boolean;
