@@ -138,6 +138,10 @@
         "title": "Application sécurisée à connaissance nulle",
         "detail": "Une boîte de réception et un chat chiffrés de bout en bout, pour étayer les affirmations de sécurité."
       },
+      "c2-paper": {
+        "title": "Article sur le beaconing C2",
+        "detail": "Un banc d'essai de la détection du beaconing C2, stratifié par intervalle. Accepté à ICCIT 2026 pour une présentation orale."
+      },
       "cnn": {
         "title": "CNN à partir de zéro",
         "detail": "Un réseau convolutif entraîné à plus de 98 % de validation sans squelette préentraîné."

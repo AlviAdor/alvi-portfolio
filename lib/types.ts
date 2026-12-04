@@ -121,7 +121,8 @@ export interface GitHubData {
   error: string | null;
 }
 
-export type PaperStatus = "published" | "preprint" | "in-progress";
+/** "accepted": accepted at a peer-reviewed venue, not yet in its proceedings. */
+export type PaperStatus = "published" | "accepted" | "preprint" | "in-progress";
 
 export interface Paper {
   id: string;
@@ -129,6 +130,8 @@ export interface Paper {
   authors: string[];
   year: number | null;
   venue: string;
+  /** Shown after the venue and kept in the BibTeX note, e.g. how an accepted paper will be presented. */
+  note?: string | null;
   status: PaperStatus;
   summary: string;
   tags: string[];

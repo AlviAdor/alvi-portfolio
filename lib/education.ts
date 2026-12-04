@@ -39,8 +39,9 @@ export const eduNodes: EduNode[] = [
 
   { id: "major-sec", kind: "education", lane: "security", col: 4, tag: "t:major", earned: true, to: ["ethical-hacker", "assessment", "secure-auth"] },
   { id: "ethical-hacker", kind: "credential", lane: "security", col: 7, tag: "Cisco · 2026", earned: true, to: ["goal-security-plus"], href: "https://www.netacad.com/" },
-  { id: "assessment", kind: "research", lane: "security", col: 5, tag: "t:labWriteup", earned: true, to: ["goal-thm"] },
+  { id: "assessment", kind: "research", lane: "security", col: 5, tag: "t:labWriteup", earned: true, to: ["goal-thm", "c2-paper"] },
   { id: "secure-auth", kind: "research", lane: "security", col: 6, tag: "t:e2eApp", earned: true, to: ["goal-thm"] },
+  { id: "c2-paper", kind: "research", lane: "security", col: 8, tag: "ICCIT 2026", earned: true, to: [] },
 
   { id: "minor-ml", kind: "education", lane: "ai", col: 4, tag: "t:minor", earned: true, to: ["cnn", "fer-paper"] },
   { id: "cnn", kind: "research", lane: "ai", col: 5, tag: "98%+", earned: true, to: ["fer-paper", "oct"] },

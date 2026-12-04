@@ -239,8 +239,9 @@ export const curatedResearch: Omit<Paper, "bibtex" | "citations" | "source">[] =
     title: "Catching the Quiet Signal: An Interval-Stratified Benchmark of C2 Beaconing Detection",
     authors: ["Md. Faizal Alvi Sarker"],
     year: 2026,
-    venue: "Undergraduate thesis (in progress)",
-    status: "in-progress",
+    venue: "ICCIT 2026",
+    note: "Accepted for oral presentation",
+    status: "accepted",
     summary:
       "Benchmarks Suricata signatures against Random Forest, kNN and histogram gradient boosting on IoT-23, CTU-13 and a synthetic corpus with known beacon interval and jitter. Results are stratified by beacon interval to show where detectors degrade as command-and-control traffic gets slower and quieter.",
     tags: ["Network security", "C2 beaconing", "Gradient boosting", "IoT-23"],
