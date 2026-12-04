@@ -23,8 +23,15 @@ const OPENALEX = "https://api.openalex.org/works";
 const normDoi = (doi: string | null | undefined) =>
   doi ? doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").trim().toLowerCase() : null;
 
+/** Outbound requests give up after this long, so a slow upstream can't hold a function open. */
+const TIMEOUT_MS = 8_000;
+/** A DOI as registered: "10.", a registrant code, "/", a suffix of safe characters. */
+const DOI_SYNTAX = /^10\.\d{4,9}\/[-._;()/:a-z0-9]+$/i;
+const MAX_BIBTEX_BYTES = 16_000;
+
 async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url, {
+    signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: { Accept: "application/json", "User-Agent": `${site.github.user}-portfolio` },
     next: { revalidate: REVALIDATE_SECONDS, tags: ["research"] },
   });
@@ -50,16 +57,25 @@ async function fetchOpenAlex(): Promise<OpenAlexWork[]> {
   return body.results;
 }
 
+/**
+ * Canonical BibTeX by DOI content negotiation. The DOI comes from third-party
+ * records, so it must look like a DOI before it becomes part of a URL (no
+ * "?", "#" or "%" to reshape the request), and the answer is time- and
+ * size-bounded.
+ */
 async function fetchBibtex(doi: string): Promise<string | null> {
+  if (!DOI_SYNTAX.test(doi) || doi.includes("..")) return null;
   try {
-    const res = await fetch(`https://doi.org/${doi}`, {
+    const res = await fetch(`https://doi.org/${encodeURI(doi)}`, {
+      signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: { Accept: "application/x-bibtex; charset=utf-8" },
       redirect: "follow",
       next: { revalidate: 60 * 60 * 24 * 7, tags: ["research"] },
     });
     if (!res.ok) return null;
+    if (Number(res.headers.get("content-length") ?? "0") > MAX_BIBTEX_BYTES) return null;
     const text = (await res.text()).trim();
-    return text.startsWith("@") ? text : null;
+    return text.startsWith("@") && text.length <= MAX_BIBTEX_BYTES ? text : null;
   } catch {
     return null;
   }
@@ -81,8 +97,8 @@ function buildBibtex(p: Pick<Paper, "authors" | "year" | "title" | "venue" | "do
     ["author", `{${p.authors.map(escapeBib).join(" and ")}}`],
     ["year", p.year ? String(p.year) : null],
     [p.status === "in-progress" ? "note" : "howpublished", `{${escapeBib(p.venue)}}`],
-    ["doi", p.doi ? `{${p.doi}}` : null],
-    ["url", p.url ? `{${p.url}}` : null],
+    ["doi", p.doi ? `{${escapeBib(p.doi)}}` : null],
+    ["url", p.url ? `{${escapeBib(p.url)}}` : null],
   ];
   const body = fields
     .filter((f): f is [string, string] => f[1] !== null)

@@ -26,7 +26,24 @@ export function clientIp(headers: Headers): string {
   } else if (process.env.TRUST_PROXY_HEADERS === "1") {
     ip = first(headers.get("x-real-ip")) ?? first(headers.get("x-forwarded-for"));
   }
-  return ip ?? "0.0.0.0";
+  return ip ? limitKeyFor(ip) : "0.0.0.0";
+}
+
+/**
+ * IPv4 addresses are used as they are. An IPv6 host is usually given a whole
+ * /64 (2^64 addresses), so keying on the full address would hand anyone with
+ * a cheap server a fresh bucket per request: IPv6 is keyed on its /64.
+ */
+function limitKeyFor(ip: string): string {
+  if (!ip.includes(":")) return ip;
+  const v4mapped = ip.match(/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i);
+  if (v4mapped?.[1]) return v4mapped[1];
+  const [head = "", tail] = ip.toLowerCase().split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  // expand "::" so the first four groups are the real network prefix
+  const groups = tail === undefined ? left : [...left, ...Array<string>(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];
+  return `${groups.slice(0, 4).map((g) => g || "0").join(":")}::/64`;
 }
 
 /**

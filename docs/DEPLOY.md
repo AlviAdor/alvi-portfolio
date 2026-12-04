@@ -83,6 +83,8 @@ anywhere else.
 3. Note for Phase 4: the **Site Key** and the **Secret Key**.
 
 ### 3.3 Upstash Redis (rate limiting)
+Required before mail can go out: without a shared store the send quota would reset on
+every serverless cold start, so the contact form refuses to send until these are set.
 1. https://console.upstash.com → sign up → Create Database (Redis), type
    Regional, region close to Vercel's default (e.g. `us-east-1`), free plan.
 2. Open the database → **REST API** section.
@@ -172,6 +174,9 @@ first-come.
 
 Do not use js.org instead: its rules exclude personal portfolios.
 
+Keep the record **DNS-only** (never proxied through Cloudflare): behind a proxy every visitor arrives
+from the proxy's address, and they would all share one rate-limit bucket.
+
 ---
 
 ## Phase 6: Bug check on the live site
@@ -228,7 +233,7 @@ Never include keys or tokens in the report.
 | Smoke test: "nonce repeated across requests" | Pages served statically | Confirm `export const dynamic = "force-dynamic"` is still in `app/[locale]/layout.tsx`; redeploy |
 | "production: all protections switched on" fails | A Phase 4 variable is missing or wrong | Compare the names against the table exactly; redeploy after editing |
 | Contact shows "The bot check didn't pass" | Hostname not on the Turnstile widget | Add the current hostname in Cloudflare Turnstile (3.2) |
-| Contact shows "The mail relay isn't configured yet" | `RESEND_API_KEY` missing, or still the `re_xxxx` placeholder | Set the real key; redeploy |
+| Contact shows "The mail relay isn't configured yet" | `RESEND_API_KEY` missing or still the `re_xxxx` placeholder, **or** Upstash (3.3) not set: mail is refused without a shared rate-limit store | Set the missing keys; redeploy |
 | Email not delivered, no error shown | `CONTACT_TO_EMAIL` isn't the Resend account's email | Without a verified domain, Resend only delivers to the account owner |
 | `/api/github` returns 502 | GitHub rate limit (60/hour without a token) | Add `GITHUB_TOKEN`; it recovers within the hour regardless |
 | Vercel domain stuck on "Invalid configuration" | is-a.dev PR not merged yet, or wrong record | Wait for the merge; re-check 5.2 vs the JSON you submitted |

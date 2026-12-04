@@ -16,7 +16,7 @@ const RULES: Record<Bucket, { tokens: number; refillPerMinute: number; windowMs:
   api: { tokens: 10, refillPerMinute: 10, windowMs: 60_000 },
   /** 10 contact attempts (token fetches + submits) / minute / IP. */
   contact: { tokens: 10, refillPerMinute: 10, windowMs: 60_000 },
-  /** 3 delivered emails / 10 minutes / IP. Counted only when a message actually goes out. */
+  /** 3 emails / 10 minutes / IP. Counted once a submission has passed every check, just before it is sent. */
   send: { tokens: 3, refillPerMinute: 0.3, windowMs: 600_000 },
 };
 
@@ -90,7 +90,9 @@ export async function rateLimit(bucket: Bucket, ip: string): Promise<RateResult>
   if (limiter) {
     try {
       const r = await limiter.limit(key);
-      return { success: r.success, limit: r.limit, remaining: r.remaining, reset: r.reset, backend: "upstash" };
+      // @upstash/ratelimit answers "success" when Redis does not reply in time; don't let a slow store wave requests through
+      if (r.reason !== "timeout") return { success: r.success, limit: r.limit, remaining: r.remaining, reset: r.reset, backend: "upstash" };
+      console.error("[rate-limit] upstash timed out, falling back to memory");
     } catch (err) {
       console.error("[rate-limit] upstash unavailable, falling back to memory", err);
     }
@@ -123,8 +125,12 @@ export async function claimOnce(key: string, ttlSeconds: number): Promise<boolea
   const now = Date.now();
   for (const [k, exp] of usedMemory) if (exp < now) usedMemory.delete(k);
   if (usedMemory.has(key)) return false;
-  // bounded: tokens are issued under a rate limit, but the store must not grow without end either
-  if (usedMemory.size >= MEMORY_KEYS) return false;
+  // bounded: when full, forget the oldest claims (all share one TTL, so Map order is expiry order)
+  // rather than refusing every new token, which would let a flood of claims lock real visitors out
+  for (const stale of usedMemory.keys()) {
+    if (usedMemory.size < MEMORY_KEYS) break;
+    usedMemory.delete(stale);
+  }
   usedMemory.set(key, now + ttlSeconds * 1000);
   return true;
 }
