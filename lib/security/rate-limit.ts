@@ -55,6 +55,7 @@ function upstash(bucket: Bucket): Ratelimit | null {
 
 // in-memory token bucket fallback
 const memory = new Map<string, { tokens: number; at: number }>();
+const MEMORY_KEYS = 10_000;
 function memoryLimit(bucket: Bucket, key: string): RateResult {
   const rule = RULES[bucket];
   const now = Date.now();
@@ -65,8 +66,14 @@ function memoryLimit(bucket: Bucket, key: string): RateResult {
   state.at = now;
   const success = state.tokens >= 1;
   if (success) state.tokens -= 1;
+  // re-insert so Map order tracks recency, then evict the least recently seen keys.
+  // (Clearing the whole map here would let anyone with enough addresses reset everyone's limits.)
+  memory.delete(id);
   memory.set(id, state);
-  if (memory.size > 10_000) memory.clear();
+  if (memory.size > MEMORY_KEYS) for (const stale of memory.keys()) {
+    memory.delete(stale);
+    if (memory.size <= MEMORY_KEYS * 0.9) break;
+  }
   const msPerToken = rule.windowMs / rule.tokens;
   return {
     success,
@@ -116,6 +123,8 @@ export async function claimOnce(key: string, ttlSeconds: number): Promise<boolea
   const now = Date.now();
   for (const [k, exp] of usedMemory) if (exp < now) usedMemory.delete(k);
   if (usedMemory.has(key)) return false;
+  // bounded: tokens are issued under a rate limit, but the store must not grow without end either
+  if (usedMemory.size >= MEMORY_KEYS) return false;
   usedMemory.set(key, now + ttlSeconds * 1000);
   return true;
 }

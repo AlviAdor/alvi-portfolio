@@ -1,4 +1,5 @@
 import { curatedResearch, site } from "./site";
+import { safeHttpUrl } from "./security/request";
 import type { DataCiteRecord, DataCiteResponse, OpenAlexResponse, OpenAlexWork, Paper, ResearchData } from "./types";
 
 /*
@@ -129,7 +130,7 @@ export async function getResearchData(): Promise<ResearchData> {
     const existing = byDoi.get(key);
     if (existing) {
       existing.source = "datacite";
-      existing.url = existing.url ?? a.url;
+      existing.url = existing.url ?? safeHttpUrl(a.url);
       continue;
     }
     const description = a.descriptions?.find((d) => d.descriptionType === "Abstract")?.description;
@@ -143,7 +144,7 @@ export async function getResearchData(): Promise<ResearchData> {
       summary: description ? truncate(description, 420) : "",
       tags: [],
       doi: a.doi.toUpperCase().startsWith("10.") ? a.doi : key,
-      url: a.url,
+      url: safeHttpUrl(a.url),
       pdfUrl: null,
       citations: null,
       bibtex: "",
@@ -156,7 +157,7 @@ export async function getResearchData(): Promise<ResearchData> {
   // 3. OpenAlex – enrich with citations / OA PDF, add anything else indexed
   for (const w of openalex) {
     const key = normDoi(w.doi);
-    const pdf = w.best_oa_location?.pdf_url ?? w.primary_location?.pdf_url ?? null;
+    const pdf = safeHttpUrl(w.best_oa_location?.pdf_url ?? w.primary_location?.pdf_url);
     const existing = key ? byDoi.get(key) : undefined;
     if (existing) {
       existing.citations = w.cited_by_count;
@@ -175,7 +176,7 @@ export async function getResearchData(): Promise<ResearchData> {
       summary: truncate(abstractFrom(w.abstract_inverted_index) ?? "", 420),
       tags: [],
       doi: key,
-      url: w.primary_location?.landing_page_url ?? w.open_access?.oa_url ?? (key ? `https://doi.org/${key}` : null),
+      url: safeHttpUrl(w.primary_location?.landing_page_url ?? w.open_access?.oa_url) ?? (key ? `https://doi.org/${key}` : null),
       pdfUrl: pdf,
       citations: w.cited_by_count,
       bibtex: "",

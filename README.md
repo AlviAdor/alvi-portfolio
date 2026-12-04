@@ -84,10 +84,10 @@ Edit strings in `messages/<locale>.json`; `npm run check:i18n` catches missing k
 | CSP | Per-request nonce + `strict-dynamic`, minted in `middleware.ts`; Next stamps it on its own scripts. `<style>` elements need the same nonce (only style attributes may be inline), `base-uri` and `object-src` are `'none'`. Pages therefore render per request (data stays cached at the fetch layer) |
 | Headers | HSTS (preload), X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy (camera for this origin only; twenty other device features denied outright), COOP `same-origin-allow-popups`, CORP |
 | Disclosure | `/.well-known/security.txt` (RFC 9116), regenerated on every deploy so it cannot quietly expire |
-| Rate limiting | Upstash Redis token buckets (10 req/min/IP on every API; 3 delivered emails / 10 min); in-memory fallback. IPs are hashed before use |
+| Rate limiting | Upstash Redis token buckets (10 req/min/IP on every API; 3 delivered emails / 10 min); in-memory fallback that evicts its oldest keys rather than resetting. IPs are hashed before use, and come only from the header the platform itself sets (`x-real-ip` on Vercel, `cf-connecting-ip` on Cloudflare), so a forged header cannot pick a fresh bucket |
 | Bot check | Cloudflare Turnstile, verified server-side with idempotency keys |
 | Form integrity | HMAC-SHA256 signed, single-use form tokens (min age 2.5 s, max 2 h, replay-blocked) |
-| Input | DOMPurify (strip all markup) → NFKC → control-char strip → Zod strict schema → honeypot |
+| Input | Body capped at 16 KB before it is read (Content-Length, then a streamed hard cap; Server Actions at 32 KB) → JSON must be an object → DOMPurify (strip all markup) → NFKC → control-char strip → Zod strict schema → honeypot. Links from GitHub, DataCite and OpenAlex are kept only if they are plain http(s) |
 | Origin | Same-origin enforced on `/api/contact` (`Origin` + `Sec-Fetch-Site`); Server Actions get Next's built-in check |
 | Supply chain | CI gate on production `npm audit`, CodeQL (`security-extended`), gitleaks secret scan, Dependabot. Next's nested PostCSS is overridden to a patched 8.x |
 

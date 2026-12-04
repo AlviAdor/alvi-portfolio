@@ -1,3 +1,4 @@
+import { safeHttpUrl } from "./security/request";
 import { hiddenRepos, projectNotes, site } from "./site";
 import type { ActivityDay, GitHubCommitPayload, GitHubData, GitHubEventPayload, GitHubRepoPayload, RepoSummary } from "./types";
 
@@ -67,9 +68,9 @@ function normaliseRepo(r: GitHubRepoPayload): RepoSummary {
   return {
     id: r.id,
     name: r.name,
-    url: r.html_url,
+    url: safeHttpUrl(r.html_url) ?? `${site.github.url}/${r.name}`,
     description: note?.blurb ?? r.description ?? "",
-    homepage: r.homepage || null,
+    homepage: safeHttpUrl(r.homepage),
     language: r.language,
     stars: r.stargazers_count,
     forks: r.forks_count,

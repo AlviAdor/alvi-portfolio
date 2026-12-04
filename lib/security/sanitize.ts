@@ -23,7 +23,7 @@ export function sanitizeText(input: unknown, { multiline = false }: { multiline?
   if (typeof input !== "string") return "";
   const normalised = input.normalize("NFKC");
   const fragment = purify.sanitize(normalised, { ALLOWED_TAGS: [], ALLOWED_ATTR: [], KEEP_CONTENT: true, RETURN_DOM_FRAGMENT: true });
-  let text = (fragment.textContent ?? "").replace(CONTROL, "");
+  let text = (fragment?.textContent ?? "").replace(CONTROL, "");
   // single-line fields can never carry header-injection line breaks
   text = multiline ? text.replace(/\r\n?/g, "\n").replace(/\n{4,}/g, "\n\n\n") : text.replace(/[\r\n\t]+/g, " ");
   return text.trim();
