@@ -11,6 +11,7 @@ export async function GET(request: Request) {
   const data = await getGitHubData();
   return NextResponse.json(data, {
     status: data.error ? 502 : 200,
-    headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400", ...rateHeaders(limit) },
+    // an upstream failure is not cached, or one bad minute at GitHub would be served for an hour
+    headers: { "Cache-Control": data.error ? "no-store" : "public, s-maxage=3600, stale-while-revalidate=86400", ...rateHeaders(limit) },
   });
 }

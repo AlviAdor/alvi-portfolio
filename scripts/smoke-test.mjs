@@ -146,6 +146,24 @@ await check("contact: wrong content-type rejected (415)", async () => {
   const r = await get("/api/contact", { method: "POST", headers: { "content-type": "text/plain", ...sameOrigin }, body: "x" });
   assert(r.status === 415, `status ${r.status}`);
 });
+await check("contact: a JSON body that is not an object is rejected (400, not 500)", async () => {
+  for (const body of ["null", "[]", '"text"', "42"]) {
+    const r = await get("/api/contact", { method: "POST", headers: { "content-type": "application/json", ...sameOrigin }, body });
+    assert(r.status === 400, `${body} → ${r.status}`);
+  }
+  return "null, [], string, number → 400";
+});
+await check("contact: oversized body refused (413)", async () => {
+  const r = await get("/api/contact", { method: "POST", headers: { "content-type": "application/json", ...sameOrigin }, body: JSON.stringify({ message: "x".repeat(40_000) }) });
+  assert(r.status === 413, `status ${r.status}`);
+});
+await check("third-party links are plain http(s)", async () => {
+  const [gh, research] = await Promise.all([get("/api/github").then((r) => r.json()), get("/api/research").then((r) => r.json())]);
+  const urls = [...gh.repos.flatMap((r) => [r.url, r.homepage]), ...research.papers.flatMap((p) => [p.url, p.pdfUrl])].filter(Boolean);
+  const bad = urls.filter((u) => !/^https?:\/\//.test(u));
+  assert(bad.length === 0, `non-http(s) URLs: ${bad.slice(0, 3).join(", ")}`);
+  return `${urls.length} URLs checked`;
+});
 await check("contact: markup sanitised, invalid fields rejected (422 or bot-check 403)", async () => {
   // behave like a real client: get a signed form token, wait out the 2.5 s human minimum
   const { token } = await (await get("/api/contact", { headers: sameOrigin })).json();
@@ -176,6 +194,20 @@ if (testRateLimit) {
       }
     }
     throw new Error("no 429 within 25 requests");
+  });
+  // A client-sent IP header must not reset the limit. Vercel passes cf-connecting-ip through
+  // untouched, so trusting it let a fresh fake value on every request dodge every limit.
+  await check("rate limit is not reset by a forged client-IP header", async () => {
+    for (let i = 0; i < 25 && (await get("/api/status")).status !== 429; i++);
+    const forged = [];
+    for (let i = 1; i <= 6; i++) {
+      const r = await get("/api/status", { headers: { "cf-connecting-ip": `192.0.2.${i}`, "x-real-ip": `198.51.100.${i}`, "x-forwarded-for": `198.51.100.${i}` } });
+      forged.push(r.status);
+    }
+    const through = forged.filter((s) => s !== 429).length;
+    // in-memory limits live per server instance, so allow one request landing on a fresh one
+    assert(through <= 1, `${through}/6 forged-header requests got through while this client was limited: ${forged.join(" ")}`);
+    return forged.join(" ");
   });
 }
 

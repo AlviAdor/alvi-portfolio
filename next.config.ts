@@ -41,6 +41,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "avatars.githubusercontent.com" }],
   },
   experimental: {
+    // the contact form is the only Server Action; the 1 MB default is far more than it can need
+    serverActions: { bodySizeLimit: "32kb" },
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
   async headers() {

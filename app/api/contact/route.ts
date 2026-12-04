@@ -14,6 +14,41 @@ export const runtime = "nodejs";
 
 const noStore = { "Cache-Control": "no-store" };
 
+/** Largest body accepted: four fields, a form token and a Turnstile token fit in well under this. */
+const MAX_BODY_BYTES = 16_000;
+
+/**
+ * Reads at most `limit` bytes. A declared Content-Length over the limit is
+ * refused before anything is read, and a body without one (chunked) is cut
+ * off as soon as it passes the limit, so an oversized request never sits in
+ * memory whole.
+ */
+async function readCapped(request: Request, limit: number): Promise<string | null> {
+  const declared = Number(request.headers.get("content-length") ?? "0");
+  if (declared > limit) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 export async function GET(request: Request) {
   if (!isSameOrigin(request.headers, request.url)) return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403, headers: noStore });
   const limit = await rateLimit("contact", clientIp(request.headers));
@@ -36,12 +71,15 @@ export async function POST(request: Request) {
   if (!request.headers.get("content-type")?.includes("application/json")) {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 415, headers: noStore });
   }
-  const raw = await request.text();
-  if (raw.length > 16_000) return NextResponse.json({ ok: false, error: "invalid" }, { status: 413, headers: noStore });
+  const raw = await readCapped(request, MAX_BODY_BYTES);
+  if (raw === null) return NextResponse.json({ ok: false, error: "invalid" }, { status: 413, headers: noStore });
 
   let body: ContactRequestBody;
   try {
-    body = JSON.parse(raw) as ContactRequestBody;
+    const parsed: unknown = JSON.parse(raw);
+    // `null`, arrays and bare strings parse fine but are not a submission
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) throw new TypeError("not an object");
+    body = parsed as ContactRequestBody;
   } catch {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 400, headers: noStore });
   }

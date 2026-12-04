@@ -3,14 +3,30 @@
  * Edge-compatible: Web Crypto + Headers only.
  */
 
-/** Best-effort client IP. On Vercel/Cloudflare the edge overwrites these headers, so they can't be spoofed by the client. */
+/**
+ * The client IP that rate limits are keyed on. Only a header the hosting
+ * platform sets itself can be trusted, and which one that is depends on the
+ * platform:
+ *   - Vercel overwrites `x-real-ip` / `x-forwarded-for`, but passes a
+ *     client-sent `cf-connecting-ip` straight through. Reading that header
+ *     first let anyone dodge every limit with a fresh fake value per request.
+ *   - Cloudflare sets `cf-connecting-ip`.
+ *   - Anywhere else these are plain client-controlled headers unless a proxy
+ *     you run rewrites them: set TRUST_PROXY_HEADERS=1 only behind one.
+ * With no trustworthy source every client shares one bucket, which is strict
+ * but never lets a client pick its own.
+ */
 export function clientIp(headers: Headers): string {
-  return (
-    headers.get("cf-connecting-ip") ??
-    headers.get("x-real-ip") ??
-    headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "0.0.0.0"
-  );
+  const first = (value: string | null) => value?.split(",")[0]?.trim() || null;
+  let ip: string | null = null;
+  if (process.env.VERCEL || process.env.VERCEL_REGION) {
+    ip = first(headers.get("x-real-ip")) ?? first(headers.get("x-vercel-forwarded-for")) ?? first(headers.get("x-forwarded-for"));
+  } else if (process.env.CF_PAGES || process.env.WORKERS_CI) {
+    ip = first(headers.get("cf-connecting-ip"));
+  } else if (process.env.TRUST_PROXY_HEADERS === "1") {
+    ip = first(headers.get("x-real-ip")) ?? first(headers.get("x-forwarded-for"));
+  }
+  return ip ?? "0.0.0.0";
 }
 
 /**
@@ -28,6 +44,21 @@ export function isSameOrigin(headers: Headers, requestUrl: string): boolean {
     return new URL(origin).host === host;
   } catch {
     return false;
+  }
+}
+
+/**
+ * Third-party data (GitHub, DataCite, OpenAlex) can carry any string where a
+ * URL is expected. Only absolute http(s) URLs are kept, so a `javascript:` or
+ * `data:` value can never reach an href.
+ */
+export function safeHttpUrl(value: string | null | undefined): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : null;
+  } catch {
+    return null;
   }
 }
 
