@@ -138,6 +138,10 @@
         "title": "Zero-Knowledge-Sichere-App",
         "detail": "Ein Ende-zu-Ende-verschlüsseltes Postfach und ein Chat, um die Sicherheitsaussagen zu belegen."
       },
+      "c2-paper": {
+        "title": "C2-Beaconing-Artikel",
+        "detail": "Ein nach Intervall geschichteter Benchmark der C2-Beaconing-Erkennung. Auf der ICCIT 2026 für einen Vortrag angenommen."
+      },
       "cnn": {
         "title": "CNN von Grund auf",
         "detail": "Ein Faltungsnetz, trainiert auf über 98% Validierung ohne vortrainiertes Backbone."

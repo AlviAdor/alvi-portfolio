@@ -11,6 +11,7 @@ import type { Paper, ResearchData } from "@/lib/types";
 
 const STATUS: Record<Paper["status"], { label: string; cls: string }> = {
   published: { label: "Published", cls: "border-signal/40 text-signal" },
+  accepted: { label: "Accepted", cls: "border-signal/40 text-signal" },
   preprint: { label: "Preprint", cls: "border-neon/40 text-neon" },
   "in-progress": { label: "In progress", cls: "border-ion/50 text-ion-soft" },
 };
@@ -52,7 +53,10 @@ function PaperCard({ paper, index }: { paper: Paper; index: number }) {
             </span>
           ))}
         </p>
-        <p className="mt-1 font-mono text-xs text-faint">{paper.venue}</p>
+        <p className="mt-1 font-mono text-xs text-faint">
+          {paper.venue}
+          {paper.note && <span className="text-ink/80"> · {paper.note}</span>}
+        </p>
 
         {paper.summary && <p className="mt-5 text-sm leading-relaxed text-ink/75">{paper.summary}</p>}
 

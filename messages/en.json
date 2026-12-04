@@ -138,6 +138,10 @@
         "title": "Zero-knowledge secure app",
         "detail": "An end-to-end encrypted inbox and chat, built to back the security claims."
       },
+      "c2-paper": {
+        "title": "C2 beaconing paper",
+        "detail": "An interval-stratified benchmark of C2 beaconing detection. Accepted at ICCIT 2026 for oral presentation."
+      },
       "cnn": {
         "title": "CNN from scratch",
         "detail": "A convolutional network trained to 98%+ validation with no pretrained backbone."

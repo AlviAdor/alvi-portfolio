@@ -90,13 +90,15 @@ function citeKey(p: Pick<Paper, "authors" | "year" | "title">): string {
 const escapeBib = (s: string) => s.replace(/[{}]/g, "");
 
 /** Local BibTeX for records without a resolvable DOI (e.g. work in progress). */
-function buildBibtex(p: Pick<Paper, "authors" | "year" | "title" | "venue" | "doi" | "url" | "status">): string {
-  const type = p.status === "in-progress" ? "unpublished" : "misc";
+function buildBibtex(p: Pick<Paper, "authors" | "year" | "title" | "venue" | "note" | "doi" | "url" | "status">): string {
+  const type = p.status === "in-progress" ? "unpublished" : p.status === "accepted" ? "inproceedings" : "misc";
+  const venueField = p.status === "in-progress" ? "note" : p.status === "accepted" ? "booktitle" : "howpublished";
   const fields: [string, string | null][] = [
     ["title", `{${escapeBib(p.title)}}`],
     ["author", `{${p.authors.map(escapeBib).join(" and ")}}`],
     ["year", p.year ? String(p.year) : null],
-    [p.status === "in-progress" ? "note" : "howpublished", `{${escapeBib(p.venue)}}`],
+    [venueField, `{${escapeBib(p.venue)}}`],
+    ["note", p.note && venueField !== "note" ? `{${escapeBib(p.note)}}` : null],
     ["doi", p.doi ? `{${escapeBib(p.doi)}}` : null],
     ["url", p.url ? `{${escapeBib(p.url)}}` : null],
   ];
@@ -210,7 +212,7 @@ export async function getResearchData(): Promise<ResearchData> {
     }),
   );
 
-  const order: Record<Paper["status"], number> = { published: 0, preprint: 1, "in-progress": 2 };
+  const order: Record<Paper["status"], number> = { published: 0, accepted: 1, preprint: 2, "in-progress": 3 };
   papers.sort((a, b) => order[a.status] - order[b.status] || (b.year ?? 0) - (a.year ?? 0));
 
   const failures = [dc, oa].filter((r) => r.status === "rejected").length;

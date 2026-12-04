@@ -138,6 +138,10 @@
         "title": "App segura de conocimiento cero",
         "detail": "Una bandeja de entrada y un chat cifrados de extremo a extremo, para respaldar las afirmaciones de seguridad."
       },
+      "c2-paper": {
+        "title": "Artículo sobre beaconing C2",
+        "detail": "Un benchmark de detección de beaconing C2 estratificado por intervalo. Aceptado en ICCIT 2026 para presentación oral."
+      },
       "cnn": {
         "title": "CNN desde cero",
         "detail": "Una red convolucional entrenada a más del 98% de validación sin base preentrenada."
