@@ -15,6 +15,7 @@ import Skills from "@/components/sections/Skills";
 import LanguageNotice from "@/components/ui/LanguageNotice";
 import Intro from "@/components/ui/Intro";
 import Nav from "@/components/ui/Nav";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 import TerminalModal from "@/components/ui/Terminal";
 import { routing } from "@/i18n/routing";
 import { deployment } from "@/lib/deployment";
@@ -51,6 +52,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <SmoothScroll>
       <Intro />
       <Nav />
+      <ScrollProgress />
       <LanguageNotice />
       <main>
         <Hero />

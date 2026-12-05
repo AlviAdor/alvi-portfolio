@@ -10,13 +10,18 @@ import { useSceneStore } from "@/lib/store";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/* A heading's clip: closed just below its own baseline, open with room for ascenders, descenders and the shear. */
+const MASK_CLOSED = "inset(-20% -4% 100% -4%)";
+const MASK_OPEN = "inset(-20% -4% -20% -4%)";
+
 /**
  * Client root of the experience:
  *  - decides the GPU quality tier (again whenever "Reduced motion" is toggled)
  *  - restores the sound preference
  *  - drives Lenis from GSAP's ticker so ScrollTrigger and Lenis share one clock
  *  - publishes scroll metrics + pointer to the Zustand store for the WebGL scenes
- *  - wires generic [data-reveal] scroll animations
+ *  - wires generic [data-reveal] scroll animations ([data-reveal="mask"] wipes up out of a mask)
+ *  - scroll speed shears [data-velocity] elements; [data-parallax] drifts against the scroll
  */
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   const reducedPref = useSceneStore((s) => s.reducedMotion);
@@ -60,7 +65,13 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
         }
       }
       // cap the batch's total stagger so a fast scroll never leaves a long hidden tail
-      if (batch.length) gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: { amount: Math.min(0.5, batch.length * 0.08) }, overwrite: true });
+      if (batch.length) {
+        const stagger = { amount: Math.min(0.5, batch.length * 0.08) };
+        const masked = batch.filter((el) => (el as HTMLElement).dataset.reveal === "mask");
+        const plain = batch.filter((el) => (el as HTMLElement).dataset.reveal !== "mask");
+        if (plain.length) gsap.to(plain, { autoAlpha: 1, y: 0, duration: 1.1, ease: "expo.out", stagger, overwrite: "auto" });
+        if (masked.length) gsap.to(masked, { y: 0, clipPath: MASK_OPEN, duration: 1.2, ease: "expo.out", stagger, overwrite: "auto" });
+      }
       if (!waiting.size) stopWatching();
     };
     const onScrollReveal = () => {
@@ -74,7 +85,10 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     };
     if (!reduced) {
       const targets = document.querySelectorAll("[data-reveal]");
+      const masks = document.querySelectorAll('[data-reveal="mask"]');
       gsap.set(targets, { autoAlpha: 0, y: 36 });
+      // headings stay visible but clipped below their baseline, then wipe up as they arrive
+      gsap.set(masks, { autoAlpha: 1, y: 28, clipPath: MASK_CLOSED });
       targets.forEach((el) => waiting.add(el));
       window.addEventListener("scroll", onScrollReveal, { passive: true });
       window.addEventListener("resize", onScrollReveal, { passive: true });
@@ -106,7 +120,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     const reduced = prefersReducedMotion();
     useSceneStore.getState().setQuality(detectQualityTier());
-    if (reduced) gsap.set("[data-reveal]", { autoAlpha: 1, y: 0 });
+    if (reduced) gsap.set("[data-reveal]", { autoAlpha: 1, y: 0, clipPath: "none" });
 
     const hero = document.getElementById("hero");
     const publish = (velocity: number) => {
@@ -120,6 +134,27 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       });
     };
 
+    // Scroll-speed shear and parallax: transforms only, and none of it with reduced motion.
+    let settle = 0;
+    let shearAll: ((skew: number) => void) | null = null;
+    const motion = gsap.context(() => {
+      if (reduced) return;
+      // data-velocity="0.5" halves the lean (large cards), empty means full strength (headings)
+      const shears = gsap.utils.toArray<HTMLElement>("[data-velocity]").map((el) => ({ to: gsap.quickTo(el, "skewY", { duration: 0.5, ease: "power3.out" }), k: Number(el.dataset.velocity) || 1 }));
+      shearAll = (skew) => shears.forEach(({ to, k }) => to(skew * k));
+      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+        const amount = Number(el.dataset.parallax) || 8;
+        gsap.fromTo(el, { yPercent: -amount }, { yPercent: amount, ease: "none", scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true } });
+      });
+    });
+    const shear = (velocity: number) => {
+      if (!shearAll) return;
+      shearAll(gsap.utils.clamp(-2.5, 2.5, velocity * -0.1));
+      // Lenis never reports a native scroll end: settle on the first quiet moment
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => shearAll?.(0), 120);
+    };
+
     let lenis: Lenis | null = null;
     let tick: ((time: number) => void) | null = null;
     const onNativeScroll = () => {
@@ -131,6 +166,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, touchMultiplier: 1.4, anchors: { offset: -24 } });
       lenis.on("scroll", (l: Lenis) => {
         publish(l.velocity);
+        shear(l.velocity);
         ScrollTrigger.update();
       });
       tick = (time: number) => lenis?.raf(time * 1000);
@@ -145,6 +181,8 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     publish(0);
 
     return () => {
+      window.clearTimeout(settle);
+      motion.revert();
       window.removeEventListener("scroll", onNativeScroll);
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();
