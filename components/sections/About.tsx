@@ -28,6 +28,7 @@ export default function About({ data }: { data: TerminalData }) {
   return (
     <section id="about" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-40">
       <SectionHeading
+        as="h1"
         index="01 / 09"
         eyebrow="About & story"
         title={

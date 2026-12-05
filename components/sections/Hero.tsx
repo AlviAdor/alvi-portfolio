@@ -8,7 +8,6 @@ import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react
 import MagneticButton from "@/components/ui/MagneticButton";
 import SecurityStatus from "@/components/ui/SecurityStatus";
 import { prefersReducedMotion } from "@/lib/device";
-import { scrollBus } from "@/lib/scroll";
 import { graphemes, needsWordSplit } from "@/lib/text";
 import { useSceneStore, type HeroMode } from "@/lib/store";
 
@@ -131,10 +130,10 @@ export default function Hero() {
           </p>
 
           <div data-hero-fade className="mt-10 flex flex-wrap gap-4">
-            <MagneticButton onClick={() => scrollBus.to("#contact")}>
+            <MagneticButton href="/contact" internal>
               {t("ctaPrimary")} <ArrowUpRight className="size-4" aria-hidden />
             </MagneticButton>
-            <MagneticButton variant="ghost" onClick={() => scrollBus.to("#research")}>
+            <MagneticButton variant="ghost" href="/research" internal>
               {t("ctaResearch")} <ArrowDownRight className="size-4" aria-hidden />
             </MagneticButton>
           </div>

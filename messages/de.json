@@ -24,7 +24,8 @@
     "skills": "Fähigkeiten",
     "contact": "Kontakt",
     "terminal": "Terminal",
-    "login": "Anmelden"
+    "login": "Anmelden",
+    "menu": "Menü"
   },
   "language": {
     "label": "Sprache",
@@ -63,6 +64,15 @@
     },
     "endA": "Gebaut, um geprüft zu werden.",
     "endB": "Nicht nur behauptet."
+  },
+  "portals": {
+    "title": "Die Website erkunden",
+    "about": "Werdegang, Meilensteine, Zertifikate und eine 3D-Karte der Fähigkeiten.",
+    "labs": "Drei Labore zu Sicherheit und maschinellem Lernen, die in deinem Browser laufen.",
+    "research": "Arbeiten zu Bildverarbeitung, Krebsgenomik und Netzwerksicherheit, mit Zitaten.",
+    "builds": "Acht Fallstudien auf einem Ring zum Drehen, dazu live GitHub-Aktivität.",
+    "security": "Wie diese Website Schicht für Schicht geschützt ist und was jede Schicht abfängt.",
+    "contact": "Ein gehärteter Kanal für Praktika, Forschung und Kooperationen."
   },
   "status": {
     "title": "Sicherheitslage live",
@@ -369,7 +379,8 @@
     "stack": "Stack",
     "secured": "Abgesichert durch",
     "terminalHint": "Drücke ` irgendwo für das Terminal",
-    "rights": "Alle Rechte vorbehalten."
+    "rights": "Alle Rechte vorbehalten.",
+    "pages": "Seiten"
   },
   "terminal": {
     "boot": "ador-os v3.0 · sichere Shell · {location}",

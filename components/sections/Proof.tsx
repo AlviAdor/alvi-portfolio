@@ -2,10 +2,10 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { Link } from "@/i18n/navigation";
 import { localeNames, localeTags, locales } from "@/i18n/routing";
 import { playCue } from "@/lib/audio";
@@ -370,11 +370,6 @@ export default function Proof() {
     if (chapter.kind === "end") return t("endA");
     return `${figureText(chapter.figure)} ${t(`claims.${chapter.id}`)}`;
   };
-  const toBuilds = (e: MouseEvent) => {
-    e.preventDefault();
-    playCue("click");
-    scrollBus.to("#builds");
-  };
   const control =
     "inline-flex shrink-0 items-center gap-2 border border-line px-3 py-2 font-mono text-[10px] tracking-[0.14em] text-ink uppercase transition-colors hover:border-neon hover:text-neon disabled:opacity-40";
   const link =
@@ -394,9 +389,9 @@ export default function Proof() {
                   {current.title} <ArrowUpRight className="size-3.5" aria-hidden />
                 </Link>
               ) : (
-                <a href="#builds" onClick={toBuilds} className={link}>
-                  {t("cta")} <ArrowDownRight className="size-3.5" aria-hidden />
-                </a>
+                <Link href="/builds" onClick={() => playCue("click")} className={link}>
+                  {t("cta")} <ArrowUpRight className="size-3.5" aria-hidden />
+                </Link>
               )}
             </div>
 

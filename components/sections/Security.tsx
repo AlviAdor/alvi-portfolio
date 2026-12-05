@@ -15,6 +15,7 @@ export default function Security() {
   return (
     <section id="security" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-40">
       <SectionHeading
+        as="h1"
         index="07 / 09"
         eyebrow="Security by design"
         title={

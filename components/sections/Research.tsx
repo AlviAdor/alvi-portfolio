@@ -122,6 +122,7 @@ export default function Research({ data }: { data: ResearchData }) {
   return (
     <section id="research" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-40">
       <SectionHeading
+        as="h1"
         index="04 / 09"
         eyebrow="Research breakthroughs"
         title={

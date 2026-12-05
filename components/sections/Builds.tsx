@@ -69,6 +69,7 @@ export default function Builds({ data }: { data: GitHubData }) {
   return (
     <section id="builds" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-40">
       <SectionHeading
+        as="h1"
         index="05 / 09"
         eyebrow="Builds & web architecture"
         title={
