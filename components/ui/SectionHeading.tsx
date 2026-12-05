@@ -17,7 +17,7 @@ export default function SectionHeading({ index, eyebrow, title, lede, aside }: S
           <span className="h-px w-10 bg-neon/50" />
           <span className="eyebrow">{eyebrow}</span>
         </div>
-        <h2 data-reveal className="max-w-4xl text-4xl leading-[1.02] font-semibold tracking-[-0.035em] text-balance sm:text-5xl lg:text-6xl">
+        <h2 data-reveal="mask" data-velocity className="max-w-4xl text-4xl leading-[1.02] font-semibold tracking-[-0.035em] text-balance sm:text-5xl lg:text-6xl">
           {title}
         </h2>
         {lede && (

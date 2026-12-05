@@ -15,13 +15,16 @@ function ProjectCard({ project, live, now, large }: { project: Project; live: Re
       <Link href={`/projects/${project.slug}`} className="glass noise group flex h-full flex-col overflow-hidden transition-colors hover:border-neon/40">
         {shot && (
           <div className={`relative overflow-hidden border-b border-line bg-abyss ${large ? "aspect-[16/9]" : "aspect-[16/10]"}`}>
-            <Image
-              src={shot.src}
-              alt={shot.alt}
-              fill
-              sizes={large ? "(min-width: 1024px) 620px, 100vw" : "(min-width: 1024px) 400px, 100vw"}
-              className="object-cover object-top opacity-80 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
-            />
+            {/* taller than its frame so it can drift against the scroll without showing an edge */}
+            <div data-parallax="8" className="absolute inset-x-0 -inset-y-[8%]">
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                fill
+                sizes={large ? "(min-width: 1024px) 620px, 100vw" : "(min-width: 1024px) 400px, 100vw"}
+                className="object-cover object-top opacity-80 transition-all duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
+              />
+            </div>
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
           </div>
         )}
@@ -83,14 +86,14 @@ export default function Builds({ data }: { data: GitHubData }) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {featured.map((p) => (
-          <div key={p.slug} data-reveal>
+          <div key={p.slug} data-reveal data-velocity="0.5">
             <ProjectCard project={p} live={p.repo ? byRepo.get(p.repo) : undefined} now={now} large />
           </div>
         ))}
       </div>
       <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {others.map((p) => (
-          <div key={p.slug} data-reveal>
+          <div key={p.slug} data-reveal data-velocity="0.5">
             <ProjectCard project={p} live={p.repo ? byRepo.get(p.repo) : undefined} now={now} large={false} />
           </div>
         ))}
