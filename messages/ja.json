@@ -154,6 +154,10 @@
         "title": "網膜 OCT 分類器",
         "detail": "混同を考慮したマルチスケール CNN、進行中。"
       },
+      "cancersense": {
+        "title": "Cancer Sense",
+        "detail": "卒業論文。TCGA で学習した汎がん分類器は、他のコホートの RNA-seq でも信頼できるか。コホート横断の精度、キャリブレーション、コンフォーマル予測、未知のがんの検出を検証。"
+      },
       "goal-security-plus": {
         "title": "CompTIA Security+",
         "detail": "準備中。未取得。"

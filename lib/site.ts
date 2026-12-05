@@ -62,7 +62,7 @@ export const story = {
   intro:
     "Computer Science & Engineering student with a specific obsession: software that holds up when someone actually tries to break it, not just when a demo goes well. Early-career, self-taught in most of the parts that matter, and allergic to claiming something works when I haven't checked.",
   research:
-    "I build and stress-test vision models under real constraints: small parameter budgets, imbalanced classes and honest evaluation. I trained a CNN from scratch to 98%+ validation accuracy without a pretrained backbone, and co-authored work on lightweight, cost-sensitive facial emotion recognition for real-time use in healthcare and surveillance. Right now: a confusion-aware multi-scale CNN for retinal OCT and an interval-stratified benchmark of C2-beacon detection on IoT traffic.",
+    "I build and stress-test vision models under real constraints: small parameter budgets, imbalanced classes and honest evaluation. I trained a CNN from scratch to 98%+ validation accuracy without a pretrained backbone, and co-authored work on lightweight, cost-sensitive facial emotion recognition for real-time use in healthcare and surveillance. Right now: Cancer Sense, my undergraduate thesis on whether pan-cancer classifiers trained on TCGA can be trusted on RNA-seq from other cohorts, and a confusion-aware multi-scale CNN for retinal OCT. My interval-stratified benchmark of C2-beacon detection is accepted at ICCIT 2026 for oral presentation.",
   engineering:
     "I ship the systems around the models: role-separated PHP/MySQL back ends, a zero-knowledge encrypted inbox and chat built on the Web Crypto API, .NET desktop tools, an OpenGL monastery and WebGL front ends like this one. Security is the lens I run every project through, because it's the field where \"looks like it works\" and \"actually works\" are most dangerously far apart.",
 };
@@ -218,6 +218,21 @@ export const curatedResearch: Omit<Paper, "bibtex" | "citations" | "source">[] =
     tags: ["Facial Emotion Recognition", "EfficientNet", "Cost-sensitive learning", "Real-time"],
     doi: "10.13140/RG.2.2.33309.88804",
     url: "https://www.researchgate.net/doi/10.13140/RG.2.2.33309.88804",
+    pdfUrl: null,
+  },
+  {
+    id: "cancersense",
+    title: "Cancer Sense: Can We Trust Pan-Cancer Classifiers on New Data?",
+    authors: ["Md. Faizal Alvi Sarker"],
+    year: 2026,
+    venue: "Undergraduate thesis (in progress)",
+    note: "Journal manuscript in preparation",
+    status: "in-progress",
+    summary:
+      "Tests whether cancer-type classifiers trained on TCGA gene expression hold up on RNA-seq from other cohorts. Ten models reach 95.7–98.3% accuracy inside TCGA, but every one falls on outside cohorts (the reference ensemble to 66.6% on MET500 metastases), and neither the mix of cancer types nor label errors explains the gap. The study covers calibration, 99% conformal shortlists and how to repair them, unknown-cancer detection, and training with normal tissue mixed in, which raises accuracy outside TCGA.",
+    tags: ["Cancer genomics", "RNA-seq", "Conformal prediction", "Distribution shift"],
+    doi: null,
+    url: null,
     pdfUrl: null,
   },
   {

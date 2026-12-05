@@ -154,6 +154,10 @@
         "title": "Retinaler OCT-Klassifikator",
         "detail": "Ein konfusionsbewusstes mehrskaliges CNN, in Arbeit."
       },
+      "cancersense": {
+        "title": "Cancer Sense",
+        "detail": "Bachelorarbeit. Kann man auf TCGA trainierten Pan-Krebs-Klassifikatoren bei RNA-seq aus anderen Kohorten trauen? Kohortenübergreifende Genauigkeit, Kalibrierung, konforme Vorhersage und Erkennung unbekannter Krebsarten."
+      },
       "goal-security-plus": {
         "title": "CompTIA Security+",
         "detail": "In Vorbereitung. Noch nicht erworben."

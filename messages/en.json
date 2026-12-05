@@ -154,6 +154,10 @@
         "title": "Retinal OCT classifier",
         "detail": "A confusion-aware multi-scale CNN, in progress."
       },
+      "cancersense": {
+        "title": "Cancer Sense",
+        "detail": "Undergraduate thesis. Can pan-cancer classifiers trained on TCGA be trusted on RNA-seq from other cohorts? Cross-cohort accuracy, calibration, conformal prediction and unknown-cancer detection."
+      },
       "goal-security-plus": {
         "title": "CompTIA Security+",
         "detail": "In preparation. Not yet held."

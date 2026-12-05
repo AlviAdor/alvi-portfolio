@@ -154,6 +154,10 @@
         "title": "Clasificador de OCT retiniana",
         "detail": "Una CNN multiescala consciente de la confusión, en curso."
       },
+      "cancersense": {
+        "title": "Cancer Sense",
+        "detail": "Tesis de grado. ¿Se puede confiar en clasificadores pan-cáncer entrenados con TCGA ante RNA-seq de otras cohortes? Precisión entre cohortes, calibración, predicción conformal y detección de cánceres desconocidos."
+      },
       "goal-security-plus": {
         "title": "CompTIA Security+",
         "detail": "En preparación. Aún no obtenido."
