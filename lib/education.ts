@@ -45,8 +45,9 @@ export const eduNodes: EduNode[] = [
 
   { id: "minor-ml", kind: "education", lane: "ai", col: 4, tag: "t:minor", earned: true, to: ["cnn", "fer-paper"] },
   { id: "cnn", kind: "research", lane: "ai", col: 5, tag: "98%+", earned: true, to: ["fer-paper", "oct"] },
-  { id: "fer-paper", kind: "research", lane: "ai", col: 6, tag: "2026 · RG", earned: true, to: ["oct"], href: "https://doi.org/10.13140/RG.2.2.33309.88804" },
+  { id: "fer-paper", kind: "research", lane: "ai", col: 6, tag: "2026 · RG", earned: true, to: ["oct", "cancersense"], href: "https://doi.org/10.13140/RG.2.2.33309.88804" },
   { id: "oct", kind: "research", lane: "ai", col: 7, tag: "t:inProgress", earned: false, to: [] },
+  { id: "cancersense", kind: "research", lane: "ai", col: 8, tag: "t:inProgress", earned: false, to: [] },
 
   { id: "goal-security-plus", kind: "goal", lane: "goals", col: 7, tag: "t:inPreparation", earned: false, to: ["goal-ceh"] },
   { id: "goal-ceh", kind: "goal", lane: "goals", col: 8, tag: "t:planned", earned: false, to: [] },

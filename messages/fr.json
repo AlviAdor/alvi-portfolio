@@ -154,6 +154,10 @@
         "title": "Classifieur d'OCT rétinienne",
         "detail": "Un CNN multi-échelle conscient de la confusion, en cours."
       },
+      "cancersense": {
+        "title": "Cancer Sense",
+        "detail": "Mémoire de fin d'études. Peut-on se fier à des classifieurs pan-cancer entraînés sur TCGA face au RNA-seq d'autres cohortes ? Précision inter-cohortes, calibration, prédiction conforme et détection de cancers inconnus."
+      },
       "goal-security-plus": {
         "title": "CompTIA Security+",
         "detail": "En préparation. Pas encore obtenu."
