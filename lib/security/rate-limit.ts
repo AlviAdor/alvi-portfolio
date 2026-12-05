@@ -9,7 +9,7 @@ import { anonymize } from "./request";
  * gracefully on serverless.
  */
 
-export type Bucket = "api" | "contact" | "send";
+export type Bucket = "api" | "contact" | "send" | "sendSite";
 
 const RULES: Record<Bucket, { tokens: number; refillPerMinute: number; windowMs: number }> = {
   /** 10 requests / minute / IP on every API route. */
@@ -18,6 +18,8 @@ const RULES: Record<Bucket, { tokens: number; refillPerMinute: number; windowMs:
   contact: { tokens: 10, refillPerMinute: 10, windowMs: 60_000 },
   /** 3 emails / 10 minutes / IP. Counted once a submission has passed every check, just before it is sent. */
   send: { tokens: 3, refillPerMinute: 0.3, windowMs: 600_000 },
+  /** 20 emails / hour for the whole site, whoever sends them: a ceiling on inbox spam and relay quota. */
+  sendSite: { tokens: 20, refillPerMinute: 20 / 60, windowMs: 3_600_000 },
 };
 
 export interface RateResult {
@@ -43,6 +45,8 @@ function upstash(bucket: Bucket): Ratelimit | null {
     limiter:
       bucket === "send"
         ? Ratelimit.slidingWindow(rule.tokens, "10 m")
+        : bucket === "sendSite"
+          ? Ratelimit.slidingWindow(rule.tokens, "1 h")
         : Ratelimit.tokenBucket(rule.refillPerMinute, "1 m", rule.tokens),
     prefix: `aa:rl:${bucket}`,
     ephemeralCache: new Map(),
