@@ -90,15 +90,18 @@ export async function submitContact(input: ContactSubmission): Promise<ContactRe
     console.error("[contact] RESEND_API_KEY is missing or still the .env.example placeholder");
     return fail("not-configured");
   }
-  // Without a shared store the send quota (and single-use tokens) live per serverless instance and
-  // reset on every cold start, so the 3-per-10-minutes cap would really be 3 × instances. Fail closed.
-  if (!upstashConfigured()) {
-    console.error("[contact] mail relay refused: set UPSTASH_REDIS_REST_URL/TOKEN so the send quota is shared");
-    return fail("not-configured");
-  }
-
+  // Two quotas: 3 per visitor per 10 minutes, and 20 per hour for the whole site, so even someone
+  // who dodges the per-visitor limit can't flood the inbox or burn the relay's allowance. Without
+  // the shared Upstash store both live per serverless instance (and reset on a cold start), so they
+  // are weaker; mail still goes out rather than the contact form breaking, and the log says why.
+  if (!upstashConfigured()) console.warn("[contact] no shared rate-limit store: send quotas are per instance (set UPSTASH_REDIS_REST_URL/TOKEN)");
   const quota = await rateLimit("send", input.ip);
   if (!quota.success) return fail("rate-limited");
+  const siteQuota = await rateLimit("sendSite", "site");
+  if (!siteQuota.success) {
+    console.error("[contact] site-wide send cap reached");
+    return fail("rate-limited");
+  }
 
   const apiKey = process.env.RESEND_API_KEY ?? "";
   const { name, email, company, message } = parsed.data;
