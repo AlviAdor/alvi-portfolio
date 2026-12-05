@@ -24,7 +24,8 @@
     "skills": "Compétences",
     "contact": "Contact",
     "terminal": "Terminal",
-    "login": "Connexion"
+    "login": "Connexion",
+    "menu": "Menu"
   },
   "language": {
     "label": "Langue",
@@ -63,6 +64,15 @@
     },
     "endA": "Conçu pour être vérifié.",
     "endB": "Pas seulement affirmé."
+  },
+  "portals": {
+    "title": "Explorer le site",
+    "about": "Parcours, feuille de route, certifications et une carte 3D des compétences.",
+    "labs": "Trois labos de sécurité et d'apprentissage automatique qui tournent dans votre navigateur.",
+    "research": "Articles sur la vision, la génomique du cancer et la sécurité réseau, avec citations.",
+    "builds": "Huit études de cas sur un anneau à faire tourner, plus l'activité GitHub en direct.",
+    "security": "Comment ce site est défendu, couche par couche, et ce que chacune arrête.",
+    "contact": "Un canal sécurisé pour stages, recherche et collaborations."
   },
   "status": {
     "title": "Posture de sécurité en direct",
@@ -369,7 +379,8 @@
     "stack": "Stack",
     "secured": "Sécurisé par",
     "terminalHint": "Appuyez sur ` n'importe où pour le terminal",
-    "rights": "Tous droits réservés."
+    "rights": "Tous droits réservés.",
+    "pages": "Pages"
   },
   "terminal": {
     "boot": "ador-os v3.0 · shell sécurisé · {location}",

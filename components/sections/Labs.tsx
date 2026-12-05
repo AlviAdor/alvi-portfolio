@@ -29,6 +29,7 @@ export default function Labs() {
   return (
     <section id="labs" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-40">
       <SectionHeading
+        as="h1"
         index={t("index")}
         eyebrow={t("eyebrow")}
         title={

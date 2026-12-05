@@ -5,7 +5,11 @@ import { setRequestLocale } from "next-intl/server";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import SiteShell from "@/components/providers/SiteShell";
 import { localeTags, routing, type Locale } from "@/i18n/routing";
+import { deployment } from "@/lib/deployment";
+import { getGitHubData } from "@/lib/github";
+import { getResearchData } from "@/lib/research";
 import { site } from "@/lib/site";
 import "../globals.css";
 
@@ -72,6 +76,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const nonce = (await headers()).get("x-nonce") ?? undefined;
+  // shared by every page (terminal, footer); both are cached at the fetch layer
+  const [github, research] = await Promise.all([getGitHubData(), getResearchData()]);
 
   return (
     <html lang={localeTags[locale]} dir="ltr" className={`${grotesk.variable} ${mono.variable} ${notoJp.variable} ${notoBn.variable}`} suppressHydrationWarning>
@@ -80,10 +86,14 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: PREPAINT }} />
       </head>
       <body>
-        <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-neon focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-obsidian">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-neon focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-obsidian">
           Skip to content
         </a>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <SiteShell terminalData={{ papers: research.papers, repos: github.repos }} builtAt={github.fetchedAt} deploy={deployment()}>
+            {children}
+          </SiteShell>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

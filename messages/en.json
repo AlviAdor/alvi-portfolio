@@ -24,7 +24,8 @@
     "skills": "Skills",
     "contact": "Contact",
     "terminal": "Terminal",
-    "login": "Login"
+    "login": "Login",
+    "menu": "Menu"
   },
   "language": {
     "label": "Language",
@@ -63,6 +64,15 @@
     },
     "endA": "Built to be checked.",
     "endB": "Not just claimed."
+  },
+  "portals": {
+    "title": "Explore the site",
+    "about": "Story, merit roadmap, credentials and a 3D map of skills.",
+    "labs": "Three security and machine-learning labs that run in your browser.",
+    "research": "Papers on vision, cancer genomics and network security, with citations.",
+    "builds": "Eight case studies on a ring you can spin, plus live GitHub activity.",
+    "security": "How this site is defended, layer by layer, and what each layer stops.",
+    "contact": "A hardened channel for internships, research and collaborations."
   },
   "status": {
     "title": "Live security posture",
@@ -369,7 +379,8 @@
     "stack": "Stack",
     "secured": "Secured by",
     "terminalHint": "Press ` anywhere for the terminal",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "pages": "Pages"
   },
   "terminal": {
     "boot": "ador-os v3.0 · secure shell · {location}",

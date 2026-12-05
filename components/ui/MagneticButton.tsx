@@ -2,7 +2,10 @@
 
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useRef, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
+import { Link } from "@/i18n/navigation";
 import { playCue } from "@/lib/audio";
+
+const MotionLink = motion.create(Link);
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -10,6 +13,8 @@ interface MagneticButtonProps {
   onClick?: () => void;
   variant?: "primary" | "ghost";
   external?: boolean;
+  /** A page of this site: rendered as a locale-aware client-side link. */
+  internal?: boolean;
   className?: string;
   ariaLabel?: string;
 }
@@ -17,7 +22,7 @@ interface MagneticButtonProps {
 const STRENGTH = 0.32;
 
 /** CTA that leans toward the cursor; plain button/link on touch and keyboard. */
-export default function MagneticButton({ children, href, onClick, variant = "primary", external, className = "", ariaLabel }: MagneticButtonProps) {
+export default function MagneticButton({ children, href, onClick, variant = "primary", external, internal, className = "", ariaLabel }: MagneticButtonProps) {
   const ref = useRef<HTMLElement>(null);
   const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 16, mass: 0.4 });
   const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 16, mass: 0.4 });
@@ -60,6 +65,21 @@ export default function MagneticButton({ children, href, onClick, variant = "pri
     </motion.span>
   );
 
+  if (href && internal) {
+    return (
+      <MotionLink
+        ref={ref as Ref<HTMLAnchorElement>}
+        href={href}
+        onClick={() => {
+          playCue("click");
+          onClick?.();
+        }}
+        {...shared}
+      >
+        {inner}
+      </MotionLink>
+    );
+  }
   if (href) {
     return (
       <motion.a

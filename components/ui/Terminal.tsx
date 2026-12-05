@@ -52,6 +52,7 @@ interface RunnerI18n {
   tCert: (key: string) => string;
   locale: Locale;
   switchLocale: (l: Locale) => void;
+  navigate: (path: string) => void;
 }
 
 function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
@@ -182,7 +183,7 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
         case "labs":
           say("opening hands-on labs…", "sys");
           onExit?.();
-          window.setTimeout(() => scrollBus.to("#labs"), 250);
+          window.setTimeout(() => i18n.navigate("/labs"), 250);
           break;
         case "langs": {
           const code = (args[0] ?? "").toLowerCase();
@@ -290,7 +291,7 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
         case "hire":
           say("routing to secure contact channel…", "sys");
           onExit?.();
-          window.setTimeout(() => scrollBus.to("#contact"), 250);
+          window.setTimeout(() => i18n.navigate("/contact"), 250);
           break;
         case "sound": {
           const want = args[0] === "on" ? true : args[0] === "off" ? false : !useSceneStore.getState().soundEnabled;
@@ -345,6 +346,7 @@ export function TerminalShell({ data, onExit, autoFocus, className = "" }: Shell
       tCert: (key) => tCert(key),
       locale,
       switchLocale: (l) => router.replace(pathname, { locale: l }),
+      navigate: (path) => router.push(path),
     }),
     [t, tRoad, tCert, locale, router, pathname],
   );

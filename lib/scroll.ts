@@ -22,6 +22,16 @@ export const scrollBus = {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     else if (typeof target === "number") window.scrollTo({ top: target, behavior: "smooth" });
   },
+  /** Instant jump, no easing: used when a new page arrives. */
+  jump(top: number) {
+    if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+    else window.scrollTo({ top, behavior: "instant" });
+  },
+  /** Instant relative scroll (dragging a scene that is driven by the scroll position). */
+  by(delta: number) {
+    if (lenis) lenis.scrollTo(lenis.scroll + delta, { immediate: true, force: true });
+    else window.scrollBy({ top: delta, behavior: "instant" });
+  },
   stop() {
     lenis?.stop();
   },

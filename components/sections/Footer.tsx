@@ -3,12 +3,15 @@
 import { ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import DhakaClock from "@/components/ui/DhakaClock";
+import { NAV_LINKS } from "@/components/ui/Nav";
 import SoundToggle from "@/components/ui/SoundToggle";
+import { Link } from "@/i18n/navigation";
 import type { Deployment } from "@/lib/deployment";
 import { site } from "@/lib/site";
 
 export default function Footer({ builtAt, deploy }: { builtAt: string; deploy: Deployment }) {
   const t = useTranslations("footer");
+  const tn = useTranslations("nav");
   const year = new Date(builtAt).getUTCFullYear();
 
   return (
@@ -22,6 +25,17 @@ export default function Footer({ builtAt, deploy }: { builtAt: string; deploy: D
           <div className="mt-6">
             <SoundToggle withLabel />
           </div>
+          <nav aria-label={t("pages")} className="mt-8">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] tracking-[0.14em] uppercase">
+              {NAV_LINKS.map(([key, href]) => (
+                <li key={href}>
+                  <Link href={href} className="text-mute transition-colors hover:text-neon">
+                    {tn(key)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <DhakaClock />
