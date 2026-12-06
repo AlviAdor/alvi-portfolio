@@ -66,7 +66,7 @@ export default function Roadmap() {
         lede={t("lede")}
       />
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
+      <div data-tilt3d="16" className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <div data-reveal className="glass noise relative overflow-hidden">
           {/* lane labels */}
           <div className="pointer-events-none absolute inset-0 hidden sm:block">

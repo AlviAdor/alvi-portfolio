@@ -51,21 +51,19 @@ npm run dev                    # http://localhost:3000
 
 Node ≥ 20.9.
 
-## What's on the page
+## Pages
 
-| # | Section | Notes |
+Each page has its own 3D scroll scene. All of them fall back to a still layout with reduced motion (the OS setting or the site's own toggle), and the server renders that still layout.
+
+| Route | What's there | Scene |
 |---|---|---|
-| — | Hero | WebGL particle field with **Neural / Defense** modes, live security-posture panel (from `/api/status`) |
-| — | Proof | A scroll-driven sequence: the stage pins and the visitor's scroll flies the camera through real artefacts from the case studies (the Nmap scan, training curves, the confusion matrix, running builds), each built around the figure it proves. Scrolls back in reverse; scroll speed shears the frame, the cursor adds depth, the chapter rail jumps. With reduced motion it is a still sequence stepped by hand |
-| 01 | About | WebGL portrait with face scan and in-browser background segmentation; security + AI tracks; field notes |
-| 02 | Roadmap | Interactive merit graph: SSC → HSC → IELTS → AIUB, then security and AI lanes; goals in a separate dashed lane |
-| 03 | Labs | Three safe, in-browser widgets: firewall policy sandbox, model-confidence threshold (optional on-device camera), live audit of this site's headers |
-| 04 | Research | Synced from DataCite (ResearchGate DOIs) + OpenAlex, live BibTeX |
-| 05 | Builds | Eight case studies (`/projects/[slug]`), live GitHub commit matrix, other repos |
-| 06 | Credentials | Holographic cards. **Only verified credentials are shown as earned** (Cisco Ethical Hacker, IELTS); Security+, CEH and TryHackMe sit in a labelled "In preparation" rail |
-| 07 | Security | Method + four deep-dive pillars, linked to the Secure Auth Demo |
-| 08 | Skills | 3D force-directed skill graph |
-| 09 | Contact | Hardened form (below), optional end-to-end encrypted channel |
+| `/` | Hero, the proof film, portals to the other pages | **Proof film**: a pinned, scroll-scrubbed product film. The artefacts stack into one slab, explode into layers, then motion-blurred cuts dive into each one, where a figure is called out with a leader line to the exact detail it was read from (the Nmap scan, training curves, confusion matrix, running builds, six languages). It pulls back to the wordmark at the end. A play button runs it at film speed and a chapter rail jumps to any shot |
+| `/about` | Story, merit roadmap, credentials, skill graph | The roadmap tilts with the scroll: tipped back on the way in, flat while it's in use, tipped forward on the way out. Credentials stand up from lying tipped back. **Only verified credentials are shown as earned** (Cisco Ethical Hacker, IELTS); Security+, CEH and TryHackMe sit in a labelled "In preparation" rail |
+| `/labs` | Firewall policy sandbox, model-confidence threshold (optional on-device camera), live audit of this site's headers | **Rack**: the labs are units in an equipment rack beside the console. The rack swings into view, the units slide out as their LEDs come on, and the selected lab's unit pulls out while its panel slides into the console |
+| `/research` | Papers, synced from DataCite + OpenAlex, live BibTeX | **Deck**: a pile of sheets. Scrolling lifts each one off the top, and the BibTeX button turns a sheet over to its citation |
+| `/builds` | Eight case studies (`/projects/[slug]`), live GitHub commit matrix | **Ring**: the projects on a turning carousel that the scroll drives |
+| `/security` | Method, the defence layers, four deep-dive pillars | **Defence stack**: the request path as glass plates that scrolling pulls apart and walks down. Attack buttons drop a packet through it, and plates for defences that are off on this deployment (from `/api/status`) show dashed and let it through |
+| `/contact` | Hardened form (below), optional end-to-end encrypted channel | The form stands up as it arrives |
 
 Press <kbd>`</kbd> anywhere for the terminal (`help`, `roadmap`, `certs`, `security-audit`, `langs ja`, …).
 
@@ -114,7 +112,8 @@ All API routes are rate-limited and send `X-RateLimit-*` / `Retry-After` headers
 | `lib/education.ts` | Roadmap nodes (facts; text is in `messages/`) |
 | `lib/credentials.ts` | Credentials; `status: "earned"` only for things actually held |
 | `lib/labs.ts`, `lib/fer.ts` | Lab sample data and logic |
-| `lib/proof.ts` | The proof sequence: which artefact, where the camera lands, the figure shown, how much scroll each chapter takes |
+| `lib/proof.ts` | The film's evidence: which artefact, the figure read off it and the detail it was read from (the film's camera work is in `components/sections/Hypermotion.tsx`) |
+| `lib/defense.ts` | The security page's layers and attacks, and which layer stops which attack |
 | `messages/*.json` | All translated interface text |
 
 ## Known, accepted items

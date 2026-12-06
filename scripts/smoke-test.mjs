@@ -100,9 +100,23 @@ await check("security.txt is served and not expired", async () => {
   assert(Number.isFinite(expires) && expires > Date.now(), "Expires is missing or in the past: redeploy");
   return `expires ${new Date(expires).toISOString().slice(0, 10)}`;
 });
-await check("home page carries the proof sequence", async () => {
+await check("home page carries the proof film", async () => {
   const html = await (await get("/")).text();
   assert(html.includes('id="proof"'), "no #proof section in the HTML");
+  // the server renders the still version, so every figure is in the HTML
+  const missing = ["AES-256", "98%+", "22"].filter((figure) => !html.includes(figure));
+  assert(missing.length === 0, `figures missing: ${missing.join(", ")}`);
+});
+await check("every page renders its own section", async () => {
+  const pages = { "/about": "about", "/labs": "labs", "/research": "research", "/builds": "builds", "/security": "security", "/contact": "contact", "/fr/labs": "labs" };
+  const results = await Promise.all(Object.entries(pages).map(async ([path, id]) => [path, id, await get(path)]));
+  const broken = [];
+  for (const [path, id, r] of results) {
+    if (r.status !== 200) broken.push(`${path} → ${r.status}`);
+    else if (!(await r.text()).includes(`id="${id}"`)) broken.push(`${path} has no #${id}`);
+  }
+  assert(broken.length === 0, broken.join("; "));
+  return `${results.length} pages`;
 });
 
 // ── APIs ───────────────────────────────────────────────────────────────────

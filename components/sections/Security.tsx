@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useState } from "react";
+import DefenseStack from "@/components/scenes/DefenseStack";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { playCue } from "@/lib/audio";
 import { method, securityPillars } from "@/lib/site";
@@ -26,8 +27,10 @@ export default function Security() {
         lede="Cybersecurity is my major. Every claim below is implemented in the Secure Auth Demo, and this site's own headers can be audited live in the Labs."
       />
 
+      <DefenseStack />
+
       {/* Plan → Build → Audit → Maintain */}
-      <ol data-reveal className="mb-12 grid border-y border-line sm:grid-cols-2 lg:grid-cols-4">
+      <ol data-reveal className="mt-24 mb-12 grid border-y border-line sm:grid-cols-2 lg:grid-cols-4">
         {method.map((m, i) => (
           <li key={m.step} className="border-line px-5 py-6 sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0">
             <p className="font-mono text-[10px] tracking-[0.2em] text-faint uppercase">

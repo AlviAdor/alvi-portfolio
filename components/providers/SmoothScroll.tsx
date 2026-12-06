@@ -24,8 +24,11 @@ const MASK_OPEN = "inset(-20% -4% -20% -4%)";
  *  - publishes scroll metrics + pointer to the Zustand store for the WebGL scenes
  * and, for every page as it arrives:
  *  - starts it at the top (a back/forward navigation keeps the browser's position)
- *  - wires its [data-reveal] scroll animations ([data-reveal="mask"] wipes up out of a mask)
+ *  - wires its [data-reveal] scroll animations ([data-reveal="mask"] wipes up out of a mask,
+ *    [data-reveal="flip"] stands up from lying tipped back)
  *  - shears its [data-velocity] elements with scroll speed and drifts its [data-parallax] ones
+ *  - tilts its [data-tilt3d] panels with the scroll: tipped back as they come up the screen, flat
+ *    through the middle of their pass (so they read and work normally), tipped forward as they leave
  */
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   const reducedPref = useSceneStore((s) => s.reducedMotion);
@@ -163,7 +166,10 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       const limit = window.innerHeight * 0.92;
       const batch: Element[] = [];
       for (const el of waiting) {
-        if (el.getBoundingClientRect().top < limit) {
+        const r = el.getBoundingClientRect();
+        // a flipped panel lies tipped back on its bottom edge, so its projected top is far below its real one: measure up from the bottom
+        const top = el instanceof HTMLElement && el.dataset.reveal === "flip" ? r.bottom - el.offsetHeight : r.top;
+        if (top < limit) {
           batch.push(el);
           waiting.delete(el);
         }
@@ -171,10 +177,13 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       // cap the batch's total stagger so a fast scroll never leaves a long hidden tail
       if (batch.length) {
         const stagger = { amount: Math.min(0.5, batch.length * 0.08) };
-        const masked = batch.filter((el) => (el as HTMLElement).dataset.reveal === "mask");
-        const plain = batch.filter((el) => (el as HTMLElement).dataset.reveal !== "mask");
+        const kind = (el: Element) => (el as HTMLElement).dataset.reveal;
+        const masked = batch.filter((el) => kind(el) === "mask");
+        const flipped = batch.filter((el) => kind(el) === "flip");
+        const plain = batch.filter((el) => kind(el) !== "mask" && kind(el) !== "flip");
         if (plain.length) gsap.to(plain, { autoAlpha: 1, y: 0, duration: 1.1, ease: "expo.out", stagger, overwrite: "auto" });
         if (masked.length) gsap.to(masked, { y: 0, clipPath: MASK_OPEN, duration: 1.2, ease: "expo.out", stagger, overwrite: "auto" });
+        if (flipped.length) gsap.to(flipped, { autoAlpha: 1, y: 0, rotationX: 0, duration: 1.4, ease: "expo.out", stagger, overwrite: "auto" });
       }
       if (!waiting.size) stopWatching();
     };
@@ -194,6 +203,8 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       gsap.set(targets, { autoAlpha: 0, y: 36 });
       // headings stay visible but clipped below their baseline, then wipe up as they arrive
       gsap.set(document.querySelectorAll('[data-reveal="mask"]'), { autoAlpha: 1, y: 28, clipPath: MASK_CLOSED });
+      // panels lie tipped back on their bottom edge and stand up as they arrive
+      gsap.set(document.querySelectorAll('[data-reveal="flip"]'), { y: 70, rotationX: 52, transformPerspective: 1100, transformOrigin: "50% 100%" });
       targets.forEach((el) => waiting.add(el));
 
       // data-velocity="0.5" halves the lean (large cards), empty means full strength (headings)
@@ -202,6 +213,15 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
         const amount = Number(el.dataset.parallax) || 8;
         gsap.fromTo(el, { yPercent: -amount }, { yPercent: amount, ease: "none", scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true } });
+      });
+      // data-tilt3d="16": how far (degrees) the panel is tipped back on the way in
+      gsap.utils.toArray<HTMLElement>("[data-tilt3d]").forEach((el) => {
+        const amount = Number(el.dataset.tilt3d) || 14;
+        gsap
+          .timeline({ scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.5 } })
+          .fromTo(el, { rotationX: amount, y: 48, transformPerspective: 1600, transformOrigin: "50% 100%" }, { rotationX: 0, y: 0, duration: 0.3, ease: "none" })
+          .to(el, { rotationX: 0, duration: 0.42 })
+          .to(el, { rotationX: -amount * 0.45, transformOrigin: "50% 0%", duration: 0.28, ease: "none" });
       });
     });
     if (!reduced) {

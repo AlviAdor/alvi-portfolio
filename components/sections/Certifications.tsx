@@ -64,7 +64,7 @@ export default function Certifications() {
       </p>
       <div className="grid gap-6 sm:grid-cols-2">
         {earnedCredentials.map((c) => (
-          <div key={c.id} data-reveal>
+          <div key={c.id} data-reveal="flip">
             <Card c={c} goal={false} />
           </div>
         ))}
@@ -79,7 +79,7 @@ export default function Certifications() {
       </p>
       <div className="mt-6 grid gap-6 sm:grid-cols-3">
         {goalCredentials.map((c) => (
-          <div key={c.id} data-reveal>
+          <div key={c.id} data-reveal="flip">
             <Card c={c} goal />
           </div>
         ))}

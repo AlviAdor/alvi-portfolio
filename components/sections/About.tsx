@@ -49,12 +49,12 @@ export default function About({ data }: { data: TerminalData }) {
 
         <div className="flex flex-col gap-12">
           <div className="grid gap-10 md:grid-cols-2">
-            <article data-reveal>
+            <article data-reveal="flip">
               <p className="eyebrow">Security track</p>
               <h3 className="mt-4 text-2xl font-semibold tracking-tight">Systems built for hostile input</h3>
               <p className="mt-4 text-sm leading-relaxed text-mute">{story.engineering}</p>
             </article>
-            <article data-reveal>
+            <article data-reveal="flip">
               <p className="eyebrow !text-ion-soft">AI track</p>
               <h3 className="mt-4 text-2xl font-semibold tracking-tight">Vision models under real constraints</h3>
               <p className="mt-4 text-sm leading-relaxed text-mute">{story.research}</p>
