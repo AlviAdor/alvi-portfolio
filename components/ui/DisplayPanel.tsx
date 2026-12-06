@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { SlidersHorizontal, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { playCue } from "@/lib/audio";
 import { useSceneStore } from "@/lib/store";
@@ -40,6 +41,7 @@ function load(): DisplayPrefs {
 }
 
 export default function DisplayPanel() {
+  const t = useTranslations("ui.display");
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState<DisplayPrefs>(DEFAULTS);
   const panel = useRef<HTMLDivElement>(null);
@@ -75,9 +77,9 @@ export default function DisplayPanel() {
   };
 
   const toggles: [keyof Omit<DisplayPrefs, "scale">, string, string][] = [
-    ["readable", "Readable font", "System sans-serif, no letter-spacing"],
-    ["reduceMotion", "Reduced motion", "Stops smooth scroll, WebGL and animation"],
-    ["contrast", "High contrast", "Brighter text and borders, no grain"],
+    ["readable", t("readable"), t("readableHint")],
+    ["reduceMotion", t("motion"), t("motionHint")],
+    ["contrast", t("contrast"), t("contrastHint")],
   ];
 
   return (
@@ -87,7 +89,7 @@ export default function DisplayPanel() {
         type="button"
         aria-expanded={open}
         aria-controls="display-panel"
-        aria-label="Display settings"
+        aria-label={t("button")}
         onClick={() => setOpen((o) => !o)}
         className={`grid size-8 place-items-center border transition-colors ${open ? "border-neon text-neon" : "border-line text-mute hover:text-ink"}`}
       >
@@ -99,7 +101,7 @@ export default function DisplayPanel() {
             ref={panel}
             id="display-panel"
             role="dialog"
-            aria-label="Display settings"
+            aria-label={t("button")}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
@@ -107,8 +109,8 @@ export default function DisplayPanel() {
             className="absolute top-11 right-0 w-72 border border-line bg-panel p-5 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9)]"
           >
             <div className="mb-4 flex items-center justify-between">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-neon uppercase">Display</p>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close display settings" className="text-mute hover:text-ink">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-neon uppercase">{t("title")}</p>
+              <button type="button" onClick={() => setOpen(false)} aria-label={t("close")} className="text-mute hover:text-ink">
                 <X className="size-3.5" />
               </button>
             </div>

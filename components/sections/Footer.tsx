@@ -12,6 +12,7 @@ import { site } from "@/lib/site";
 export default function Footer({ builtAt, deploy }: { builtAt: string; deploy: Deployment }) {
   const t = useTranslations("footer");
   const tn = useTranslations("nav");
+  const ts = useTranslations("site");
   const year = new Date(builtAt).getUTCFullYear();
 
   return (
@@ -20,7 +21,7 @@ export default function Footer({ builtAt, deploy }: { builtAt: string; deploy: D
         <div>
           <p className="mt-4 text-3xl font-semibold tracking-tight">{site.handle}</p>
           <p className="mt-2 max-w-sm text-sm text-mute">
-            {t("roles")}. {t("based", { location: site.location })}
+            {t("roles")}. {t("based", { location: ts("location") })}
           </p>
           <div className="mt-6">
             <SoundToggle withLabel />

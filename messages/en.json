@@ -25,11 +25,11 @@
     "contact": "Contact",
     "terminal": "Terminal",
     "login": "Login",
-    "menu": "Menu"
+    "menu": "Menu",
+    "primary": "Primary"
   },
   "language": {
-    "label": "Language",
-    "notice": "This translation hasn't been reviewed by a native speaker yet. The core narrative sections stay in English for now."
+    "label": "Language"
   },
   "hero": {
     "badge": "Open to ML / AI internships & research collaborations",
@@ -44,7 +44,8 @@
     "modeDefense": "Defense",
     "modeNeuralDesc": "Neural-network explorer",
     "modeDefenseDesc": "Threat-defense matrix",
-    "hint": "move · click · scroll"
+    "hint": "move · click · scroll",
+    "sceneMode": "Scene mode"
   },
   "proof": {
     "label": "The proof, at your speed",
@@ -228,8 +229,8 @@
       "byDefault": "default-deny",
       "byRule": "rule",
       "scoreTitle": "Policy result",
-      "aligned": "of {total} match a safe baseline",
-      "exposed": "over-exposed",
+      "aligned": "<score>{correct}</score> of {total} match a safe baseline",
+      "exposed": "{count} over-exposed",
       "exposedHint": "A policy that allows something a careful default-deny would block.",
       "clean": "No over-exposure. Clean policy.",
       "packets": {
@@ -241,7 +242,8 @@
         "egress-https": "Outbound API call (HTTPS)",
         "ping": "Inbound echo request (ping)",
         "mssql": "Inbound database port (MSSQL)"
-      }
+      },
+      "removeRule": "Remove rule"
     },
     "fer": {
       "title": "Confidence threshold explorer",
@@ -266,7 +268,8 @@
         "fear": "Fear",
         "disgust": "Disgust",
         "anger": "Anger"
-      }
+      },
+      "distribution": "Emotion distribution"
     },
     "headers": {
       "title": "Audit this site's response headers",
@@ -401,7 +404,850 @@
       "hire": "jump to the contact form",
       "sound": "toggle interface sound",
       "clear": "clear the screen",
-      "exit": "close the terminal"
+      "exit": "close the terminal",
+      "skills": "skill matrix grouped by discipline",
+      "papers": "publications & work in progress",
+      "bib": "print BibTeX for paper n",
+      "security": "how security is built in, four pillars",
+      "open": "github | linkedin | researchgate | email | demo",
+      "whoami": "identify the current session"
+    },
+    "research": "research",
+    "engineering": "engineering",
+    "roadmapHint": "→ open /about for the interactive roadmap",
+    "statusFetch": "fetching /api/status …",
+    "headersHint": "run the Headers lab for the full header audit.",
+    "statusDown": "status endpoint unreachable.",
+    "labsOpening": "opening the hands-on labs…",
+    "langsUsage": "usage: langs [{list}]",
+    "switching": "switching to {name}…",
+    "unknownLocale": "unknown locale: {code}",
+    "noPapers": "No records synced yet.",
+    "cites": "{count, plural, one {# cite} other {# cites}}",
+    "bibHint": "bib [n] prints a citation.",
+    "bibUsage": "usage: bib [1-{count}]",
+    "copied": "✓ copied to clipboard",
+    "caseStudies": "case studies",
+    "liveRepos": "live on github · {count} repos",
+    "proof": "proof: open /projects/secure-auth-demo",
+    "contactHint": "type `hire` to open the contact form.",
+    "openUsage": "usage: open [{list}]",
+    "opening": "opening {target}…",
+    "hire": "routing to the contact form…",
+    "soundOn": "interface audio enabled",
+    "soundOff": "interface audio muted",
+    "whoami": "guest@{host}: visitor session, read-only. Recruiter mode unlocks with `hire`.",
+    "sudo": "nice try. permission denied: this incident will be reported to /dev/null",
+    "notFound": "command not found: {cmd}. Try `help`.",
+    "input": "Terminal command",
+    "dialog": "Interactive terminal",
+    "close": "Close terminal"
+  },
+  "site": {
+    "roles": [
+      "Cybersecurity & DevSecOps Engineer",
+      "AI / Computer-Vision Researcher",
+      "Full-Stack Architect"
+    ],
+    "location": "Dhaka, Bangladesh",
+    "education": "B.Sc. CSE, American International University–Bangladesh (Cybersecurity major, ML minor)",
+    "portraitAlt": "Portrait of Md. Faizal Alvi Sarker in a light grey suit and black shirt",
+    "title": "Cybersecurity × AI Research",
+    "description": "Md. Faizal Alvi Sarker (Alvi Ador): cybersecurity & DevSecOps engineer and AI / computer-vision researcher. Hardened, multilingual, interactive portfolio.",
+    "skip": "Skip to content"
+  },
+  "about": {
+    "lede": "Computer Science & Engineering student with a specific obsession: software that holds up when someone actually tries to break it, not just when a demo goes well. Early-career, self-taught in most of the parts that matter, and allergic to claiming something works when I haven't checked.",
+    "securityBody": "I ship the systems around the models: role-separated PHP/MySQL back ends, a zero-knowledge encrypted inbox and chat built on the Web Crypto API, .NET desktop tools, an OpenGL monastery and WebGL front ends like this one. Security is the lens I run every project through, because it's the field where \"looks like it works\" and \"actually works\" are most dangerously far apart.",
+    "aiBody": "I build and stress-test vision models under real constraints: small parameter budgets, imbalanced classes and honest evaluation. I trained a CNN from scratch to 98%+ validation accuracy without a pretrained backbone, and co-authored work on lightweight, cost-sensitive facial emotion recognition for real-time use in healthcare and surveillance. Right now: Cancer Sense, my undergraduate thesis on whether pan-cancer classifiers trained on TCGA can be trusted on RNA-seq from other cohorts, and a confusion-aware multi-scale CNN for retinal OCT. My interval-stratified benchmark of C2-beacon detection is accepted at ICCIT 2026 for oral presentation.",
+    "fieldNotes": [
+      {
+        "title": "Cryptography that actually had to be correct",
+        "body": "Reading about RSA-OAEP and AES-256-GCM is one thing. Getting a browser to wrap a one-time key with a public key, with the padding, IV handling and key derivation all correct enough to decrypt back to the original message, took several wrong attempts that silently produced garbage, and a lot of reading the Web Crypto spec instead of the first Stack Overflow answer."
+      },
+      {
+        "title": "A rendering pipeline with no safety net",
+        "body": "Somapura Mahavihara was my first real graphics project, built on raw OpenGL. Transformation matrices and camera math look clean in a textbook and a lot less clean when your scene renders upside down. There's no abstraction layer to blame, just you and the math."
+      },
+      {
+        "title": "A penetration test with no hints",
+        "body": "An IP address and nothing else. No known vulnerability to confirm, no walkthrough. Just Nmap, a lot of reading about what an outdated FTP daemon actually was, and the slow work of confirming an exploit would work before trying it for real."
+      },
+      {
+        "title": "A model that had to generalize, not memorize",
+        "body": "It's easy to push a CNN's training accuracy near 100%, which usually means something is wrong. Getting training and validation curves to track each other meant actually understanding regularization and data splits, not running more epochs and hoping."
+      },
+      {
+        "title": "Coursework plus projects nobody assigned",
+        "body": "Most of what's on this site wasn't required for a grade. Building it anyway, on top of a full course load, meant a lot of late nights deciding a side project mattered more than finishing early. I'd make that trade again every time."
+      }
+    ],
+    "eyebrow": "About & story",
+    "title": "Two disciplines, <muted>one obsession:</muted> making intelligent systems that actually run.",
+    "portraitHint": "Hover or tap for a face scan. The background swap runs entirely in your browser.",
+    "securityTrack": "Security track",
+    "securityTitle": "Systems built for hostile input",
+    "aiTrack": "AI track",
+    "aiTitle": "Vision models under real constraints",
+    "stats": {
+      "papers": "{count, plural, one {paper on record} other {papers on record}}",
+      "inProgress": "research lines in progress",
+      "builds": "documented builds"
+    },
+    "fieldNotesTitle": "Field notes · what didn't work the first time"
+  },
+  "research": {
+    "papers": {
+      "fer-cost-sensitive-2026": {
+        "venue": "ResearchGate preprint",
+        "summary": "A compact EfficientNet-style FER pipeline trained with a cost-sensitive objective so that rare, clinically important expressions are not drowned out by majority classes. It is designed for real-time inference on modest hardware in healthcare monitoring and smart-surveillance settings.",
+        "tags": [
+          "Facial Emotion Recognition",
+          "EfficientNet",
+          "Cost-sensitive learning",
+          "Real-time"
+        ]
+      },
+      "cancersense": {
+        "venue": "Undergraduate thesis (in progress)",
+        "note": "Journal manuscript in preparation",
+        "summary": "Tests whether cancer-type classifiers trained on TCGA gene expression hold up on RNA-seq from other cohorts. Ten models reach 95.7–98.3% accuracy inside TCGA, but every one falls on outside cohorts (the reference ensemble to 66.6% on MET500 metastases), and neither the mix of cancer types nor label errors explains the gap. The study covers calibration, 99% conformal shortlists and how to repair them, unknown-cancer detection, and training with normal tissue mixed in, which raises accuracy outside TCGA.",
+        "tags": [
+          "Cancer genomics",
+          "RNA-seq",
+          "Conformal prediction",
+          "Distribution shift"
+        ]
+      },
+      "oct-c8-multiscale": {
+        "venue": "Manuscript in preparation",
+        "summary": "A multi-scale CNN backbone with an auxiliary confusion-aware head for the eight OCT-C8 classes (AMD, CNV, CSR, DME, DR, Drusen, MH, Normal), evaluated with a held-out test set that never touches model selection, seed-averaged comparisons and Grad-CAM explanations.",
+        "tags": [
+          "Medical imaging",
+          "Multi-scale CNN",
+          "Grad-CAM",
+          "PyTorch"
+        ]
+      },
+      "quiet-signal-c2": {
+        "venue": "ICCIT 2026",
+        "note": "Accepted for oral presentation",
+        "summary": "Benchmarks Suricata signatures against Random Forest, kNN and histogram gradient boosting on IoT-23, CTU-13 and a synthetic corpus with known beacon interval and jitter. Results are stratified by beacon interval to show where detectors degrade as command-and-control traffic gets slower and quieter.",
+        "tags": [
+          "Network security",
+          "C2 beaconing",
+          "Gradient boosting",
+          "IoT-23"
+        ]
+      }
+    },
+    "eyebrow": "Research breakthroughs",
+    "title": "Lightweight models, <muted>honest evaluation.</muted>",
+    "lede": "Efficient facial-emotion recognition, medical imaging and network-security ML. Records sync automatically from the DOI registry that ResearchGate publishes to, with citation counts and open-access PDFs from OpenAlex.",
+    "allCitations": "All citations (.bib)",
+    "profile": "ResearchGate profile ↗",
+    "synced": "Synced via {via}",
+    "curated": "curated records",
+    "liveUnavailable": "Live sync unavailable, showing curated records.",
+    "status": {
+      "published": "Published",
+      "accepted": "Accepted",
+      "preprint": "Preprint",
+      "inProgress": "In progress"
+    },
+    "citations": "{count, plural, one {# citation} other {# citations}}",
+    "noDate": "n.d.",
+    "fullRecord": "Full record",
+    "copyBibtex": "Copy BibTeX",
+    "back": "Back to the paper",
+    "papersNav": "Papers",
+    "affiliations": {
+      "aiub": "American International University–Bangladesh (AIUB)"
+    }
+  },
+  "builds": {
+    "category": {
+      "security": "Security",
+      "fullstack": "Full-stack",
+      "ml": "Machine learning",
+      "graphics": "Graphics",
+      "apps": "Applications"
+    },
+    "notes": {
+      "shopify-3d-store": "3D storefront experiment built in TypeScript.",
+      "Demo-Shop": "A demo storefront that shows clients what their site could look like before a line of production code is written.",
+      "Sales-Intelligence-Data-Analysis": "Data cleaning, analysis and visualisation of a sales dataset with Pandas, NumPy and Matplotlib.",
+      "lumina-dental": "PHP website for a dental practice.",
+      "portfolio": "The previous security-focused portfolio, plus the Secure Auth Demo's PHP source in demos/secure-auth."
+    },
+    "eyebrow": "Builds & web architecture",
+    "title": "Specific things that exist, <muted>run, and do what they claim to.</muted>",
+    "lede": "Eight case studies, each with the full write-up, screenshots and source, plus a live feed of everything else on GitHub, re-fetched on the edge every hour.",
+    "allCaseStudies": "All case studies",
+    "alsoOnGithub": "Also on GitHub · live",
+    "sourceOnGithub": "Source on GitHub.",
+    "updated": "updated {ago}",
+    "degraded": "GitHub sync degraded. Showing the cached project list.",
+    "ring": {
+      "prev": "Previous case study",
+      "next": "Next case study",
+      "hint": "Scroll or drag the ring"
+    },
+    "matrix": {
+      "title": "Commit activity · last {weeks} weeks",
+      "commitsUnit": "{count, plural, one {commit} other {commits}}",
+      "pushesUnit": "{count, plural, one {push} other {pushes}}",
+      "commits": "commits",
+      "pushes": "pushes",
+      "activeDays": "active days",
+      "streak": "best streak",
+      "rateLimited": "GitHub rate-limited; the matrix refreshes within the hour.",
+      "hover": "Hover a cell to inspect a day.",
+      "aria": "{count, plural, one {# commit} other {# commits}} over {weeks} weeks",
+      "ariaPushes": "{count, plural, one {# push} other {# pushes}} over {weeks} weeks",
+      "less": "less",
+      "more": "more"
+    }
+  },
+  "projects": {
+    "secure-auth-demo": {
+      "title": "Secure Auth Demo",
+      "kicker": "Featured build · PHP / MySQL",
+      "summary": "Zero-knowledge encrypted contact inbox and end-to-end encrypted chat. A working app that backs up every security claim on this site with code you can run.",
+      "shots": [
+        {
+          "alt": "Secure Auth Demo registration screen",
+          "caption": "Registration: your keypair is generated in-browser"
+        }
+      ]
+    },
+    "security-assessment": {
+      "title": "Isolated Network Security Assessment",
+      "kicker": "Security · Penetration test",
+      "summary": "A hands-on penetration test of an unknown host: from an IP address and nothing else to a root shell, with evidence at every step.",
+      "shots": [
+        {
+          "alt": "Nmap scan from the isolated network security assessment",
+          "caption": "Initial Nmap recon"
+        },
+        {
+          "alt": "Metasploit session showing root access gained on the isolated target",
+          "caption": "Root shell via the ProFTPD backdoor"
+        }
+      ]
+    },
+    "cnn-custom-dataset": {
+      "title": "CNN on a Custom Dataset",
+      "kicker": "Machine learning · Python",
+      "summary": "A convolutional network trained from scratch with no pretrained backbone, reaching 98%+ validation accuracy across three classes of animal faces.",
+      "shots": [
+        {
+          "alt": "Confusion matrix showing CNN classification accuracy across three classes",
+          "caption": "Confusion matrix, 3-class validation set"
+        },
+        {
+          "alt": "Loss and accuracy curves from training the custom-dataset CNN",
+          "caption": "Training vs. validation loss and accuracy, 15 epochs"
+        }
+      ]
+    },
+    "ans-hospital": {
+      "title": "ANS Hospital Management System",
+      "kicker": "Full-stack · PHP / MySQL",
+      "summary": "A role-based hospital system for sensitive patient data, with MVC architecture, server-side role checks on every request, and parameterized queries throughout.",
+      "shots": [
+        {
+          "alt": "ANS Hospital project banner",
+          "caption": "Project banner"
+        },
+        {
+          "alt": "ANS Hospital Management System live login screen",
+          "caption": "Live login screen"
+        }
+      ]
+    },
+    "somapura-mahavihara": {
+      "title": "Somapura Mahavihara",
+      "kicker": "Graphics · C++ / OpenGL",
+      "summary": "A computer-graphics recreation of a 1,200-year-old UNESCO-listed monastery, built directly on OpenGL and FreeGLUT with no game engine.",
+      "shots": []
+    },
+    "dx-ball": {
+      "title": "DX-Ball",
+      "kicker": "Applications · Python",
+      "summary": "A brick-breaker that outgrew its prototype: five distinct modes, a boost and combo system, and fully configurable, persisted settings.",
+      "shots": [
+        {
+          "alt": "DX-Ball main menu with game modes and best scores",
+          "caption": "Mode select, with per-mode best scores"
+        },
+        {
+          "alt": "DX-Ball in-game screenshot with live score and boost guide",
+          "caption": "Mid-run, Classic mode"
+        },
+        {
+          "alt": "DX-Ball settings screen",
+          "caption": "Settings"
+        }
+      ]
+    },
+    "mobile-shop-management": {
+      "title": "Mobile Shop Management",
+      "kicker": "Applications · C# / .NET",
+      "summary": "A Windows desktop app for a real small phone shop: stock, customers and records, with password-gated deletion so a misclick can't wipe data.",
+      "shots": []
+    },
+    "tourismo": {
+      "title": "Tourismo",
+      "kicker": "Applications · Java",
+      "summary": "A Java desktop app with login, registration and article browsing, built to practice object-oriented structure with a package-per-concern layout.",
+      "shots": []
+    }
+  },
+  "caseStudies": {
+    "secure-auth-demo": {
+      "headline": "Secure Auth Demo: the app that backs up every security claim on this site.",
+      "highlights": [
+        {
+          "label": "Zero-knowledge",
+          "title": "Encrypted contact inbox",
+          "body": "Messages are RSA-OAEP + AES-256-GCM encrypted in the visitor's browser with my public key. The server stores only ciphertext, and there is no code path that could decrypt it, even if I wanted one."
+        },
+        {
+          "label": "End-to-end",
+          "title": "Invite-to-chat",
+          "body": "I can invite a sender into a private chat. They get temporary credentials, set their own password, and get their own keypair generated client-side. Every message after that is encrypted twice, once per participant, before it leaves the browser."
+        },
+        {
+          "label": "Hardened",
+          "title": "Real account security",
+          "body": "Argon2id/bcrypt password hashing, CSRF tokens on every state-changing request, five-strike rate limiting with lockout, and a CAPTCHA enforced server-side, not just hidden in the UI."
+        }
+      ],
+      "storyTitle": "Why this exists",
+      "story": [
+        "My security write-ups make specific, checkable claims: rate limiting, parameterized queries, session hardening, encrypted messaging. I got tired of security pages that assert these things in prose with no way to verify them, so I built a real app to back them up instead of writing another paragraph about best practices.",
+        "The part I'm most proud of is the contact inbox. Your message is encrypted in your browser with the Web Crypto API before it's ever sent, using a keypair whose private half never leaves local storage and is protected by a key derived from my own login password. I can open phpMyAdmin, stare at the raw database rows and see nothing but ciphertext. It only turns back into words in my browser, after I type my password.",
+        "From there it extends into an end-to-end encrypted chat, with voice and video over WebRTC (DTLS-SRTP, peer to peer) and even the call-setup signalling encrypted the same way as a message. Attachments are encrypted client-side too, filename included. The server's job is just to store and relay bytes it can't read.",
+        "Getting there took real cryptography that had to be correct. Wrapping a one-time AES key with an RSA public key, and getting the padding, IV handling and key derivation right enough to decrypt back to the original message, took several wrong attempts that silently produced garbage. Most of the fix came from reading the Web Crypto spec instead of the first Stack Overflow answer."
+      ]
+    },
+    "security-assessment": {
+      "headline": "A full penetration test, from zero information to root, documented end to end.",
+      "highlights": [
+        {
+          "label": "Recon",
+          "title": "No prior information",
+          "body": "Given nothing but an IP in an isolated virtual network, Nmap enumeration found three open ports (FTP, SSH and HTTP). Everything that followed started there."
+        },
+        {
+          "label": "Exploitation",
+          "title": "A real backdoor, really used",
+          "body": "Service fingerprinting identified ProFTPD 1.3.3c, the release whose distributed source was backdoored. Metasploit's matching module opened a shell, and whoami returned root on the first attempt."
+        },
+        {
+          "label": "Evidence",
+          "title": "Every step captured, not claimed",
+          "body": "Wireshark packet capture, exploit output and command history are all in the report. It's a walkthrough with proof at each step, not a plausible-sounding summary."
+        }
+      ],
+      "storyTitle": "What the assessment actually covered",
+      "story": [
+        "The premise was simple: here's an IP address on an isolated virtual network, here's a Kali Linux attacker box, find out everything you can and see how far you can get. No hints, no prior knowledge of the target.",
+        "Nmap's initial scan found three open ports, and a service/version scan identified the FTP daemon as ProFTPD 1.3.3c, the release whose source tarball was compromised with a command-execution backdoor. Metasploit had a matching module; running it opened a shell with root privileges.",
+        "From there the assessment went further than \"got a shell\". A packet capture of an FTP session recovered plaintext credentials, which led to cracking a non-system account's password to demonstrate credential-reuse risk. The report closes with concrete remediation: patch the outdated FTP service, segment the network, and stop reusing passwords across accounts.",
+        "The value for me wasn't \"I ran a tool and it worked\". It was connecting the dots: recon tells you what's running, version identification tells you what's vulnerable, and exploitation only works because the first two steps were done properly. That mindset now shows up in how I build and secure software."
+      ]
+    },
+    "cnn-custom-dataset": {
+      "headline": "A convolutional neural network, trained from scratch, not fine-tuned from a pretrained model.",
+      "highlights": [
+        {
+          "label": "Architecture",
+          "title": "Built, not borrowed",
+          "body": "The CNN was designed and trained from scratch with no pretrained backbone, so every weight in it was learned on this dataset alone."
+        },
+        {
+          "label": "Results",
+          "title": "98%+ validation accuracy",
+          "body": "Across three classes (cat, dog and wild animal faces) the confusion matrix is close to diagonal: a small handful of misclassifications out of roughly 1,500 validation images."
+        },
+        {
+          "label": "Training",
+          "title": "Watched, not assumed",
+          "body": "Loss and accuracy were tracked across 15 epochs for both training and validation sets, which is what actually shows whether a model is learning or memorizing."
+        }
+      ],
+      "storyTitle": "What \"from scratch\" actually means here",
+      "story": [
+        "For a Computer Vision and Pattern Recognition assignment, the brief was to build and train a CNN on a custom dataset, in this case AFHQ-style cat, dog and wildlife face images. The constraint that mattered was no pretrained backbone. Every convolutional filter learned its weights from this dataset alone, which is a meaningfully harder exercise than fine-tuning a ResNet.",
+        "The training curves matter to me more than the final accuracy. Training and validation loss drop and plateau together without the validation curve diverging upward, which tells you the model generalized rather than memorized. Getting there meant actually understanding regularization and data splits, not just running more epochs and hoping.",
+        "The confusion matrix backs that up. Of roughly 500 validation images per class, the vast majority land on the diagonal. The \"wild\" class shows slightly more confusion with \"dog\" than the other pairs do, which tracks: several wild species in the set have dog-like facial structure."
+      ]
+    },
+    "ans-hospital": {
+      "headline": "ANS Hospital Management System, built for real patient data, not a toy CRUD demo.",
+      "highlights": [
+        {
+          "label": "Access",
+          "title": "Role-based staff accounts",
+          "body": "Doctors, admissions staff and administrators each see a different dashboard, enforced server-side on every request, not just hidden in the UI."
+        },
+        {
+          "label": "Integrity",
+          "title": "Normalized patient records",
+          "body": "Admissions, diagnoses and billing live in a properly normalized schema, reached only through parameterized queries. There's no string-built SQL anywhere in the codebase."
+        },
+        {
+          "label": "Validation",
+          "title": "Server-side on every write",
+          "body": "Every form (registration, appointments, diagnosis entry, billing) is re-validated server-side, regardless of what the client already checked."
+        }
+      ],
+      "storyTitle": "Why I built it this way",
+      "story": [
+        "This started as a university Web Technology project with a teammate. I used it to practice something I kept reading about but hadn't done: an MVC architecture with real role separation, not a login check sprinkled on top of a flat script.",
+        "Staff roles have genuinely different capabilities. A doctor can enter diagnoses and update patient records, front-desk staff register patients and manage appointments, and only an admin can manage other accounts. That separation is enforced in the controller layer on every request, not by hiding buttons in the view.",
+        "Most of my time went into the boring-sounding parts: session handling that survives a refresh without leaking state between roles, a schema normalized enough that updating one record can't silently desync another, and validation consistent enough that a malformed request from curl is rejected exactly like a malformed form submission.",
+        "It's still a student project, not a HIPAA-compliant production system. But the habits in it (parameterized queries, role checks on every controller action, session integrity) carried into everything I've built since, including the Secure Auth Demo."
+      ]
+    },
+    "somapura-mahavihara": {
+      "headline": "Somapura Mahavihara: a computer-graphics recreation of a 1,200-year-old monastery.",
+      "highlights": [
+        {
+          "label": "Rendering",
+          "title": "Built directly on OpenGL",
+          "body": "No game engine. The scene graph, camera and lighting are hand-written against raw OpenGL and FreeGLUT, so every visual decision is one I made explicitly."
+        },
+        {
+          "label": "Scenes",
+          "title": "Multiple interchangeable views",
+          "body": "Several distinct scenes of the monastery complex, switchable by keyboard, each with its own camera framing and lighting setup."
+        },
+        {
+          "label": "Audio",
+          "title": "Not a silent render",
+          "body": "Ambient audio layered into the scenes, so it's an experience to move through rather than a static model viewer."
+        }
+      ],
+      "storyTitle": "Why build a renderer instead of using a game engine",
+      "story": [
+        "Somapura Mahavihara is a UNESCO World Heritage site in Bangladesh and one of the largest known Buddhist monasteries south of the Himalayas. Reconstructing a real historical structure forces you to deal with proportion, layout and lighting that have to look right, not just render without crashing.",
+        "I built it on OpenGL and FreeGLUT because the point was understanding the rendering pipeline itself (transformations, camera matrices, lighting models), not an engine's abstraction layer. Matrices that look clean in a textbook are a lot less clean when your scene renders upside down. There's nothing to blame but you and the math.",
+        "It's the project furthest from security work, and I keep it in the list for exactly that reason: it's real, finished, non-trivial C++ in a completely different domain."
+      ]
+    },
+    "dx-ball": {
+      "headline": "DX-Ball: a brick-breaker that outgrew its own prototype.",
+      "highlights": [
+        {
+          "label": "Modes",
+          "title": "Five distinct ways to play",
+          "body": "Classic for a balanced run, Speed for risk and reward, Zen for a relaxed survival pace, Rapid Fire for chaos, and Gauntlet, which ramps difficulty continuously the longer you survive."
+        },
+        {
+          "label": "Systems",
+          "title": "Boosts and scoring that matter",
+          "body": "Power-ups spawn mid-run (extra life, wider paddle, slower ball, score multipliers, bonus time), each with its own visual tell, plus a combo multiplier for consecutive pickups."
+        },
+        {
+          "label": "Settings",
+          "title": "Actually configurable",
+          "body": "Ball colour and radius, paddle speed, sound with a volume slider, a boost-animation toggle and a light/dark theme, all persisted between sessions."
+        }
+      ],
+      "storyTitle": "Why five modes instead of one",
+      "story": [
+        "DX-Ball started as the brick-breaker clone everyone builds once: paddle, ball, bricks, done in an afternoon. What kept me coming back was realizing that \"keep the ball alive\" supports far more variety than one difficulty curve.",
+        "Each mode changes the actual rules, not just a speed multiplier. Zen is deliberately forgiving, Rapid Fire leans into frequent hazards, and Gauntlet ramps difficulty continuously so a single run goes from easy to genuinely hard without a level transition.",
+        "The settings screen was worth building properly. Ball radius and paddle speed sound like minor tuning values, but they change how a mode feels. Persisting them, along with a best score per mode, is what made it feel like a real small game instead of a script I run once and forget."
+      ]
+    },
+    "mobile-shop-management": {
+      "headline": "Mobile Shop Management: a desktop app for a problem I actually watched someone have.",
+      "highlights": [
+        {
+          "label": "Inventory",
+          "title": "Phones in, phones out",
+          "body": "Add new stock with model, price and quantity. The view updates live as records are added, edited or sold."
+        },
+        {
+          "label": "Customers",
+          "title": "A real customer ledger",
+          "body": "Track who bought what, keep contact details on file, and pull up a customer's history without digging through paper receipts."
+        },
+        {
+          "label": "Protected",
+          "title": "Password-gated deletion",
+          "body": "Deleting a stock or customer record requires a password prompt, so a misclick during a busy shift can't silently wipe data."
+        }
+      ],
+      "storyTitle": "Why a desktop app, not a web app",
+      "story": [
+        "This was built for a small mobile-phone shop's day-to-day: adding stock, logging sales, keeping a customer list, and not losing any of it to a crashed spreadsheet. The shop has one computer and the owner wanted something that opens and just works, so a Windows Forms app made more sense than a web app.",
+        "The feature I took the most care over sounds the most minor: deletion is password-gated. An accidental delete during a busy afternoon is a real problem, so removing anything requires a deliberate password prompt rather than a confirm dialog someone clicks through on autopilot.",
+        "It's deliberately scoped to what the shop needed rather than a general-purpose POS system. No feature in it exists because it sounded impressive to build."
+      ]
+    },
+    "tourismo": {
+      "headline": "Tourismo: a Java desktop app built to practice OOP, not just use it.",
+      "highlights": [
+        {
+          "label": "Flow",
+          "title": "Login, registration, homepage",
+          "body": "A complete account flow (authenticate existing users, register new ones, land on a central homepage), with each step a distinct, testable module."
+        },
+        {
+          "label": "Content",
+          "title": "Eight article modules",
+          "body": "A modular article system with eight separate content modules, each its own class, showing composition over one monolithic content blob."
+        },
+        {
+          "label": "Structure",
+          "title": "Package-per-concern",
+          "body": "Separate packages for Articles, Homepage, LoginClass and Registration: the structure you'd want in something bigger, practised at a size you can hold in your head."
+        }
+      ],
+      "storyTitle": "Why this one is about structure, not features",
+      "story": [
+        "Tourismo is functionally modest on purpose. The point was practising object-oriented structure, with separate packages for login, registration, the homepage and article content rather than one script that does everything.",
+        "Eight article modules exist as eight classes rather than eight database rows or eight if-branches. That's a deliberate, maybe slightly over-engineered choice, because the assignment was about demonstrating OOP principles and a flat structure wouldn't have shown that.",
+        "It's smaller than the others here. I keep it because it's a clean example of package-per-concern structure applied consistently, a habit that scales far better than the project where I learned it."
+      ]
+    }
+  },
+  "security": {
+    "method": [
+      {
+        "step": "Plan",
+        "body": "Design threats before code. Map attack vectors, data flows and access controls up front."
+      },
+      {
+        "step": "Build",
+        "body": "Verified libraries, parameterized queries, encryption. Every input is questioned; defaults are secure."
+      },
+      {
+        "step": "Audit",
+        "body": "Test for logic flaws, injection, session hijacking and side channels before anything ships."
+      },
+      {
+        "step": "Maintain",
+        "body": "Patch, monitor logs, rotate credentials, and respond to incidents quickly."
+      }
+    ],
+    "pillars": {
+      "authentication": {
+        "title": "Authentication",
+        "tagline": "Verified before anything else happens.",
+        "statement": "Rate-limited logins, a CAPTCHA that can't be skipped by hiding it, and sessions that rotate on every privilege change. Authentication isn't a form that calls it a day once a password matches; it's enforced server-side, every time, the same way.",
+        "controls": [
+          {
+            "label": "Protection",
+            "title": "Rate limiting",
+            "body": "Brute-force attempts are throttled. Five failed logins lock the account temporarily."
+          },
+          {
+            "label": "Sessions",
+            "title": "Session integrity",
+            "body": "Tokens are time-limited, rotated on privilege change and cleared completely on logout."
+          },
+          {
+            "label": "Access",
+            "title": "Role-based access",
+            "body": "Each account type sees only what it's permitted to, checked in the controller on every request."
+          }
+        ],
+        "conviction": "I treat authentication as a contract, not a checkbox. If your account exists, it is defended."
+      },
+      "validation": {
+        "title": "Validation",
+        "tagline": "Nothing reaches the database unchecked.",
+        "statement": "Every field is re-verified server-side, every query is parameterized, and every character that could pass as a script is escaped before it's stored or shown back. There isn't a single trust-the-client shortcut anywhere in the path.",
+        "controls": [
+          {
+            "label": "Server-side",
+            "title": "Re-verified on the server",
+            "body": "Every input is re-checked and sanitized before any database operation, whatever the client already checked."
+          },
+          {
+            "label": "Injection",
+            "title": "Parameterized queries",
+            "body": "User input is never concatenated into SQL, so injection has nowhere to go."
+          },
+          {
+            "label": "XSS",
+            "title": "Output escaping",
+            "body": "Special characters are escaped, so scripts can't execute from stored or displayed data."
+          }
+        ],
+        "conviction": "Validation is not a courtesy, it's a barrier. Every field is questioned and every submission is tested."
+      },
+      "integrity": {
+        "title": "Data integrity",
+        "tagline": "Records that can't quietly drift wrong.",
+        "statement": "Strict schema types, constraints the database itself enforces, and foreign keys that cascade instead of leaving orphaned rows. Accuracy isn't checked after the fact; the structure doesn't allow it to break.",
+        "controls": [
+          {
+            "label": "Schema",
+            "title": "Strict design",
+            "body": "Every field has defined types, lengths and rules. Malformed data is rejected at the boundary."
+          },
+          {
+            "label": "Queries",
+            "title": "Parameterized safety",
+            "body": "Careful query construction leaves SQL injection no path into the database."
+          },
+          {
+            "label": "Constraints",
+            "title": "Enforced by the database",
+            "body": "Keys and constraints keep records consistent even if application code has a bad day."
+          }
+        ],
+        "conviction": "Carelessness, shortcuts and unverified practices don't get to put your data at risk. That part is non-negotiable."
+      },
+      "messaging": {
+        "title": "Encrypted messaging",
+        "tagline": "Locked by design, not by promise.",
+        "statement": "Text, voice and video calls, and file attachments are all encrypted end to end by default, with no toggle to remember. Not \"encrypted at rest\", and not \"encrypted on our servers, which we can still read\": encrypted before it leaves your device and decrypted only on the other person's.",
+        "controls": [
+          {
+            "label": "Text",
+            "title": "RSA-OAEP + AES-256-GCM",
+            "body": "Each message gets a fresh AES key, wrapped with the recipient's RSA public key in the browser before any request is made. The database stores ciphertext only."
+          },
+          {
+            "label": "Calls",
+            "title": "DTLS-SRTP, peer to peer",
+            "body": "Audio and video flow directly between browsers over WebRTC, and the call-setup signalling is encrypted like a message too."
+          },
+          {
+            "label": "Files",
+            "title": "Attachments, same guarantee",
+            "body": "Files are encrypted client-side before upload, filename included. The server can confirm a file exists, not what it is."
+          }
+        ],
+        "conviction": "I can open phpMyAdmin myself, the person who built it, and read nothing. That isn't a policy I promise to follow; it's the only thing the code can do."
+      }
+    },
+    "eyebrow": "Security by design",
+    "title": "Security is part of the design, <muted>from the first form field to the final stored record.</muted>",
+    "lede": "Cybersecurity is my major. Every claim below is implemented in the Secure Auth Demo, and this site's own headers can be audited live in the Labs.",
+    "pillarsLabel": "Security pillars",
+    "deepDive": "Deep dive · {title}",
+    "seeIt": "See it running in the Secure Auth Demo"
+  },
+  "defense": {
+    "layers": {
+      "tls": {
+        "name": "HTTPS + HSTS",
+        "what": "Everything travels encrypted, and browsers are told never to try plain HTTP here: .app domains are HSTS-preloaded, with a two-year header on top."
+      },
+      "csp": {
+        "name": "Content Security Policy",
+        "what": "A fresh nonce on every response. Only the site's own scripts and styles carry it, so injected code never runs."
+      },
+      "headers": {
+        "name": "Security headers",
+        "what": "No framing, no MIME sniffing, a strict referrer policy, isolated windows and resources, and the powerful browser APIs switched off."
+      },
+      "origin": {
+        "name": "Same-origin check",
+        "what": "The contact endpoint only accepts requests whose Origin is this site. Server Actions get the same check from Next.js."
+      },
+      "rate": {
+        "name": "Rate limit",
+        "what": "Ten attempts a minute per address. IPv6 is counted per /64, so hopping addresses inside one network doesn't reset it."
+      },
+      "bot": {
+        "name": "Bot check",
+        "what": "Cloudflare Turnstile: an invisible challenge that a real browser passes and a script doesn't."
+      },
+      "token": {
+        "name": "Signed form token",
+        "what": "The form carries an HMAC-signed, single-use token from the page that served it, valid from 2.5 seconds to 2 hours after loading."
+      },
+      "sanitise": {
+        "name": "Sanitise + schema",
+        "what": "DOMPurify strips markup, a strict Zod schema rejects unknown fields and caps lengths, and a hidden honeypot field catches form-filling bots."
+      },
+      "quota": {
+        "name": "Send quota",
+        "what": "At most 3 emails per 10 minutes from one address, and 20 an hour from the whole site."
+      },
+      "inbox": {
+        "name": "Inbox",
+        "what": "Whatever gets this far arrives as escaped plain text, sent through the mail relay."
+      }
+    },
+    "attacks": {
+      "downgrade": {
+        "name": "Downgrade to HTTP",
+        "why": {
+          "tls": "The browser refuses plain HTTP for this domain, so there's no unencrypted request on the network to read or alter."
+        }
+      },
+      "xss": {
+        "name": "Inject a script",
+        "why": {
+          "csp": "The injected <script> doesn't carry this response's nonce, so the browser refuses to run it."
+        }
+      },
+      "framing": {
+        "name": "Frame the site",
+        "why": {
+          "headers": "frame-ancestors 'none' and X-Frame-Options: DENY: the browser won't draw this site inside anyone else's page, so there's nothing to overlay and click-jack."
+        }
+      },
+      "csrf": {
+        "name": "Cross-site form post",
+        "why": {
+          "origin": "The request comes from another site's page, its Origin header says so, and the endpoint answers 403 before reading the body."
+        }
+      },
+      "flood": {
+        "name": "Flood the form",
+        "why": {
+          "rate": "After ten attempts in a minute that address gets 429 Too Many Requests until the window refills."
+        }
+      },
+      "bot": {
+        "name": "Scripted bot",
+        "why": {
+          "bot": "The post has no Turnstile token, because only a real browser session earns one.",
+          "token": "A script posting directly has no signed token, a reused one is refused as replayed, and anything sent within 2.5 seconds of loading is too fast to be a person.",
+          "rate": "Turnstile and form tokens are off on this deployment, so the throttle takes it: ten tries a minute per address, then the send quota caps what reaches the inbox."
+        }
+      },
+      "html": {
+        "name": "Smuggle HTML in a message",
+        "why": {
+          "sanitise": "The markup is stripped before anything is checked or stored, and the email is built from escaped text, so nothing renders in the inbox."
+        }
+      },
+      "spray": {
+        "name": "Spam from many addresses",
+        "why": {
+          "quota": "However many addresses take part, the site sends at most 20 emails an hour in total."
+        }
+      }
+    },
+    "outcome": {
+      "Blocked": "Blocked at {n} · {layer}",
+      "Throttled": "Throttled at {n} · {layer}",
+      "Capped": "Capped at {n} · {layer}"
+    },
+    "reached": "Reached the inbox",
+    "noStop": "Nothing on this deployment stops it: it's being served without the layer meant for it.",
+    "passedOff": "Passed through, off here: {layers}",
+    "tryAttack": "Try an attack",
+    "clear": "Clear the attack",
+    "inFlight": "{attack} → in flight…",
+    "pathLabel": "Request path · {count} layers",
+    "heading": "Between the open internet and my inbox.",
+    "intro": "Scroll to walk down the stack, or send an attack through it and see which layer stops it. Dashed plates are defences that are off on this deployment.",
+    "live": "{attack}: {outcome}. {why}",
+    "liveReached": "{attack}: reached the inbox.",
+    "state": {
+      "unknown": "unknown",
+      "checking": "checking",
+      "offHttp": "off here (http)",
+      "off": "off here",
+      "shared": "on · shared store",
+      "perInstance": "on · per instance",
+      "on": "on"
+    }
+  },
+  "skills": {
+    "groups": {
+      "ai": "AI / Vision",
+      "web": "Web architecture",
+      "systems": "Systems & data",
+      "security": "Security"
+    },
+    "eyebrow": "Neural skill graph",
+    "title": "The stack is a network, <muted>not a list.</muted>",
+    "lede": "PyTorch feeds EfficientNet, EfficientNet feeds TinyML, TinyML needs C++, and C++ and OpenGL lead straight to WebGL. Hover a node to see which skills it connects to.",
+    "connected": "Connected to",
+    "inspector": "Node inspector",
+    "inspectorHint": "Hover or tab through a node to trace how a skill connects across research and engineering. The graph is a live force simulation: the disciplines pull their skills into clusters and the shared links hold them together.",
+    "depth": "Depth {weight} of 3",
+    "graphStats": "{nodes} nodes · {edges} edges",
+    "labels": {
+      "Computer Vision": "Computer Vision",
+      "Threat modelling": "Threat modelling",
+      "Network forensics": "Network forensics",
+      "Applied cryptography": "Applied cryptography"
+    }
+  },
+  "meta": {
+    "about": "Who Md. Faizal Alvi Sarker is: the story, the academic and merit roadmap, verified credentials and a 3D map of skills.",
+    "labs": "Three hands-on labs that run in your browser: a firewall policy sandbox, a model-confidence explorer and a live audit of this site's security headers.",
+    "research": "Research on computer vision, cancer genomics and network security, synced from DataCite and OpenAlex, with citations to copy.",
+    "builds": "Eight case studies with write-ups, screenshots and source, plus a live feed of everything else on GitHub.",
+    "security": "How this site is defended in depth: per-request CSP nonces, hardened headers, rate limiting, bot checks, signed form tokens and sanitisation.",
+    "contact": "Get in touch about internships, research assistantships and collaborations, through a rate-limited, bot-checked and sanitised channel."
+  },
+  "project": {
+    "allBuilds": "All builds",
+    "type": "Type",
+    "language": "Language",
+    "updated": "Updated",
+    "stack": "Stack",
+    "viewSource": "View source",
+    "liveDemo": "Try the live demo",
+    "highlights": "Highlights",
+    "screenshots": "Screenshots",
+    "looksLike": "What it actually looks like",
+    "previous": "Previous",
+    "next": "Next",
+    "more": "More projects",
+    "cta": "Want something like this built? Get in touch"
+  },
+  "ui": {
+    "display": {
+      "button": "Display settings",
+      "title": "Display",
+      "close": "Close display settings",
+      "readable": "Readable font",
+      "readableHint": "System sans-serif, no letter-spacing",
+      "motion": "Reduced motion",
+      "motionHint": "Stops smooth scroll, WebGL and animation",
+      "contrast": "High contrast",
+      "contrastHint": "Brighter text and borders, no grain"
+    },
+    "sound": {
+      "mute": "Mute interface sounds",
+      "enable": "Enable interface sounds",
+      "on": "Sound on",
+      "off": "Sound off"
+    },
+    "intro": {
+      "boot": "ador-os · boot",
+      "skip": "click or press esc to skip"
+    },
+    "clock": {
+      "zone": "Dhaka · UTC+6",
+      "awake": "Working hours: replies within a day",
+      "asleep": "Off hours: replies tomorrow"
+    },
+    "notFound": {
+      "tag": "signal lost · 404",
+      "title": "This node isn't in the graph.",
+      "back": "← Back to base"
+    },
+    "portrait": {
+      "faceLock": "FACE LOCK",
+      "hover": "HOVER TO SCAN",
+      "scanning": "SCANNING",
+      "visual2d": "VISUAL MODE · 2D",
+      "mask": {
+        "idle": "BG MASK · STANDBY",
+        "segmenting": "BG MASK · SEGMENTING",
+        "ready": "BG MASK · LOCKED",
+        "unavailable": "BG MASK · OFFLINE"
+      },
+      "subject": "SUBJECT 01 · DHAKA"
     }
   }
 }

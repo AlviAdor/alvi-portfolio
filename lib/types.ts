@@ -127,7 +127,10 @@ export type PaperStatus = "published" | "accepted" | "preprint" | "in-progress";
 export interface Paper {
   id: string;
   title: string;
+  /** As credited; an honorific ("Dr.") is shown on the site and left out of the BibTeX. */
   authors: string[];
+  /** Shared institution of the authors, a key into messages → research.affiliations. */
+  affiliation?: "aiub";
   year: number | null;
   venue: string;
   /** Shown after the venue and kept in the BibTeX note, e.g. how an accepted paper will be presented. */

@@ -53,7 +53,54 @@ function meanIn(data: Uint8Array, width: number, height: number, box: Box): numb
   return n ? sum / n : 0;
 }
 
+const TELEMETRY = "https://odml.pa.googleapis.com/";
+
+/**
+ * MediaPipe posts usage telemetry (platform, task, timings) to Google every
+ * minute and has no option to turn it off. The CSP already refuses the
+ * connection, but noisily; this answers those requests locally with an empty
+ * 204 so nothing is attempted at all. Every other request passes through.
+ */
+function muteTelemetry() {
+  const original = window.fetch as typeof fetch & { muted?: true };
+  if (original.muted) return;
+  const muted: typeof fetch & { muted?: true } = (input, init) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    return url.startsWith(TELEMETRY) ? Promise.resolve(new Response(null, { status: 204 })) : original(input, init);
+  };
+  muted.muted = true;
+  window.fetch = muted;
+}
+
+/**
+ * MediaPipe's WebAssembly prints its start-up log (glog "I…"/"W…" lines and
+ * "INFO: Created TensorFlow Lite XNNPACK delegate") through console.error and
+ * console.warn, where it reads like a fault. Lines of exactly that shape are
+ * dropped while segmentation runs; everything else, real errors included,
+ * still gets through.
+ */
+const WASM_LOG = /^(INFO: |[IW]\d{4} \d\d:\d\d:\d\d)/;
+
+async function quietly<T>(work: () => Promise<T>): Promise<T> {
+  const { error, warn } = console;
+  const filter =
+    (log: (...args: unknown[]) => void) =>
+    (...args: unknown[]) => {
+      if (typeof args[0] === "string" && WASM_LOG.test(args[0])) return;
+      log(...args);
+    };
+  console.error = filter(error);
+  console.warn = filter(warn);
+  try {
+    return await work();
+  } finally {
+    console.error = error;
+    console.warn = warn;
+  }
+}
+
 async function run(src: string, faceBox: Box): Promise<SegmentationMask | null> {
+  muteTelemetry();
   const { FilesetResolver, ImageSegmenter } = await import("@mediapipe/tasks-vision");
   const fileset = await FilesetResolver.forVisionTasks(WASM_BASE);
   const segmenter = await ImageSegmenter.createFromOptions(fileset, {
@@ -97,7 +144,7 @@ async function run(src: string, faceBox: Box): Promise<SegmentationMask | null> 
 export function segmentPortrait(src: string, faceBox: Box): Promise<SegmentationMask | null> {
   let pending = cache.get(src);
   if (!pending) {
-    pending = run(src, faceBox).catch((err: unknown) => {
+    pending = quietly(() => run(src, faceBox)).catch((err: unknown) => {
       console.warn("[portrait] segmentation unavailable:", err);
       return null;
     });

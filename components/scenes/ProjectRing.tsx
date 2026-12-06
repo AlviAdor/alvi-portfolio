@@ -1,11 +1,12 @@
 "use client";
 
 import { AppWindow, ArrowLeft, ArrowRight, ArrowUpRight, Box, BrainCircuit, Layers, ShieldCheck, type LucideIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useCallback, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { playCue } from "@/lib/audio";
-import { categoryLabel, type Project } from "@/lib/projects";
+import type { Project } from "@/lib/projects";
 import { useScrollScene } from "@/lib/use-scroll-scene";
 
 /*
@@ -26,6 +27,7 @@ const COVER_ICON: Record<Project["category"], LucideIcon> = {
 };
 
 export default function ProjectRing({ projects, fallback }: { projects: Project[]; fallback: ReactNode }) {
+  const t = useTranslations("builds");
   const n = projects.length;
   const [active, setActive] = useState(0);
   const router = useRouter();
@@ -111,7 +113,7 @@ export default function ProjectRing({ projects, fallback }: { projects: Project[
                       )}
                     </span>
                     <span className="block p-4">
-                      <span className="block font-mono text-[10px] tracking-[0.18em] text-neon uppercase">{categoryLabel[project.category]}</span>
+                      <span className="block font-mono text-[10px] tracking-[0.18em] text-neon uppercase">{t(`category.${project.category}`)}</span>
                       <span className="mt-1.5 block text-lg leading-tight font-semibold tracking-tight">{project.title}</span>
                     </span>
                   </button>
@@ -141,14 +143,14 @@ export default function ProjectRing({ projects, fallback }: { projects: Project[
               >
                 Open case study <ArrowUpRight className="size-4" aria-hidden />
               </Link>
-              <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Previous case study" className="grid size-11 place-items-center border border-line text-ink transition-colors hover:border-neon hover:text-neon disabled:opacity-40">
+              <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label={t("ring.prev")} className="grid size-11 place-items-center border border-line text-ink transition-colors hover:border-neon hover:text-neon disabled:opacity-40">
                 <ArrowLeft className="size-4" aria-hidden />
               </button>
-              <button type="button" onClick={() => goTo(active + 1)} disabled={active === n - 1} aria-label="Next case study" className="grid size-11 place-items-center border border-line text-ink transition-colors hover:border-neon hover:text-neon disabled:opacity-40">
+              <button type="button" onClick={() => goTo(active + 1)} disabled={active === n - 1} aria-label={t("ring.next")} className="grid size-11 place-items-center border border-line text-ink transition-colors hover:border-neon hover:text-neon disabled:opacity-40">
                 <ArrowRight className="size-4" aria-hidden />
               </button>
             </div>
-            <p className="mt-6 hidden font-mono text-[10px] tracking-[0.16em] text-faint uppercase md:block">Scroll or drag the ring</p>
+            <p className="mt-6 hidden font-mono text-[10px] tracking-[0.16em] text-faint uppercase md:block">{t("ring.hint")}</p>
           </div>
         </div>
       </div>

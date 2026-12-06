@@ -70,8 +70,8 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${scrolled || open ? "border-b border-line bg-obsidian/92 shadow-[0_20px_60px_-30px_rgb(0_0_0/0.9)]" : "border-b border-transparent"}`}>
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+    <header className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${scrolled || open ? "border-b border-line bg-obsidian/95 shadow-[0_20px_60px_-30px_rgb(0_0_0/0.9)] backdrop-blur-md" : "border-b border-transparent"}`}>
+      <nav aria-label={t("primary")} className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" onClick={() => playCue("click")} className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase" aria-current={pathname === "/" ? "page" : undefined}>
           <span className="grid size-8 place-items-center border border-neon/50 text-neon">AA</span>
           <span className="hidden text-ink xl:inline">{site.handle}</span>

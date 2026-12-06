@@ -196,6 +196,26 @@
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
+/* A scroll box whose bottom edge fades while there is more below. The fade is
+   driven by the box's own scroll timeline, so it only exists while the box
+   can actually scroll and is gone once the end is reached; without scroll
+   timelines the animation ends at once and there is no fade. */
+@property --scroll-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes scroll-fade {
+  from { --scroll-fade: 2.5rem; }
+  92% { --scroll-fade: 2.5rem; }
+  to { --scroll-fade: 0px; }
+}
+@utility scroll-fade-y {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--scroll-fade)), transparent);
+  animation: scroll-fade linear both;
+  animation-timeline: scroll(self);
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    Components
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -333,10 +353,13 @@
     transform-origin: 50% 100%;
     transform:
       perspective(1800px)
-      translate3d(0, calc(var(--depth) * 1.1rem - var(--fly) * 78vh), calc(var(--depth) * -56px + var(--fly) * 150px))
+      translate3d(0, calc(var(--depth) * 1.1rem - var(--fly) * 105vh), calc(var(--depth) * -56px + var(--fly) * 150px))
       rotateX(calc(var(--fly) * 34deg))
       rotateZ(calc(var(--depth) * var(--skew) - var(--fly) * 5deg));
-    opacity: calc(1 - max(0, var(--fly) - 0.35) * 1.7);
+    /* stays opaque while it still covers the sheet below (a half-faded sheet
+       shows two papers' text at once) and fades only once it has left the
+       screen under the header */
+    opacity: calc(1 - max(0, var(--fly) - 0.85) * 6.7);
     will-change: transform, opacity;
   }
   .deck-sheet[data-active="false"] { pointer-events: none; }
@@ -368,6 +391,11 @@
   }
   .deck-back { transform: rotateY(180deg); }
   .deck-progress { transform: scaleY(var(--p, 0)); transform-origin: 50% 0; }
+  /* phones: a sheet never outgrows the screen (PaperBody's compact layout
+     scrolls the middle of it instead) */
+  @media (max-width: 47.99rem) {
+    .deck-face { max-height: calc(100svh - 12.5rem); }
+  }
 
   /* ── defence stack ─────────────────────────────────────────────────────────
      Glass plates in an isometric stack. --explode (the first part of the
@@ -409,9 +437,20 @@
     transform: translateZ(calc(((var(--n) - 1) / 2 - var(--i)) * var(--gap)));
     transition: translate 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s, background-color 0.35s, box-shadow 0.35s;
   }
-  .plate-no { font-size: 1.9rem; line-height: 1; color: rgb(0 240 255 / 0.45); }
-  .plate-name { margin-top: 0.35rem; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-ink); }
-  .plate-tag { position: absolute; top: 0.8rem; right: 1rem; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-mute); }
+  /* one line along the plate's front edge, so neighbouring plates' labels
+     never meet; it fades in as the stack opens (closed, the plates are too
+     close together for any text) */
+  .plate-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    min-width: 0;
+    white-space: nowrap;
+    opacity: clamp(0, calc((var(--explode) - 0.55) * 3), 1);
+  }
+  .plate-no { flex: none; font-size: 0.95rem; line-height: 1; color: rgb(0 240 255 / 0.6); }
+  .plate-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink); }
+  .plate-tag { flex: none; margin-left: auto; font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-mute); }
   .plate[data-on="false"],
   .plate[data-on="unknown"] { border-style: dashed; border-color: rgb(255 255 255 / 0.22); background: none; }
   .plate[data-on="false"] .plate-no { color: rgb(255 255 255 / 0.2); }
@@ -447,6 +486,33 @@
   .defense-row[data-state="checked"] { background: rgb(74 222 128 / 0.05); }
   .defense-row[data-state="blocked"],
   .defense-row[data-state="breached"] { background: rgb(244 114 182 / 0.08); box-shadow: inset 2px 0 0 var(--color-flare); }
+  /* the attacks: a grid beside the stack; under it, on narrower screens, a row to swipe */
+  .attack-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  @media (max-width: 63.99rem) {
+    .attack-row {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      /* the row runs on past the edge: say so */
+      mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    }
+    .attack-row::-webkit-scrollbar { display: none; }
+    .attack-row > button { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+    /* a shorter, tighter stack so stage, text and attacks share one screen */
+    .stack-scene { --gap: calc(0.4rem + var(--explode) * min(1.25rem, 2.2svh)); }
+    .stack-stage { height: min(40svh, 22rem); perspective-origin: 50% 30%; }
+    .plate { --w: clamp(12rem, 58vw, 16rem); padding: 0.55rem 0.75rem; }
+    .plate-label { gap: 0.45rem; }
+    .plate-no { font-size: 0.8rem; }
+    .plate-name { font-size: 0.58rem; letter-spacing: 0.1em; }
+    .plate-tag { font-size: 0.5rem; letter-spacing: 0.12em; }
+    .plate[data-state="lit"],
+    .plate[data-state="blocked"],
+    .plate[data-state="breached"] { translate: 1.1rem 0; }
+  }
 
   /* ── lab rack ──────────────────────────────────────────────────────────────
      The labs as units in a rack. --e (0..1) is the entrance: the rack swings
@@ -804,6 +870,10 @@ html[data-reduce-motion] *, html[data-reduce-motion] *::before, html[data-reduce
 /* Bengali (and other shaped scripts) must not be letter-spaced: tracking pulls
    vowel signs and conjuncts apart. The Latin "eyebrow" style uses wide tracking. */
 html:lang(bn) body * { letter-spacing: normal !important; }
+/* its vowel signs rise above and hang below the Latin x-height, so the tight
+   display leading would run one headline line into the next (and the hero's
+   per-line reveal mask would clip them) */
+html:lang(bn) .text-mega { line-height: 1.2; }
 
 /* first-visit greeting: only rendered when the pre-paint script opts in */
 .intro-overlay { display: none; }

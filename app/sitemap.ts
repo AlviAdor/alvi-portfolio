@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { localeTags, routing, type Locale } from "@/i18n/routing";
-import { projects } from "@/lib/projects";
+import { projectSlugs } from "@/lib/projects";
 import { localizedPath, pages } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 /** Every page and case study, in every locale, each listing its language alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths: string[] = [...pages, ...projects.map((p) => `/projects/${p.slug}`)];
+  const paths: string[] = [...pages, ...projectSlugs.map((slug) => `/projects/${slug}`)];
   const url = (locale: string, path: string) => new URL(localizedPath(locale, path), site.url).toString();
   return paths.flatMap((path) =>
     routing.locales.map((locale) => ({

@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import Footer from "@/components/sections/Footer";
 import Intro from "@/components/ui/Intro";
-import LanguageNotice from "@/components/ui/LanguageNotice";
 import Nav from "@/components/ui/Nav";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import TerminalModal, { type TerminalData } from "@/components/ui/Terminal";
@@ -32,7 +31,6 @@ export default function SiteShell({
       <Intro />
       <Nav />
       <ScrollProgress />
-      <LanguageNotice />
       {children}
       <Footer builtAt={builtAt} deploy={deploy} />
       <TerminalModal data={terminalData} />

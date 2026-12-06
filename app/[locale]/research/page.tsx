@@ -13,8 +13,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "nav" });
-  return pageMetadata({ locale, path: "/research", title: t("research"), description: "Research on computer vision, cancer genomics and network security, synced from DataCite and OpenAlex, with citations to copy." });
+  const [t, tm] = await Promise.all([getTranslations({ locale, namespace: "nav" }), getTranslations({ locale, namespace: "meta" })]);
+  return pageMetadata({ locale, path: "/research", title: t("research"), description: tm("research") });
 }
 
 export default async function ResearchPage({ params }: Props) {

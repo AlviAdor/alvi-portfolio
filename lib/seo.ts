@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { localeTags, routing, type Locale } from "@/i18n/routing";
 import { site } from "./site";
 
@@ -21,7 +22,8 @@ export function alternatesFor(locale: string, path: string): NonNullable<Metadat
 }
 
 /** Metadata for a page: its title (the layout adds "· Alvi Ador"), description, canonical, alternates and card. */
-export function pageMetadata({ locale, path, title, description }: { locale: string; path: string; title: string; description: string }): Metadata {
+export async function pageMetadata({ locale, path, title, description }: { locale: string; path: string; title: string; description: string }): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: "site" });
   return {
     title,
     description,
@@ -33,7 +35,7 @@ export function pageMetadata({ locale, path, title, description }: { locale: str
       siteName: site.handle,
       title: `${title} · ${site.handle}`,
       description,
-      images: [{ url: site.portrait.src, width: site.portrait.width, height: site.portrait.height, alt: site.portrait.alt }],
+      images: [{ url: site.portrait.src, width: site.portrait.width, height: site.portrait.height, alt: t("portraitAlt") }],
     },
   };
 }

@@ -12,8 +12,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "nav" });
-  return pageMetadata({ locale, path: "/labs", title: t("labs"), description: "Three hands-on labs that run in your browser: a firewall policy sandbox, a model-confidence explorer and a live audit of this site's security headers." });
+  const [t, tm] = await Promise.all([getTranslations({ locale, namespace: "nav" }), getTranslations({ locale, namespace: "meta" })]);
+  return pageMetadata({ locale, path: "/labs", title: t("labs"), description: tm("labs") });
 }
 
 export default async function LabsPage({ params }: Props) {

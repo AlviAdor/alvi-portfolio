@@ -10,10 +10,11 @@ import { playCue } from "@/lib/audio";
 import { scrollBus } from "@/lib/scroll";
 import { credentials } from "@/lib/credentials";
 import { eduNodes, tagLabel } from "@/lib/education";
-import { projects } from "@/lib/projects";
-import { securityPillars, site, skillGroups, skills, story, type SkillGroup } from "@/lib/site";
+import type { Project } from "@/lib/projects";
+import { securityPillarIds, site, skillGroups, skills, type SkillGroup } from "@/lib/site";
 import { useSceneStore } from "@/lib/store";
 import type { Paper, RepoSummary } from "@/lib/types";
+import { useProjects } from "@/lib/use-content";
 
 export interface TerminalData {
   papers: Paper[];
@@ -22,22 +23,6 @@ export interface TerminalData {
 
 type Line = { id: number; kind: "in" | "out" | "err" | "sys"; body: ReactNode };
 
-const COMMANDS: Record<string, string> = {
-  help: "list available commands",
-  about: "who I am, research + engineering",
-  skills: "skill matrix grouped by discipline",
-  papers: "publications & work in progress",
-  "bib <n>": "print BibTeX for paper n",
-  projects: "case studies + live GitHub repos",
-  security: "how security is built in, four pillars",
-  contact: "ways to reach me",
-  "open <target>": "github | linkedin | researchgate | email | demo",
-  hire: "jump to the contact form",
-  sound: "toggle interface sound (on|off)",
-  whoami: "identify the current session",
-  clear: "clear the screen",
-  exit: "close the terminal",
-};
 const NAMES = ["help", "about", "roadmap", "certs", "skills", "papers", "bib", "projects", "security-audit", "labs", "contact", "open", "langs", "hire", "sound", "whoami", "clear", "exit"];
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -47,9 +32,12 @@ const A = ({ href, children }: { href: string; children: ReactNode }) => (
 );
 
 interface RunnerI18n {
-  t: (key: string, values?: Record<string, string>) => string;
+  t: (key: string, values?: Record<string, string | number>) => string;
   tRoad: (key: string) => string;
   tCert: (key: string) => string;
+  /** Any message as stored, by its full key ("about.lede"): prose read raw, not as ICU. */
+  raw: (key: string) => unknown;
+  projects: Project[];
   locale: Locale;
   switchLocale: (l: Locale) => void;
   navigate: (path: string) => void;
@@ -60,7 +48,7 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
   const mk = (kind: Line["kind"], body: ReactNode): Line => ({ id: idRef.current++, kind, body });
   const boot = useMemo<ReactNode[]>(
     () => [
-      <span key="b1" className="text-mute">{i18n.t("boot", { location: site.location })}</span>,
+      <span key="b1" className="text-mute">{i18n.t("boot", { location: i18n.raw("site.location") as string })}</span>,
       <span key="b2">{i18n.t("hint")}</span>,
     ],
     [i18n],
@@ -83,17 +71,19 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
             ["about", i18n.t("cmd.about")],
             ["roadmap", i18n.t("cmd.roadmap")],
             ["certs", i18n.t("cmd.certs")],
-            ["skills", COMMANDS.skills!],
-            ["papers", COMMANDS.papers!],
-            ["bib <n>", COMMANDS["bib <n>"]!],
+            ["skills", i18n.t("cmd.skills")],
+            ["papers", i18n.t("cmd.papers")],
+            ["bib <n>", i18n.t("cmd.bib")],
             ["projects", i18n.t("cmd.projects")],
+            ["security", i18n.t("cmd.security")],
             ["security-audit", i18n.t("cmd.security-audit")],
             ["labs", i18n.t("cmd.labs")],
             ["contact", i18n.t("cmd.contact")],
-            ["open <target>", COMMANDS["open <target>"]!],
+            ["open <target>", i18n.t("cmd.open")],
             ["langs", i18n.t("cmd.langs")],
             ["hire", i18n.t("cmd.hire")],
             ["sound", i18n.t("cmd.sound")],
+            ["whoami", i18n.t("cmd.whoami")],
             ["clear", i18n.t("cmd.clear")],
             ["exit", i18n.t("cmd.exit")],
           ];
@@ -107,18 +97,18 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
           break;
         }
         case "about":
-          say(<span className="text-ink">{site.name} ({site.handle}): {site.roles.join(" · ")}</span>);
-          say(<span className="text-mute">{site.education}</span>);
-          say(<span>&gt; {story.intro}</span>);
-          say(<span>&gt; research: {story.research}</span>);
-          say(<span>&gt; engineering: {story.engineering}</span>);
+          say(<span className="text-ink">{site.name} ({site.handle}): {(i18n.raw("site.roles") as string[]).join(" · ")}</span>);
+          say(<span className="text-mute">{i18n.raw("site.education") as string}</span>);
+          say(<span>&gt; {i18n.raw("about.lede") as string}</span>);
+          say(<span>&gt; {i18n.t("research")}: {i18n.raw("about.aiBody") as string}</span>);
+          say(<span>&gt; {i18n.t("engineering")}: {i18n.raw("about.securityBody") as string}</span>);
           break;
         case "skills":
           for (const g of Object.keys(skillGroups) as SkillGroup[])
             say(
               <span>
                 <span className="inline-block w-36" style={{ color: skillGroups[g].color }}>
-                  {skillGroups[g].label}
+                  {i18n.raw(`skills.groups.${g}`) as string}
                 </span>
                 {skills
                   .filter((s) => s.group === g)
@@ -138,7 +128,7 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
               </span>,
             ),
           );
-          say(<span className="text-mute">→ open #roadmap for the interactive graph</span>, "sys");
+          say(<span className="text-mute">{i18n.t("roadmapHint")}</span>, "sys");
           break;
         case "certs":
           credentials.forEach((c) =>
@@ -153,7 +143,7 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
           );
           break;
         case "security-audit": {
-          say("fetching /api/status …", "sys");
+          say(i18n.t("statusFetch"), "sys");
           void fetch("/api/status", { cache: "no-store" })
             .then((r) => r.json())
             .then((st: { csp: string; rateLimit: string; turnstile: boolean; formTokens: boolean; relay: boolean; e2e: boolean; region: string | null }) => {
@@ -174,14 +164,14 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
                     <span className="text-signal">{r[1]}</span>
                   </span>
                 ))),
-                mk("sys", "run the Headers lab for the full header audit."),
+                mk("sys", i18n.t("headersHint")),
               ]);
             })
-            .catch(() => setLines((l) => [...l, mk("err", "status endpoint unreachable.")]));
+            .catch(() => setLines((l) => [...l, mk("err", i18n.t("statusDown"))]));
           break;
         }
         case "labs":
-          say("opening hands-on labs…", "sys");
+          say(i18n.t("labsOpening"), "sys");
           onExit?.();
           window.setTimeout(() => i18n.navigate("/labs"), 250);
           break;
@@ -196,25 +186,25 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
                 </span>,
               ),
             );
-            say(<span className="text-mute">usage: langs &lt;{routing.locales.join("|")}&gt;</span>);
+            say(<span className="text-mute">{i18n.t("langsUsage", { list: routing.locales.join("|") })}</span>);
           } else if ((routing.locales as readonly string[]).includes(code)) {
-            say(`switching to ${localeNames[code as Locale]}…`, "sys");
+            say(i18n.t("switching", { name: localeNames[code as Locale] }), "sys");
             onExit?.();
             i18n.switchLocale(code as Locale);
           } else {
-            say(`unknown locale: ${code}`, "err");
+            say(i18n.t("unknownLocale", { code }), "err");
           }
           break;
         }
         case "papers":
-          if (data.papers.length === 0) say("No records synced yet.", "err");
+          if (data.papers.length === 0) say(i18n.t("noPapers"), "err");
           data.papers.forEach((p, i) =>
             say(
               <span>
                 <span className="text-neon">[{i + 1}]</span> {p.title}{" "}
                 <span className="text-mute">
-                  ({p.year ?? "n.d."} · {p.status.replace("-", " ")}
-                  {p.citations !== null ? ` · ${p.citations} cites` : ""})
+                  ({p.year ?? (i18n.raw("research.noDate") as string)} · {i18n.raw(`research.status.${p.status === "in-progress" ? "inProgress" : p.status}`) as string}
+                  {p.citations !== null ? ` · ${i18n.t("cites", { count: p.citations })}` : ""})
                 </span>
                 {p.doi && (
                   <>
@@ -225,24 +215,24 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
               </span>,
             ),
           );
-          if (data.papers.length) say(<span className="text-mute">bib &lt;n&gt; prints a citation.</span>);
+          if (data.papers.length) say(<span className="text-mute">{i18n.t("bibHint")}</span>);
           break;
         case "bib": {
           const n = Number(args[0]);
           const paper = Number.isInteger(n) ? data.papers[n - 1] : undefined;
-          if (!paper) say(`usage: bib <1-${data.papers.length}>`, "err");
+          if (!paper) say(i18n.t("bibUsage", { count: data.papers.length }), "err");
           else {
             say(<pre className="whitespace-pre-wrap text-ion-soft">{paper.bibtex}</pre>);
             void navigator.clipboard?.writeText(paper.bibtex).then(
-              () => setLines((l) => [...l, mk("sys", "✓ copied to clipboard")]),
+              () => setLines((l) => [...l, mk("sys", i18n.t("copied"))]),
               () => undefined,
             );
           }
           break;
         }
         case "projects":
-          say(<span className="text-mute">case studies</span>);
-          projects.forEach((p) =>
+          say(<span className="text-mute">{i18n.t("caseStudies")}</span>);
+          i18n.projects.forEach((p) =>
             say(
               <span>
                 <a href={`/projects/${p.slug}`} className="text-neon underline decoration-neon/30 underline-offset-4 hover:decoration-neon">
@@ -252,25 +242,26 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
               </span>,
             ),
           );
-          say(<span className="text-mute">live on github · {data.repos.length} repos</span>);
+          say(<span className="text-mute">{i18n.t("liveRepos", { count: data.repos.length })}</span>);
           say(<A href={site.github.url}>→ github.com/{site.github.user}</A>);
           break;
         case "security":
-          securityPillars.forEach((p) =>
+          securityPillarIds.forEach((id) => {
+            const p = i18n.raw(`security.pillars.${id}`) as { title: string; tagline: string; controls: { title: string }[] };
             say(
               <span>
                 <span className="inline-block w-36 text-neon">{p.title}</span>
                 {p.tagline} <span className="text-mute">{p.controls.map((c) => c.title).join(" · ")}</span>
               </span>,
-            ),
-          );
-          say(<span className="text-mute">proof: open /projects/secure-auth-demo</span>);
+            );
+          });
+          say(<span className="text-mute">{i18n.t("proof")}</span>);
           break;
         case "contact":
           say(<span>email     <A href={`mailto:${site.email}`}>{site.email}</A></span>);
           say(<span>linkedin  <A href={site.linkedin}>{site.linkedin.replace("https://www.", "")}</A></span>);
           say(<span>github    <A href={site.github.url}>{site.github.url.replace("https://", "")}</A></span>);
-          say(<span className="text-mute">type `hire` to open the contact form.</span>);
+          say(<span className="text-mute">{i18n.t("contactHint")}</span>);
           break;
         case "open": {
           const targets: Record<string, string> = {
@@ -281,15 +272,15 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
             ...(site.secureMessagingBase ? { demo: `${site.secureMessagingBase}login.php` } : {}),
           };
           const url = targets[(args[0] ?? "").toLowerCase()];
-          if (!url) say(`usage: open <${Object.keys(targets).join("|")}>`, "err");
+          if (!url) say(i18n.t("openUsage", { list: Object.keys(targets).join("|") }), "err");
           else {
             window.open(url, url.startsWith("mailto:") ? "_self" : "_blank", "noopener,noreferrer");
-            say(`opening ${args[0]}…`, "sys");
+            say(i18n.t("opening", { target: args[0] ?? "" }), "sys");
           }
           break;
         }
         case "hire":
-          say("routing to secure contact channel…", "sys");
+          say(i18n.t("hire"), "sys");
           onExit?.();
           window.setTimeout(() => i18n.navigate("/contact"), 250);
           break;
@@ -297,14 +288,14 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
           const want = args[0] === "on" ? true : args[0] === "off" ? false : !useSceneStore.getState().soundEnabled;
           useSceneStore.getState().setSoundEnabled(want);
           if (want) playCue("success", true);
-          say(`interface audio ${want ? "enabled" : "muted"}`, "sys");
+          say(i18n.t(want ? "soundOn" : "soundOff"), "sys");
           break;
         }
         case "whoami":
-          say(`guest@${window.location.host}: visitor session, read-only. Recruiter mode unlocks with \`hire\`.`);
+          say(i18n.t("whoami", { host: window.location.host }));
           break;
         case "sudo":
-          say("nice try. permission denied: this incident will be reported to /dev/null", "err");
+          say(i18n.t("sudo"), "err");
           break;
         case "clear":
           setLines([]);
@@ -313,7 +304,7 @@ function useRunner(data: TerminalData, i18n: RunnerI18n, onExit?: () => void) {
           onExit?.();
           break;
         default:
-          say(`command not found: ${cmd}. Try \`help\`.`, "err");
+          say(i18n.t("notFound", { cmd }), "err");
           playCue("error");
       }
       setLines((l) => [...l, ...out]);
@@ -336,6 +327,8 @@ export function TerminalShell({ data, onExit, autoFocus, className = "" }: Shell
   const t = useTranslations("terminal");
   const tRoad = useTranslations("roadmap");
   const tCert = useTranslations("certs");
+  const root = useTranslations();
+  const projects = useProjects();
   const locale = useLocale() as Locale;
   const router = useRouter();
   const pathname = usePathname();
@@ -344,11 +337,13 @@ export function TerminalShell({ data, onExit, autoFocus, className = "" }: Shell
       t: (key, values) => t(key, values),
       tRoad: (key) => tRoad(key),
       tCert: (key) => tCert(key),
+      raw: (key) => root.raw(key),
+      projects,
       locale,
       switchLocale: (l) => router.replace(pathname, { locale: l }),
       navigate: (path) => router.push(path),
     }),
-    [t, tRoad, tCert, locale, router, pathname],
+    [t, tRoad, tCert, root, projects, locale, router, pathname],
   );
   const { lines, run } = useRunner(data, i18n, onExit);
   const [value, setValue] = useState("");
@@ -420,7 +415,7 @@ export function TerminalShell({ data, onExit, autoFocus, className = "" }: Shell
           spellCheck={false}
           autoComplete="off"
           autoCapitalize="off"
-          aria-label="Terminal command"
+          aria-label={t("input")}
           className="min-w-0 flex-1 bg-transparent text-ink caret-neon outline-none"
         />
       </label>
@@ -430,6 +425,7 @@ export function TerminalShell({ data, onExit, autoFocus, className = "" }: Shell
 
 /** Floating modal terminal. Opens from the nav, the About section, or the ` key. */
 export default function TerminalModal({ data }: { data: TerminalData }) {
+  const t = useTranslations("terminal");
   const open = useSceneStore((s) => s.terminalOpen);
   const setOpen = useSceneStore((s) => s.setTerminalOpen);
   const close = useCallback(() => setOpen(false), [setOpen]);
@@ -471,11 +467,11 @@ export default function TerminalModal({ data }: { data: TerminalData }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <button type="button" aria-label="Close terminal" className="absolute inset-0 bg-abyss/70 backdrop-blur-sm" onClick={close} />
+          <button type="button" aria-label={t("close")} className="absolute inset-0 bg-abyss/70 backdrop-blur-sm" onClick={close} />
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Interactive terminal"
+            aria-label={t("dialog")}
             initial={{ y: 40, scale: 0.96, opacity: 0, filter: "blur(8px)" }}
             animate={{ y: 0, scale: 1, opacity: 1, filter: "blur(0px)" }}
             exit={{ y: 30, scale: 0.97, opacity: 0, filter: "blur(6px)" }}
@@ -487,7 +483,7 @@ export default function TerminalModal({ data }: { data: TerminalData }) {
                 <SquareTerminal className="size-4 text-neon" aria-hidden />
                 ador-os · neural shell
               </div>
-              <button type="button" onClick={close} className="p-1 text-mute transition-colors hover:text-neon" aria-label="Close terminal">
+              <button type="button" onClick={close} className="p-1 text-mute transition-colors hover:text-neon" aria-label={t("close")}>
                 <X className="size-4" />
               </button>
             </div>

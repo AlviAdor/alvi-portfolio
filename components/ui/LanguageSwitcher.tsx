@@ -1,13 +1,14 @@
 "use client";
 
 import { Globe } from "lucide-react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { localeNames, routing, type Locale } from "@/i18n/routing";
 import { playCue } from "@/lib/audio";
 
 export default function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
+  const t = useTranslations("language");
   const locale = useLocale() as Locale;
   const router = useRouter();
   const pathname = usePathname();
@@ -42,7 +43,7 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label="Language"
+        aria-label={t("label")}
         onClick={() => setOpen((o) => !o)}
         className={`inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors ${open ? "text-neon" : "text-mute hover:text-ink"} ${pending ? "opacity-60" : ""}`}
       >
@@ -50,7 +51,7 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
         {compact ? locale.toUpperCase() : localeNames[locale]}
       </button>
       {open && (
-        <ul role="listbox" aria-label="Language" className="absolute right-0 z-50 mt-2 w-40 border border-line bg-panel py-1 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9)]">
+        <ul role="listbox" aria-label={t("label")} className="absolute right-0 z-50 mt-2 w-40 border border-line bg-panel py-1 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9)]">
           {routing.locales.map((l) => (
             <li key={l}>
               <button

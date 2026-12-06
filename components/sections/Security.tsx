@@ -2,29 +2,39 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import DefenseStack from "@/components/scenes/DefenseStack";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { playCue } from "@/lib/audio";
-import { method, securityPillars } from "@/lib/site";
+import { securityPillarIds } from "@/lib/site";
+
+interface PillarText {
+  title: string;
+  tagline: string;
+  statement: string;
+  controls: { label: string; title: string; body: string }[];
+  conviction: string;
+}
+
+const muted = (chunks: ReactNode) => <span className="text-mute">{chunks}</span>;
 
 export default function Security() {
+  const t = useTranslations("security");
   const [active, setActive] = useState(0);
-  const pillar = securityPillars[active] ?? securityPillars[0]!;
+  const method = t.raw("method") as { step: string; body: string }[];
+  const pillars = securityPillarIds.map((id, i) => ({ id, index: String(i + 1).padStart(2, "0"), ...(t.raw(`pillars.${id}`) as PillarText) }));
+  const pillar = pillars[active] ?? pillars[0]!;
 
   return (
     <section id="security" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-40">
       <SectionHeading
         as="h1"
         index="07 / 09"
-        eyebrow="Security by design"
-        title={
-          <>
-            Security is part of the design, <span className="text-mute">from the first form field to the final stored record.</span>
-          </>
-        }
-        lede="Cybersecurity is my major. Every claim below is implemented in the Secure Auth Demo, and this site's own headers can be audited live in the Labs."
+        eyebrow={t("eyebrow")}
+        title={t.rich("title", { muted })}
+        lede={t("lede")}
       />
 
       <DefenseStack />
@@ -42,8 +52,8 @@ export default function Security() {
       </ol>
 
       <div data-reveal className="grid gap-6 lg:grid-cols-[300px_1fr]">
-        <div role="tablist" aria-label="Security pillars" aria-orientation="vertical" className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
-          {securityPillars.map((p, i) => (
+        <div role="tablist" aria-label={t("pillarsLabel")} aria-orientation="vertical" className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
+          {pillars.map((p, i) => (
             <button
               key={p.id}
               role="tab"
@@ -78,7 +88,7 @@ export default function Security() {
               exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p className="eyebrow">Deep dive · {pillar.title}</p>
+              <p className="eyebrow">{t("deepDive", { title: pillar.title })}</p>
               <h3 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{pillar.tagline}</h3>
               <p className="mt-5 max-w-3xl text-sm leading-relaxed text-mute sm:text-base">{pillar.statement}</p>
 
@@ -95,7 +105,7 @@ export default function Security() {
               <blockquote className="mt-8 border-l-2 border-ion pl-5 text-base text-ink/85 italic">{pillar.conviction}</blockquote>
 
               <Link href="/projects/secure-auth-demo" className="mt-8 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-neon uppercase hover:text-ink">
-                See it running in the Secure Auth Demo <ArrowUpRight className="size-3.5" />
+                {t("seeIt")} <ArrowUpRight className="size-3.5" />
               </Link>
             </motion.div>
           </AnimatePresence>

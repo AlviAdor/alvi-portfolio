@@ -1,6 +1,7 @@
 "use client";
 
 import gsap from "gsap";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ActivityDay } from "@/lib/types";
 import { prefersReducedMotion } from "@/lib/device";
@@ -13,7 +14,6 @@ interface CommitMatrixProps {
 }
 
 const LEVELS = ["bg-white/[0.04]", "bg-neon/20", "bg-neon/40", "bg-neon/70", "bg-neon shadow-[0_0_10px_rgb(0_240_255/0.8)]"];
-const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 function level(count: number, max: number): number {
   if (count === 0) return 0;
@@ -23,6 +23,13 @@ function level(count: number, max: number): number {
 
 /** Contribution heat-matrix (weeks × weekdays) with a scroll-triggered cascade. */
 export default function CommitMatrix({ days, weeks, total, source }: CommitMatrixProps) {
+  const t = useTranslations("builds.matrix");
+  const locale = useLocale();
+  const { fmt, num } = useMemo(
+    () => ({ fmt: new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }), num: new Intl.NumberFormat(locale) }),
+    [locale],
+  );
+  const pushes = source === "events";
   const grid = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useState<ActivityDay | null>(null);
   const max = useMemo(() => days.reduce((m, d) => Math.max(m, d.count), 0), [days]);
@@ -64,28 +71,30 @@ export default function CommitMatrix({ days, weeks, total, source }: CommitMatri
     <div className="glass noise p-5 sm:p-6">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Commit activity · last {weeks} weeks</p>
+          <p className="eyebrow">{t("title", { weeks })}</p>
           <p className="mt-2 font-mono text-xs text-mute" aria-live="polite">
             {focus ? (
               <>
-                <span className="text-ink">{focus.count}</span> {source === "events" ? "pushes" : "commits"} · {fmt.format(new Date(`${focus.date}T00:00:00Z`))}
+                <span className="text-ink">{num.format(focus.count)}</span> {t(pushes ? "pushesUnit" : "commitsUnit", { count: focus.count })} · {fmt.format(new Date(`${focus.date}T00:00:00Z`))}
               </>
             ) : source === "none" ? (
-              "GitHub rate-limited; the matrix refreshes within the hour."
+              t("rateLimited")
             ) : (
-              <>Hover a cell to inspect a day.</>
+              t("hover")
             )}
           </p>
         </div>
         <dl className="flex gap-6 font-mono text-xs">
-          {[
-            [source === "events" ? "pushes" : "commits", total],
-            ["active days", activeDays],
-            ["best streak", streak],
-          ].map(([k, v]) => (
+          {(
+            [
+              [t(pushes ? "pushes" : "commits"), total],
+              [t("activeDays"), activeDays],
+              [t("streak"), streak],
+            ] as const
+          ).map(([k, v]) => (
             <div key={k}>
               <dt className="text-[10px] tracking-[0.18em] text-faint uppercase">{k}</dt>
-              <dd className="mt-1 text-lg text-ink">{v}</dd>
+              <dd className="mt-1 text-lg text-ink">{num.format(v)}</dd>
             </div>
           ))}
         </dl>
@@ -95,7 +104,7 @@ export default function CommitMatrix({ days, weeks, total, source }: CommitMatri
         <div
           ref={grid}
           role="grid"
-          aria-label={`${total} ${source === "events" ? "pushes" : "commits"} over ${weeks} weeks`}
+          aria-label={t(pushes ? "ariaPushes" : "aria", { count: total, weeks })}
           className="grid w-max grid-flow-col gap-[3px]"
           style={{ gridTemplateRows: "repeat(7, minmax(0, 1fr))" }}
           onMouseLeave={() => setFocus(null)}
@@ -114,11 +123,11 @@ export default function CommitMatrix({ days, weeks, total, source }: CommitMatri
       </div>
 
       <div className="mt-4 flex items-center justify-end gap-1.5 font-mono text-[10px] text-faint">
-        less
+        {t("less")}
         {LEVELS.map((c) => (
           <span key={c} className={`size-[10px] rounded-[2px] ${c}`} />
         ))}
-        more
+        {t("more")}
       </div>
     </div>
   );

@@ -5,10 +5,14 @@ import { create } from "zustand";
 /**
  * Rendering budget, decided once on the client.
  * - high:     desktop-class GPU, full particle count, dpr up to 2
- * - medium:   mobile / integrated GPU, reduced counts, dpr up to 1.5
- * - fallback: no WebGL, software renderer, reduced motion or low-power device → CSS only
+ * - medium:   phones, tablets and integrated GPUs: reduced counts, dpr up to 1.5
+ * - low:      devices that report little memory: the same scenes, lighter still
+ * - fallback: no WebGL 2, software renderer, reduced motion or Save-Data → CSS only
  */
-export type QualityTier = "high" | "medium" | "fallback";
+export type QualityTier = "high" | "medium" | "low" | "fallback";
+
+/** True when the tier draws the WebGL scenes (anything but fallback, once known). */
+export const hasWebGL = (quality: QualityTier | null): quality is Exclude<QualityTier, "fallback"> => quality !== null && quality !== "fallback";
 
 /** Hero visualisation mode: neural-network explorer vs. threat-defense matrix. */
 export type HeroMode = "neural" | "defense";

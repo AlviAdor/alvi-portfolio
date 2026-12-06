@@ -1,3 +1,4 @@
+import en from "../messages/en.json";
 import { curatedResearch, site } from "./site";
 import { safeHttpUrl } from "./security/request";
 import type { DataCiteRecord, DataCiteResponse, OpenAlexResponse, OpenAlexWork, Paper, ResearchData } from "./types";
@@ -88,6 +89,8 @@ function citeKey(p: Pick<Paper, "authors" | "year" | "title">): string {
 }
 
 const escapeBib = (s: string) => s.replace(/[{}]/g, "");
+/** "Dr. " and the like belong on the site, not in a citation. */
+const HONORIFIC = /^(?:dr|prof)\.\s+/i;
 
 /** Local BibTeX for records without a resolvable DOI (e.g. work in progress). */
 function buildBibtex(p: Pick<Paper, "authors" | "year" | "title" | "venue" | "note" | "doi" | "url" | "status">): string {
@@ -95,7 +98,7 @@ function buildBibtex(p: Pick<Paper, "authors" | "year" | "title" | "venue" | "no
   const venueField = p.status === "in-progress" ? "note" : p.status === "accepted" ? "booktitle" : "howpublished";
   const fields: [string, string | null][] = [
     ["title", `{${escapeBib(p.title)}}`],
-    ["author", `{${p.authors.map(escapeBib).join(" and ")}}`],
+    ["author", `{${p.authors.map((a) => escapeBib(a.replace(HONORIFIC, ""))).join(" and ")}}`],
     ["year", p.year ? String(p.year) : null],
     [venueField, `{${escapeBib(p.venue)}}`],
     ["note", p.note && venueField !== "note" ? `{${escapeBib(p.note)}}` : null],
@@ -133,8 +136,12 @@ export async function getResearchData(): Promise<ResearchData> {
   const papers: Paper[] = [];
 
   // 1. curated entries are the editorial baseline
+  // the words (venue, note, summary, tags) are messages; the API and BibTeX use the English
+  const words = en.research.papers as Record<string, Pick<Paper, "venue" | "summary" | "tags"> & { note?: string }>;
   for (const c of curatedResearch) {
-    const paper: Paper = { ...c, citations: null, bibtex: "", source: "curated" };
+    const text = words[c.id];
+    if (!text) throw new Error(`research: no messages for curated paper "${c.id}"`);
+    const paper: Paper = { ...c, venue: text.venue, note: text.note ?? null, summary: text.summary, tags: text.tags, citations: null, bibtex: "", source: "curated" };
     papers.push(paper);
     const key = normDoi(c.doi);
     if (key) byDoi.set(key, paper);
@@ -220,6 +227,6 @@ export async function getResearchData(): Promise<ResearchData> {
     papers,
     fetchedAt: new Date().toISOString(),
     sources: { datacite: dc.status === "fulfilled", openalex: oa.status === "fulfilled" },
-    error: failures === 2 ? "Live sync unavailable — showing curated records." : null,
+    error: failures === 2 ? "Live sync unavailable, showing curated records." : null,
   };
 }

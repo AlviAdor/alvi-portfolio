@@ -13,7 +13,6 @@ const browser = await chromium.launch({
 const clean = () => {
   try {
     sessionStorage.setItem("aa:intro", "1");
-    for (const l of ["es", "fr", "de", "ja", "bn"]) sessionStorage.setItem(`aa:langnotice:${l}`, "1");
   } catch {}
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

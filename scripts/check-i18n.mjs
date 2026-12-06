@@ -4,7 +4,9 @@ import { readFileSync, readdirSync } from "node:fs";
 
 const flat = (obj, prefix = "") =>
   Object.entries(obj).flatMap(([k, v]) => (v && typeof v === "object" ? flat(v, `${prefix}${k}.`) : [[`${prefix}${k}`, v]]));
-const placeholders = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
+// ICU arguments: "{name}" and "{count, plural, …}"; a branch body like "one {item}" is text, not an argument.
+const placeholders = (s) =>
+  [...new Set([...String(s).matchAll(/(?<!(?:zero|one|two|few|many|other|=\d+)\s*)\{\s*(\w+)\s*[},]/g)].map((m) => m[1]))].sort().join(",");
 
 const en = new Map(flat(JSON.parse(readFileSync("messages/en.json", "utf8"))));
 let problems = 0;

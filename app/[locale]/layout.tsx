@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Noto_Sans_Bengali, Noto_Sans_JP, Space_Grotesk } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -20,9 +20,6 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", 
 const notoJp = Noto_Sans_JP({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-noto-jp", display: "swap", preload: false });
 const notoBn = Noto_Sans_Bengali({ subsets: ["bengali"], weight: ["400", "600"], variable: "--font-noto-bn", display: "swap", preload: false });
 
-const description =
-  "Md. Faizal Alvi Sarker (Alvi Ador): cybersecurity & DevSecOps engineer and AI / computer-vision researcher. Hardened, multilingual, interactive portfolio.";
-
 // headers() provides the per-request CSP nonce, so these pages render per request.
 export const dynamic = "force-dynamic";
 
@@ -32,10 +29,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "site" });
+  const description = t("description");
+  const title = `${site.handle}: ${t("title")}`;
   const languages = Object.fromEntries(routing.locales.map((l) => [localeTags[l], l === routing.defaultLocale ? "/" : `/${l}`]));
   return {
     metadataBase: new URL(site.url),
-    title: { default: `${site.handle}: Cybersecurity × AI Research`, template: `%s · ${site.handle}` },
+    title: { default: title, template: `%s · ${site.handle}` },
     description,
     applicationName: site.handle,
     authors: [{ name: site.name, url: site.url }],
@@ -47,9 +47,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       locale: localeTags[locale as Locale] ?? "en",
       url: site.url,
       siteName: site.handle,
-      title: `${site.handle}: Cybersecurity × AI Research`,
+      title,
       description,
-      images: [{ url: site.portrait.src, width: site.portrait.width, height: site.portrait.height, alt: site.portrait.alt }],
+      images: [{ url: site.portrait.src, width: site.portrait.width, height: site.portrait.height, alt: t("portraitAlt") }],
     },
     twitter: { card: "summary_large_image", title: site.handle, description, images: [site.portrait.src] },
     robots: { index: true, follow: true },
@@ -77,7 +77,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   setRequestLocale(locale);
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   // shared by every page (terminal, footer); both are cached at the fetch layer
-  const [github, research] = await Promise.all([getGitHubData(), getResearchData()]);
+  const [github, research, messages, t] = await Promise.all([getGitHubData(), getResearchData(), getMessages(), getTranslations("site")]);
+  // the full case-study write-ups are only read on the server (the project page), so they stay out of every page's payload
+  const clientMessages = Object.fromEntries(Object.entries(messages).filter(([namespace]) => namespace !== "caseStudies"));
 
   return (
     <html lang={localeTags[locale]} dir="ltr" className={`${grotesk.variable} ${mono.variable} ${notoJp.variable} ${notoBn.variable}`} suppressHydrationWarning>
@@ -87,9 +89,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-neon focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-obsidian">
-          Skip to content
+          {t("skip")}
         </a>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <SiteShell terminalData={{ papers: research.papers, repos: github.repos }} builtAt={github.fetchedAt} deploy={deployment()}>
             {children}
           </SiteShell>

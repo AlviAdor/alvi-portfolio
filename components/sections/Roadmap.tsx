@@ -21,6 +21,8 @@ const VB = { w: 1120, h: 520 };
 const COLS = 9;
 const colX = (col: number) => 60 + (col / (COLS - 1)) * (VB.w - 120);
 const laneY = (lane: string) => 70 + eduLaneOrder.indexOf(lane as never) * ((VB.h - 140) / (eduLaneOrder.length - 1));
+/** Lane labels sit this far (viewBox units) above their lane line: clear of the first node's halo and of the lane above's captions. */
+const LABEL_LIFT = 34;
 const radius = (n: EduNode) => (n.kind === "education" ? 13 : n.kind === "credential" ? 12 : 10);
 
 interface Placed extends EduNode {
@@ -68,22 +70,23 @@ export default function Roadmap() {
 
       <div data-tilt3d="16" className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <div data-reveal className="glass noise relative overflow-hidden">
-          {/* lane labels */}
-          <div className="pointer-events-none absolute inset-0 hidden sm:block">
-            {eduLaneOrder.map((lane) => (
-              <span
-                key={lane}
-                className="absolute left-3 font-mono text-[10px] tracking-[0.18em] uppercase"
-                style={{ top: `${(laneY(lane) / VB.h) * 100}%`, color: eduLaneColor[lane], transform: "translateY(-50%)" }}
-              >
-                {t(`lanes.${lane}`)}
-              </span>
-            ))}
-          </div>
-
           {/* below sm the graph keeps a legible size and pans sideways instead of shrinking to dots */}
           <div className="overflow-x-auto overscroll-x-contain" data-lenis-prevent-horizontal>
-          <svg viewBox={`0 0 ${VB.w} ${VB.h}`} role="group" aria-labelledby={titleId} className="w-full min-w-[720px] sm:min-w-0" style={{ minHeight: 320 }} onPointerLeave={() => setActive(null)}>
+          <div className="relative min-w-[720px] sm:min-w-0">
+            {/* lane labels: inside the scroller, so on phones they pan with the graph instead of covering it */}
+            <div className="pointer-events-none absolute inset-0">
+              {eduLaneOrder.map((lane) => (
+                <span
+                  key={lane}
+                  className="absolute left-3 font-mono text-[10px] tracking-[0.18em] uppercase"
+                  style={{ top: `${((laneY(lane) - LABEL_LIFT) / VB.h) * 100}%`, color: eduLaneColor[lane], transform: "translateY(-50%)" }}
+                >
+                  {t(`lanes.${lane}`)}
+                </span>
+              ))}
+            </div>
+
+          <svg viewBox={`0 0 ${VB.w} ${VB.h}`} role="group" aria-labelledby={titleId} className="block w-full" style={{ minHeight: 320 }} onPointerLeave={() => setActive(null)}>
             <title id={titleId}>{t("eyebrow")}</title>
             <defs>
               <filter id="rm-glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -158,6 +161,7 @@ export default function Roadmap() {
               );
             })}
           </svg>
+          </div>
           </div>
 
           {/* legend */}

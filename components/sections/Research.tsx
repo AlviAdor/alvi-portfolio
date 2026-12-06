@@ -2,7 +2,8 @@
 
 import { Download } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useId, useState } from "react";
+import { useTranslations } from "next-intl";
+import { useId, useState, type ReactNode } from "react";
 import PaperDeck from "@/components/scenes/PaperDeck";
 import PaperBody from "@/components/sections/PaperBody";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -39,7 +40,10 @@ function PaperCard({ paper, index }: { paper: Paper; index: number }) {
   );
 }
 
+const muted = (chunks: ReactNode) => <span className="text-mute">{chunks}</span>;
+
 export default function Research({ data }: { data: ResearchData }) {
+  const t = useTranslations("research");
   const synced = new Date(data.fetchedAt);
   const via = [data.sources.datacite && "DataCite (ResearchGate DOIs)", data.sources.openalex && "OpenAlex"].filter(Boolean).join(" + ");
 
@@ -48,21 +52,17 @@ export default function Research({ data }: { data: ResearchData }) {
       <SectionHeading
         as="h1"
         index="04 / 09"
-        eyebrow="Research breakthroughs"
-        title={
-          <>
-            Lightweight models, <span className="text-mute">honest evaluation.</span>
-          </>
-        }
-        lede="Efficient facial-emotion recognition, medical imaging and network-security ML. Records sync automatically from the DOI registry that ResearchGate publishes to, with citation counts and open-access PDFs from OpenAlex."
+        eyebrow={t("eyebrow")}
+        title={t.rich("title", { muted })}
+        lede={t("lede")}
         aside={
           <div className="flex flex-col items-start gap-3 font-mono text-[11px] md:items-end">
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/api/research?format=bib" className="inline-flex items-center gap-2 border border-line px-4 py-2.5 tracking-[0.14em] text-ink uppercase transition-colors hover:border-neon hover:text-neon">
-              <Download className="size-3.5" /> All citations (.bib)
+              <Download className="size-3.5" /> {t("allCitations")}
             </a>
             <a href={site.researchgate} target="_blank" rel="noopener noreferrer" className="tracking-[0.14em] text-mute uppercase hover:text-neon">
-              ResearchGate profile ↗
+              {t("profile")}
             </a>
           </div>
         }
@@ -83,7 +83,7 @@ export default function Research({ data }: { data: ResearchData }) {
 
       <p className="mt-8 flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-faint uppercase">
         <span className={`size-1.5 rounded-full ${data.error ? "bg-flare" : "bg-signal"}`} />
-        {data.error ?? `Synced via ${via || "curated records"}`} ·{" "}
+        {data.error ? t("liveUnavailable") : t("synced", { via: via || t("curated") })} ·{" "}
         <time dateTime={data.fetchedAt}>{synced.toISOString().slice(0, 16).replace("T", " ")} UTC</time>
       </p>
     </section>

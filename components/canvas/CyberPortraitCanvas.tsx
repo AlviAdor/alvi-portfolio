@@ -2,14 +2,15 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
 import * as THREE from "three";
 import { playCue } from "@/lib/audio";
 import { segmentPortrait, type SegmentationMask } from "@/lib/segmentation";
 import { site } from "@/lib/site";
-import { useSceneStore } from "@/lib/store";
-import { useRenderGate } from "./Scene3D";
+import { hasWebGL, useSceneStore } from "@/lib/store";
+import { useContextLoss, useRenderGate } from "./Scene3D";
 
 const { portrait } = site;
 
@@ -176,6 +177,8 @@ type MaskStatus = "idle" | "segmenting" | "ready" | "unavailable";
  * ready, and on fallback-tier devices, the optimised <Image> is shown instead.
  */
 export default function CyberPortraitCanvas({ className = "" }: { className?: string }) {
+  const t = useTranslations("ui.portrait");
+  const ts = useTranslations("site");
   const quality = useSceneStore((s) => s.quality);
   const { ref, active } = useRenderGate<HTMLDivElement>();
   const hover = useRef({ target: 0, pointer: new THREE.Vector2(0.5, 0.75) });
@@ -183,7 +186,8 @@ export default function CyberPortraitCanvas({ className = "" }: { className?: st
   const [texture, setTexture] = useState<THREE.Texture | null>(null);
   const [mask, setMask] = useState<SegmentationMask | null>(null);
   const [maskStatus, setMaskStatus] = useState<MaskStatus>("idle");
-  const webgl = quality === "high" || quality === "medium";
+  const { lost, onCreated } = useContextLoss();
+  const webgl = hasWebGL(quality) && !lost;
 
   // texture: loaded once WebGL is confirmed, disposed on unmount
   useEffect(() => {
@@ -245,17 +249,17 @@ export default function CyberPortraitCanvas({ className = "" }: { className?: st
 
   const fb = portrait.faceBox;
   const statusLabel: Record<MaskStatus, string> = {
-    idle: "BG MASK · STANDBY",
-    segmenting: "BG MASK · SEGMENTING",
-    ready: "BG MASK · LOCKED",
-    unavailable: "BG MASK · OFFLINE",
+    idle: t("mask.idle"),
+    segmenting: t("mask.segmenting"),
+    ready: t("mask.ready"),
+    unavailable: t("mask.unavailable"),
   };
 
   return (
     <div
       ref={ref}
       role="img"
-      aria-label={portrait.alt}
+      aria-label={ts("portraitAlt")}
       tabIndex={0}
       onPointerEnter={(e) => e.pointerType === "mouse" && engage(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && engage(false)}
@@ -280,6 +284,7 @@ export default function CyberPortraitCanvas({ className = "" }: { className?: st
           frameloop={active ? "always" : "never"}
           dpr={[1, 2]}
           gl={{ antialias: false, alpha: false, depth: false, stencil: false }}
+          onCreated={onCreated}
           style={{ position: "absolute", inset: 0 }}
           aria-hidden
         >
@@ -314,16 +319,16 @@ export default function CyberPortraitCanvas({ className = "" }: { className?: st
                 height: `${fb.h * 100}%`,
               }}
             >
-              <span className="absolute -top-5 left-0 whitespace-nowrap text-glow">FACE LOCK</span>
+              <span className="absolute -top-5 left-0 whitespace-nowrap text-glow">{t("faceLock")}</span>
               <span className="absolute -bottom-5 left-0 whitespace-nowrap text-ink/70">ID · ALVI_ADOR</span>
             </motion.div>
           )}
         </AnimatePresence>
         <div className="absolute bottom-5 left-5 flex flex-col gap-1">
-          <span className="text-ink/60">SUBJECT 01 · {site.location.split(",")[0]}</span>
-          <span className={maskStatus === "ready" ? "text-signal" : "text-mute"}>{webgl ? statusLabel[maskStatus] : "VISUAL MODE · 2D"}</span>
+          <span className="text-ink/60">{t("subject")}</span>
+          <span className={maskStatus === "ready" ? "text-signal" : "text-mute"}>{webgl ? statusLabel[maskStatus] : t("visual2d")}</span>
         </div>
-        <span className="absolute top-5 right-5 text-mute">{hovered ? "SCANNING" : "HOVER TO SCAN"}</span>
+        <span className="absolute top-5 right-5 text-mute">{hovered ? t("scanning") : t("hover")}</span>
       </div>
     </div>
   );

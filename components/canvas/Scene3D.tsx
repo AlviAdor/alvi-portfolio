@@ -32,7 +32,26 @@ export function useRenderGate<T extends HTMLElement>() {
   return { ref, active: onScreen && tabVisible };
 }
 
-/** Pure-CSS stand-in used during SSR, before tier detection, and on low-power devices. */
+/**
+ * Lets a canvas drop to its own 2D version if the browser takes the WebGL
+ * context away (phones do this under memory pressure).
+ */
+export function useContextLoss() {
+  const [lost, setLost] = useState(false);
+  const onCreated = useCallback(({ gl }: { gl: WebGLRenderer }) => {
+    gl.domElement.addEventListener(
+      "webglcontextlost",
+      (e) => {
+        e.preventDefault();
+        setLost(true);
+      },
+      { once: true },
+    );
+  }, []);
+  return { lost, onCreated };
+}
+
+/** Pure-CSS stand-in used during SSR, before tier detection, and without WebGL 2. */
 function GalaxyFallback() {
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden">
@@ -45,8 +64,9 @@ function GalaxyFallback() {
 /**
  * Root R3F canvas for the hero. Adaptive resolution: starts at
  * min(tier max, devicePixelRatio) and lets drei's PerformanceMonitor walk the
- * DPR down (or back up) to hold ~60 fps. If the GPU still can't cope, or the
- * context is lost, the whole experience drops to the CSS fallback.
+ * DPR down (or back up) to hold ~60 fps; if it keeps flip-flopping the DPR
+ * settles at its floor. Only a lost WebGL context drops the whole experience
+ * to the CSS fallback.
  */
 export default function Scene3D() {
   const quality = useSceneStore((s) => s.quality);
@@ -96,11 +116,14 @@ export default function Scene3D() {
         onCreated={onCreated}
         style={{ position: "absolute", inset: 0 }}
       >
+        {/* once the monitor has flip-flopped enough it settles the scene at its
+            lightest resolution instead of switching it off: a few dropped
+            frames while the page loads used to cost visitors the scene */}
         <PerformanceMonitor
           flipflops={4}
           bounds={(refreshRate) => (refreshRate > 90 ? [55, 90] : [45, 58])}
           onChange={({ factor }) => setDpr(Math.round((MIN_DPR + factor * (maxDpr.current - MIN_DPR)) * 100) / 100)}
-          onFallback={() => setQuality("fallback")}
+          onFallback={() => setDpr(MIN_DPR)}
         >
           <ParticleGalaxy count={budget.particles} neurons={budget.neurons} />
         </PerformanceMonitor>

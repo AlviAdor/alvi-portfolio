@@ -1,5 +1,9 @@
 import { safeHttpUrl } from "./security/request";
+import en from "../messages/en.json";
 import { hiddenRepos, projectNotes, site } from "./site";
+
+/** Curated one-liners, English (the page shows messages → builds.notes in its own language). */
+const notes: Record<string, string> = en.builds.notes;
 import type { ActivityDay, GitHubCommitPayload, GitHubData, GitHubEventPayload, GitHubRepoPayload, RepoSummary } from "./types";
 
 /*
@@ -70,7 +74,7 @@ function normaliseRepo(r: GitHubRepoPayload): RepoSummary {
     id: r.id,
     name: r.name,
     url: safeHttpUrl(r.html_url) ?? `${site.github.url}/${r.name}`,
-    description: note?.blurb ?? r.description ?? "",
+    description: notes[r.name] ?? r.description ?? "",
     homepage: safeHttpUrl(r.homepage),
     language: r.language,
     stars: r.stargazers_count,
@@ -95,7 +99,7 @@ function curatedRepos(): RepoSummary[] {
       id: -(i + 1),
       name,
       url: `${site.github.url}/${name}`,
-      description: note.blurb,
+      description: notes[name] ?? "",
       homepage: null,
       language: note.stack[0] ?? null,
       stars: 0,

@@ -1,28 +1,41 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import type { ReactNode } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import type { TerminalData } from "@/components/ui/Terminal";
-import { projects } from "@/lib/projects";
-import { fieldNotes, site, story } from "@/lib/site";
+import { projectBases } from "@/lib/projects";
+import { site } from "@/lib/site";
+import { useNumber } from "@/lib/use-content";
+
+function PortraitFallback() {
+  const t = useTranslations("site");
+  return (
+    <div className="relative w-full overflow-hidden bg-obsidian" style={{ aspectRatio: `${site.portrait.width} / ${site.portrait.height}` }}>
+      <Image src={site.portrait.src} alt={t("portraitAlt")} fill sizes="(min-width: 1024px) 420px, 90vw" className="object-cover" />
+    </div>
+  );
+}
 
 const CyberPortraitCanvas = dynamic(() => import("@/components/canvas/CyberPortraitCanvas"), {
   ssr: false,
-  loading: () => (
-    <div className="relative w-full overflow-hidden bg-obsidian" style={{ aspectRatio: `${site.portrait.width} / ${site.portrait.height}` }}>
-      <Image src={site.portrait.src} alt={site.portrait.alt} fill sizes="(min-width: 1024px) 420px, 90vw" className="object-cover" />
-    </div>
-  ),
+  loading: () => <PortraitFallback />,
 });
 
+const muted = (chunks: ReactNode) => <span className="text-mute">{chunks}</span>;
+
 export default function About({ data }: { data: TerminalData }) {
+  const t = useTranslations("about");
+  const num = useNumber();
   const published = data.papers.filter((p) => p.status !== "in-progress").length;
+  const fieldNotes = t.raw("fieldNotes") as { title: string; body: string }[];
 
   const stats: [string, string][] = [
-    [String(published), published === 1 ? "paper on record" : "papers on record"],
-    [String(site.researchInProgress), "research lines in progress"],
-    [String(projects.length), "documented builds"],
+    [num(published), t("stats.papers", { count: published })],
+    [num(site.researchInProgress), t("stats.inProgress")],
+    [num(projectBases.length), t("stats.builds")],
   ];
 
   return (
@@ -30,13 +43,9 @@ export default function About({ data }: { data: TerminalData }) {
       <SectionHeading
         as="h1"
         index="01 / 09"
-        eyebrow="About & story"
-        title={
-          <>
-            Two disciplines, <span className="text-mute">one obsession:</span> making intelligent systems that actually run.
-          </>
-        }
-        lede={story.intro}
+        eyebrow={t("eyebrow")}
+        title={t.rich("title", { muted })}
+        lede={t("lede")}
       />
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,400px)_1fr] lg:gap-20">
@@ -44,20 +53,20 @@ export default function About({ data }: { data: TerminalData }) {
           <div className="glass p-2">
             <CyberPortraitCanvas className="w-full" />
           </div>
-          <p className="mt-4 font-mono text-[11px] leading-relaxed text-faint">Hover or tap for a face scan. The background swap runs entirely in your browser.</p>
+          <p className="mt-4 font-mono text-[11px] leading-relaxed text-faint">{t("portraitHint")}</p>
         </div>
 
         <div className="flex flex-col gap-12">
           <div className="grid gap-10 md:grid-cols-2">
             <article data-reveal="flip">
-              <p className="eyebrow">Security track</p>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight">Systems built for hostile input</h3>
-              <p className="mt-4 text-sm leading-relaxed text-mute">{story.engineering}</p>
+              <p className="eyebrow">{t("securityTrack")}</p>
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight">{t("securityTitle")}</h3>
+              <p className="mt-4 text-sm leading-relaxed text-mute">{t("securityBody")}</p>
             </article>
             <article data-reveal="flip">
-              <p className="eyebrow !text-ion-soft">AI track</p>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight">Vision models under real constraints</h3>
-              <p className="mt-4 text-sm leading-relaxed text-mute">{story.research}</p>
+              <p className="eyebrow !text-ion-soft">{t("aiTrack")}</p>
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight">{t("aiTitle")}</h3>
+              <p className="mt-4 text-sm leading-relaxed text-mute">{t("aiBody")}</p>
             </article>
           </div>
 
@@ -73,7 +82,7 @@ export default function About({ data }: { data: TerminalData }) {
 
           {/* field notes, collapsed by default */}
           <div data-reveal>
-            <p className="eyebrow">Field notes · what didn&apos;t work the first time</p>
+            <p className="eyebrow">{t("fieldNotesTitle")}</p>
             <div className="mt-4 divide-y divide-line border-y border-line">
               {fieldNotes.map((n, i) => (
                 <details key={n.title} className="group">

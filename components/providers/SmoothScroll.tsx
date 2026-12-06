@@ -193,18 +193,24 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       requestAnimationFrame(check);
     }
 
+    // gsap warns about an empty target list, and not every page has every kind of reveal
+    const setAll = (selector: string, vars: gsap.TweenVars) => {
+      const els = document.querySelectorAll(selector);
+      if (els.length) gsap.set(els, vars);
+    };
+
     const ctx = gsap.context(() => {
       const targets = document.querySelectorAll("[data-reveal]");
       if (reduced) {
-        gsap.set(targets, { autoAlpha: 1, y: 0, clipPath: "none" });
+        setAll("[data-reveal]", { autoAlpha: 1, y: 0, clipPath: "none" });
         shearAll.current = null;
         return;
       }
-      gsap.set(targets, { autoAlpha: 0, y: 36 });
+      setAll("[data-reveal]", { autoAlpha: 0, y: 36 });
       // headings stay visible but clipped below their baseline, then wipe up as they arrive
-      gsap.set(document.querySelectorAll('[data-reveal="mask"]'), { autoAlpha: 1, y: 28, clipPath: MASK_CLOSED });
+      setAll('[data-reveal="mask"]', { autoAlpha: 1, y: 28, clipPath: MASK_CLOSED });
       // panels lie tipped back on their bottom edge and stand up as they arrive
-      gsap.set(document.querySelectorAll('[data-reveal="flip"]'), { y: 70, rotationX: 52, transformPerspective: 1100, transformOrigin: "50% 100%" });
+      setAll('[data-reveal="flip"]', { y: 70, rotationX: 52, transformPerspective: 1100, transformOrigin: "50% 100%" });
       targets.forEach((el) => waiting.add(el));
 
       // data-velocity="0.5" halves the lean (large cards), empty means full strength (headings)

@@ -1,4 +1,4 @@
-import { projects, type ProjectShot } from "./projects";
+import { projectBases, type ProjectBase } from "./projects";
 
 /*
  * The evidence behind the film on the home page (components/sections/
@@ -22,10 +22,9 @@ export const figureText = (figure: ProofFigure): string => `${figure.prefix ?? "
 export interface EvidenceChapter {
   /** Also the message key: proof.claims.<id>. */
   id: string;
-  /** Case study the artefact comes from. */
+  /** Case study the artefact comes from (its title is messages → projects.<slug>.title). */
   slug: string;
-  title: string;
-  shot: ProjectShot;
+  shot: ProjectBase["shots"][number];
   /** The detail that proves the claim, in image coordinates (0..1 across, 0..1 down). The leader line ends on it. */
   detail: [number, number];
   /** Lines quoted from the artefact, set as live text so they stay sharp at any pixel density. */
@@ -39,10 +38,10 @@ type EvidenceOptions = Pick<EvidenceChapter, "detail" | "plot" | "figure" | "rea
 
 /** Resolves the artefact from lib/projects.ts, so a renamed screenshot fails the build instead of the page. */
 function evidence(id: string, slug: string, file: string, options: EvidenceOptions): EvidenceChapter {
-  const project = projects.find((p) => p.slug === slug);
+  const project = projectBases.find((p) => p.slug === slug);
   const shot = project?.shots.find((s) => s.src.endsWith(`/${file}`));
   if (!project || !shot) throw new Error(`proof: "${file}" is not a shot of project "${slug}"`);
-  return { id, slug, title: project.title, shot, ...options };
+  return { id, slug, shot, ...options };
 }
 
 export const evidenceChapters: EvidenceChapter[] = [

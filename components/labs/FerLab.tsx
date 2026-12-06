@@ -76,7 +76,7 @@ export default function FerLab() {
         <p className="text-sm leading-relaxed text-mute">{t("intro")}</p>
 
         {/* distribution bars */}
-        <ul className="mt-6 space-y-2" aria-label="emotion distribution">
+        <ul className="mt-6 space-y-2" aria-label={t("distribution")}>
           {ranked.map(({ emotion, prob }) => (
             <li key={emotion} className="grid grid-cols-[88px_1fr_44px] items-center gap-3">
               <span className="font-mono text-[11px] text-ink">{t(`emotions.${emotion}`)}</span>

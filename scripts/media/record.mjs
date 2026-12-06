@@ -42,7 +42,6 @@ await ctx.addInitScript(() => {
   };
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", mount); else mount();
   // keep the walkthrough clean: no language-notice banner
-  try { for (const l of ["es", "fr", "de", "ja", "bn"]) sessionStorage.setItem(`aa:langnotice:${l}`, "1"); } catch {}
 });
 
 const page = await ctx.newPage();

@@ -16,8 +16,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "nav" });
-  return pageMetadata({ locale, path: "/about", title: t("about"), description: "Who Md. Faizal Alvi Sarker is: the story, the academic and merit roadmap, verified credentials and a 3D map of skills." });
+  const [t, tm] = await Promise.all([getTranslations({ locale, namespace: "nav" }), getTranslations({ locale, namespace: "meta" })]);
+  return pageMetadata({ locale, path: "/about", title: t("about"), description: tm("about") });
 }
 
 export default async function AboutPage({ params }: Props) {

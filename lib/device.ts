@@ -41,13 +41,17 @@ export function detectQualityTier(): QualityTier {
   const gl = probeWebGL();
   if (!gl || SOFTWARE_RENDERERS.test(gl.renderer)) return "fallback";
 
+  // three.js renders with WebGL 2 only
+  if (!gl.webgl2) return "fallback";
+
+  // Phones get the same scenes as desktop, on a smaller budget. Core counts
+  // can't tell a weak phone from a strong one (iOS Safari reports 4 on every
+  // iPhone), so only reported memory lowers the tier; whatever still can't
+  // hold the frame rate is caught at runtime by the scenes' PerformanceMonitor.
   const cores = nav.hardwareConcurrency ?? 4;
   const memory = nav.deviceMemory ?? 4;
   const coarse = window.matchMedia("(pointer: coarse)").matches;
-
-  // Low-power phones: few cores or little RAM on a touch device.
-  if (coarse && (cores <= 4 || memory <= 2)) return "fallback";
-  if (!gl.webgl2 || memory <= 2) return "fallback";
+  if (memory <= 2) return "low";
   if (coarse || cores <= 4 || memory <= 4) return "medium";
   return "high";
 }
@@ -55,5 +59,6 @@ export function detectQualityTier(): QualityTier {
 export const tierBudget = {
   high: { particles: 14000, neurons: 220, maxDpr: 2 },
   medium: { particles: 6000, neurons: 110, maxDpr: 1.5 },
+  low: { particles: 3000, neurons: 64, maxDpr: 1.25 },
   fallback: { particles: 0, neurons: 0, maxDpr: 1 },
 } as const satisfies Record<QualityTier, { particles: number; neurons: number; maxDpr: number }>;

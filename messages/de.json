@@ -25,11 +25,11 @@
     "contact": "Kontakt",
     "terminal": "Terminal",
     "login": "Anmelden",
-    "menu": "Menü"
+    "menu": "Menü",
+    "primary": "Hauptnavigation"
   },
   "language": {
-    "label": "Sprache",
-    "notice": "Diese Übersetzung wurde noch nicht muttersprachlich geprüft. Die zentralen Erzählabschnitte bleiben vorerst auf Englisch."
+    "label": "Sprache"
   },
   "hero": {
     "badge": "Offen für ML-/KI-Praktika und Forschungskooperationen",
@@ -44,7 +44,8 @@
     "modeDefense": "Abwehr",
     "modeNeuralDesc": "Explorer für neuronale Netze",
     "modeDefenseDesc": "Bedrohungsabwehr-Matrix",
-    "hint": "bewegen · klicken · scrollen"
+    "hint": "bewegen · klicken · scrollen",
+    "sceneMode": "Szenenmodus"
   },
   "proof": {
     "label": "Die Belege in deinem Tempo",
@@ -228,8 +229,8 @@
       "byDefault": "Default-Deny",
       "byRule": "Regel",
       "scoreTitle": "Ergebnis der Richtlinie",
-      "aligned": "von {total} entsprechen einer sicheren Basis",
-      "exposed": "überexponiert",
+      "aligned": "<score>{correct}</score> von {total} entsprechen einer sicheren Basis",
+      "exposed": "{count} zu weit offen",
       "exposedHint": "Eine Richtlinie, die etwas erlaubt, das ein sorgfältiges Default-Deny blockieren würde.",
       "clean": "Keine Überexponierung. Saubere Richtlinie.",
       "packets": {
@@ -241,7 +242,8 @@
         "egress-https": "Ausgehender API-Aufruf (HTTPS)",
         "ping": "Eingehende Echo-Anfrage (Ping)",
         "mssql": "Eingehender Datenbank-Port (MSSQL)"
-      }
+      },
+      "removeRule": "Regel entfernen"
     },
     "fer": {
       "title": "Konfidenzschwellen-Explorer",
@@ -266,7 +268,8 @@
         "fear": "Angst",
         "disgust": "Ekel",
         "anger": "Wut"
-      }
+      },
+      "distribution": "Emotionsverteilung"
     },
     "headers": {
       "title": "Die Antwort-Header dieser Seite prüfen",
@@ -315,8 +318,8 @@
   "contact": {
     "index": "09 / 09",
     "eyebrow": "Gehärteter Kontakt",
-    "title": "Ein Modell auszuliefern",
-    "titleMuted": "oder ein System klüger zu machen?",
+    "title": "Ein Modell, das live gehen soll,",
+    "titleMuted": "oder ein System, das klüger werden soll?",
     "lede": "Praktika, Forschungsassistenzen, Kooperationen, Freelance-Projekte. Der Kanal ist ratenbegrenzt, bot-geprüft und durchgehend bereinigt.",
     "name": "Name",
     "email": "E-Mail",
@@ -373,7 +376,7 @@
   "footer": {
     "index": "09 / 09",
     "roles": "Cybersicherheit · DevSecOps · KI-Forschung",
-    "based": "Mit Sitz in {location}, arbeite mit Teams überall.",
+    "based": "Ansässig in {location}, arbeite ich mit Teams auf der ganzen Welt.",
     "host": "Host",
     "env": "Umgebung",
     "commit": "Commit",
@@ -401,7 +404,850 @@
       "hire": "zum Kontaktformular",
       "sound": "Oberflächenton umschalten",
       "clear": "Bildschirm leeren",
-      "exit": "Terminal schließen"
+      "exit": "Terminal schließen",
+      "skills": "Fähigkeitsmatrix nach Disziplin",
+      "papers": "Publikationen & laufende Arbeit",
+      "bib": "BibTeX für Paper n ausgeben",
+      "security": "wie Sicherheit eingebaut ist, vier Säulen",
+      "open": "github | linkedin | researchgate | email | demo",
+      "whoami": "aktuelle Sitzung identifizieren"
+    },
+    "research": "Forschung",
+    "engineering": "Engineering",
+    "roadmapHint": "→ öffne /about für den interaktiven Werdegang",
+    "statusFetch": "rufe /api/status ab …",
+    "headersHint": "starte das Headers-Lab für das vollständige Header-Audit.",
+    "statusDown": "Status-Endpunkt nicht erreichbar.",
+    "labsOpening": "öffne die praktischen Labs…",
+    "langsUsage": "Verwendung: langs [{list}]",
+    "switching": "wechsle zu {name}…",
+    "unknownLocale": "unbekannte Sprache: {code}",
+    "noPapers": "Noch keine Einträge synchronisiert.",
+    "cites": "{count, plural, one {# Zitation} other {# Zitationen}}",
+    "bibHint": "bib [n] gibt eine Zitation aus.",
+    "bibUsage": "Verwendung: bib [1-{count}]",
+    "copied": "✓ in die Zwischenablage kopiert",
+    "caseStudies": "Fallstudien",
+    "liveRepos": "live auf GitHub · {count} Repos",
+    "proof": "Beweis: öffne /projects/secure-auth-demo",
+    "contactHint": "tippe `hire`, um das Kontaktformular zu öffnen.",
+    "openUsage": "Verwendung: open [{list}]",
+    "opening": "öffne {target}…",
+    "hire": "leite zum Kontaktformular weiter…",
+    "soundOn": "Oberflächenton aktiviert",
+    "soundOff": "Oberflächenton stummgeschaltet",
+    "whoami": "guest@{host}: Besuchersitzung, nur Lesezugriff. Der Recruiter-Modus wird mit `hire` freigeschaltet.",
+    "sudo": "netter Versuch. Zugriff verweigert: Dieser Vorfall wird an /dev/null gemeldet",
+    "notFound": "Befehl nicht gefunden: {cmd}. Versuch es mit `help`.",
+    "input": "Terminal-Befehl",
+    "dialog": "Interaktives Terminal",
+    "close": "Terminal schließen"
+  },
+  "site": {
+    "roles": [
+      "Cybersecurity- & DevSecOps-Engineer",
+      "KI- / Computer-Vision-Forscher",
+      "Full-Stack-Architekt"
+    ],
+    "location": "Dhaka, Bangladesch",
+    "education": "B.Sc. in Informatik (CSE), American International University–Bangladesh (Schwerpunkt Cybersicherheit, Nebenfach ML)",
+    "portraitAlt": "Porträt von Md. Faizal Alvi Sarker in hellgrauem Anzug und schwarzem Hemd",
+    "title": "Cybersicherheit × KI-Forschung",
+    "description": "Md. Faizal Alvi Sarker (Alvi Ador): Cybersecurity- & DevSecOps-Engineer und KI- / Computer-Vision-Forscher. Ein gehärtetes, mehrsprachiges, interaktives Portfolio.",
+    "skip": "Zum Inhalt springen"
+  },
+  "about": {
+    "lede": "Student der Informatik mit einer ganz bestimmten Obsession: Software, die standhält, wenn jemand wirklich versucht, sie zu brechen, nicht nur, wenn eine Demo gut läuft. Am Anfang der Karriere, in den meisten entscheidenden Bereichen Autodidakt und allergisch dagegen, zu behaupten, dass etwas funktioniert, wenn ich es nicht geprüft habe.",
+    "securityBody": "Ich baue die Systeme rund um die Modelle: rollengetrennte PHP/MySQL-Backends, ein Zero-Knowledge-verschlüsseltes Postfach mit Chat auf Basis der Web Crypto API, .NET-Desktop-Tools, ein Kloster in OpenGL und WebGL-Frontends wie dieses hier. Sicherheit ist die Linse, durch die ich jedes Projekt betrachte, denn in keinem Feld liegen „sieht aus, als würde es funktionieren“ und „funktioniert wirklich“ gefährlicher weit auseinander.",
+    "aiBody": "Ich baue Vision-Modelle unter realen Einschränkungen und unterziehe sie harten Tests: kleine Parameterbudgets, unausgewogene Klassen und ehrliche Evaluation. Ich habe ein CNN ohne vortrainiertes Backbone von Grund auf bis zu über 98 % Validierungsgenauigkeit trainiert und an einer Arbeit zur leichtgewichtigen, kostensensitiven Gesichtsemotionserkennung für den Echtzeiteinsatz in Gesundheitswesen und Überwachung mitgeschrieben. Aktuell: Cancer Sense, meine Abschlussarbeit zur Frage, ob auf TCGA trainierten Pan-Cancer-Klassifikatoren bei RNA-seq aus anderen Kohorten zu trauen ist, sowie ein verwechslungsbewusstes Multiskalen-CNN für Netzhaut-OCT. Mein nach Intervallen stratifizierter Benchmark zur Erkennung von C2-Beacons wurde für einen Vortrag auf der ICCIT 2026 angenommen.",
+    "fieldNotes": [
+      {
+        "title": "Kryptografie, die wirklich korrekt sein musste",
+        "body": "Über RSA-OAEP und AES-256-GCM zu lesen ist eine Sache. Einen Browser dazu zu bringen, einen Einmalschlüssel mit einem öffentlichen Schlüssel zu umhüllen, mit Padding, IV-Handhabung und Schlüsselableitung so korrekt, dass sich die ursprüngliche Nachricht wieder entschlüsseln lässt, kostete mehrere Fehlversuche, die stillschweigend Datenmüll produzierten, und viel Lektüre der Web-Crypto-Spezifikation statt der ersten Stack-Overflow-Antwort."
+      },
+      {
+        "title": "Eine Rendering-Pipeline ohne Sicherheitsnetz",
+        "body": "Somapura Mahavihara war mein erstes echtes Grafikprojekt, gebaut auf rohem OpenGL. Transformationsmatrizen und Kameramathematik sehen im Lehrbuch sauber aus und deutlich weniger sauber, wenn die Szene kopfüber gerendert wird. Es gibt keine Abstraktionsschicht, der man die Schuld geben kann, nur dich und die Mathematik."
+      },
+      {
+        "title": "Ein Penetrationstest ohne Hinweise",
+        "body": "Eine IP-Adresse und sonst nichts. Keine bekannte Schwachstelle zum Bestätigen, keine Anleitung. Nur Nmap, viel Lektüre darüber, was ein veralteter FTP-Daemon eigentlich war, und die langsame Arbeit, sicherzustellen, dass ein Exploit funktioniert, bevor ich ihn wirklich einsetzte."
+      },
+      {
+        "title": "Ein Modell, das generalisieren musste, nicht auswendig lernen",
+        "body": "Die Trainingsgenauigkeit eines CNN nahe 100 % zu treiben ist leicht und bedeutet meist, dass etwas nicht stimmt. Damit Trainings- und Validierungskurven einander folgen, musste ich Regularisierung und Datenaufteilung wirklich verstehen, statt mehr Epochen laufen zu lassen und zu hoffen."
+      },
+      {
+        "title": "Studium plus Projekte, die niemand verlangt hat",
+        "body": "Das meiste auf dieser Seite war für keine Note nötig. Es trotzdem neben einem vollen Studienplan zu bauen, bedeutete viele lange Nächte, in denen ich entschied, dass ein Nebenprojekt wichtiger war, als früh fertig zu sein. Diese Entscheidung würde ich jedes Mal wieder treffen."
+      }
+    ],
+    "eyebrow": "Profil & Geschichte",
+    "title": "Zwei Disziplinen, <muted>eine Obsession:</muted> intelligente Systeme, die wirklich laufen.",
+    "portraitHint": "Fahre mit der Maus darüber oder tippe für einen Gesichtsscan. Der Hintergrundtausch läuft vollständig in deinem Browser.",
+    "securityTrack": "Sicherheit",
+    "securityTitle": "Systeme, gebaut für feindselige Eingaben",
+    "aiTrack": "KI",
+    "aiTitle": "Vision-Modelle unter realen Einschränkungen",
+    "stats": {
+      "papers": "{count, plural, one {Paper im Verzeichnis} other {Paper im Verzeichnis}}",
+      "inProgress": "laufende Forschungslinien",
+      "builds": "dokumentierte Projekte"
+    },
+    "fieldNotesTitle": "Feldnotizen · was beim ersten Mal nicht funktioniert hat"
+  },
+  "research": {
+    "papers": {
+      "fer-cost-sensitive-2026": {
+        "venue": "ResearchGate-Preprint",
+        "summary": "Eine kompakte FER-Pipeline im Stil von EfficientNet, trainiert mit einem kostensensitiven Ziel, damit seltene, klinisch wichtige Gesichtsausdrücke nicht von den Mehrheitsklassen übertönt werden. Sie ist für Echtzeit-Inferenz auf bescheidener Hardware in der Gesundheitsüberwachung und in intelligenten Überwachungssystemen ausgelegt.",
+        "tags": [
+          "Gesichtsemotionserkennung",
+          "EfficientNet",
+          "Kostensensitives Lernen",
+          "Echtzeit"
+        ]
+      },
+      "cancersense": {
+        "venue": "Abschlussarbeit (in Arbeit)",
+        "note": "Zeitschriftenmanuskript in Vorbereitung",
+        "summary": "Prüft, ob auf TCGA-Genexpressionsdaten trainierte Krebstyp-Klassifikatoren bei RNA-seq aus anderen Kohorten standhalten. Zehn Modelle erreichen innerhalb von TCGA 95,7–98,3 % Genauigkeit, doch jedes fällt bei externen Kohorten ab (das Referenz-Ensemble auf 66,6 % bei MET500-Metastasen), und weder die Zusammensetzung der Krebstypen noch Labelfehler erklären die Lücke. Die Studie behandelt Kalibrierung, 99-%-konforme Kandidatenlisten und deren Reparatur, die Erkennung unbekannter Krebsarten sowie Training mit beigemischtem Normalgewebe, das die Genauigkeit außerhalb von TCGA erhöht.",
+        "tags": [
+          "Krebsgenomik",
+          "RNA-seq",
+          "Konforme Vorhersage",
+          "Verteilungsverschiebung"
+        ]
+      },
+      "oct-c8-multiscale": {
+        "venue": "Manuskript in Vorbereitung",
+        "summary": "Ein Multiskalen-CNN-Backbone mit einem zusätzlichen verwechslungsbewussten Kopf für die acht OCT-C8-Klassen (AMD, CNV, CSR, DME, DR, Drusen, MH, Normal), evaluiert mit einem zurückgehaltenen Testdatensatz, der nie in die Modellauswahl einfließt, über mehrere Seeds gemittelten Vergleichen und Grad-CAM-Erklärungen.",
+        "tags": [
+          "Medizinische Bildgebung",
+          "Multiskalen-CNN",
+          "Grad-CAM",
+          "PyTorch"
+        ]
+      },
+      "quiet-signal-c2": {
+        "venue": "ICCIT 2026",
+        "note": "Für einen Vortrag angenommen",
+        "summary": "Vergleicht Suricata-Signaturen mit Random Forest, kNN und Histogram Gradient Boosting auf IoT-23, CTU-13 und einem synthetischen Korpus mit bekanntem Beacon-Intervall und Jitter. Die Ergebnisse sind nach Beacon-Intervall stratifiziert und zeigen, wo die Detektoren nachlassen, wenn Command-and-Control-Verkehr langsamer und leiser wird.",
+        "tags": [
+          "Netzwerksicherheit",
+          "C2-Beaconing",
+          "Gradient Boosting",
+          "IoT-23"
+        ]
+      }
+    },
+    "eyebrow": "Forschung",
+    "title": "Leichtgewichtige Modelle, <muted>ehrliche Evaluation.</muted>",
+    "lede": "Effiziente Gesichtsemotionserkennung, medizinische Bildgebung und ML für Netzwerksicherheit. Die Einträge werden automatisch aus dem DOI-Register synchronisiert, in das ResearchGate veröffentlicht, mit Zitationszahlen und Open-Access-PDFs von OpenAlex.",
+    "allCitations": "Alle Zitationen (.bib)",
+    "profile": "ResearchGate-Profil ↗",
+    "synced": "Synchronisiert über {via}",
+    "curated": "kuratierte Einträge",
+    "liveUnavailable": "Live-Synchronisierung nicht verfügbar, kuratierte Einträge werden angezeigt.",
+    "status": {
+      "published": "Veröffentlicht",
+      "accepted": "Angenommen",
+      "preprint": "Preprint",
+      "inProgress": "In Arbeit"
+    },
+    "citations": "{count, plural, one {# Zitation} other {# Zitationen}}",
+    "noDate": "o. J.",
+    "fullRecord": "Vollständiger Eintrag",
+    "copyBibtex": "BibTeX kopieren",
+    "back": "Zurück zum Paper",
+    "papersNav": "Paper",
+    "affiliations": {
+      "aiub": "American International University–Bangladesh (AIUB)"
+    }
+  },
+  "builds": {
+    "category": {
+      "security": "Sicherheit",
+      "fullstack": "Full-Stack",
+      "ml": "Maschinelles Lernen",
+      "graphics": "Grafik",
+      "apps": "Anwendungen"
+    },
+    "notes": {
+      "shopify-3d-store": "3D-Storefront-Experiment in TypeScript.",
+      "Demo-Shop": "Ein Demo-Shop, der Kunden zeigt, wie ihre Website aussehen könnte, bevor eine Zeile Produktionscode geschrieben ist.",
+      "Sales-Intelligence-Data-Analysis": "Bereinigung, Analyse und Visualisierung eines Verkaufsdatensatzes mit Pandas, NumPy und Matplotlib.",
+      "lumina-dental": "PHP-Website für eine Zahnarztpraxis.",
+      "portfolio": "Das vorherige, sicherheitsorientierte Portfolio, dazu der PHP-Quellcode der Secure Auth Demo in demos/secure-auth."
+    },
+    "eyebrow": "Projekte & Web-Architektur",
+    "title": "Konkrete Dinge, die existieren, <muted>laufen und tun, was sie versprechen.</muted>",
+    "lede": "Acht Fallstudien, jeweils mit vollständigem Bericht, Screenshots und Quellcode, dazu ein Live-Feed aller weiteren Projekte auf GitHub, stündlich am Edge neu abgerufen.",
+    "allCaseStudies": "Alle Fallstudien",
+    "alsoOnGithub": "Außerdem auf GitHub · live",
+    "sourceOnGithub": "Quellcode auf GitHub.",
+    "updated": "aktualisiert {ago}",
+    "degraded": "GitHub-Synchronisierung eingeschränkt. Die zwischengespeicherte Projektliste wird angezeigt.",
+    "ring": {
+      "prev": "Vorherige Fallstudie",
+      "next": "Nächste Fallstudie",
+      "hint": "Scrolle oder ziehe den Ring"
+    },
+    "matrix": {
+      "title": "Commit-Aktivität · letzte {weeks} Wochen",
+      "commitsUnit": "{count, plural, one {Commit} other {Commits}}",
+      "pushesUnit": "{count, plural, one {Push} other {Pushes}}",
+      "commits": "Commits",
+      "pushes": "Pushes",
+      "activeDays": "aktive Tage",
+      "streak": "längste Serie",
+      "rateLimited": "GitHub-Ratenlimit erreicht; die Matrix aktualisiert sich innerhalb einer Stunde.",
+      "hover": "Fahre über eine Zelle, um einen Tag anzusehen.",
+      "aria": "{count, plural, one {# Commit} other {# Commits}} in {weeks} Wochen",
+      "ariaPushes": "{count, plural, one {# Push} other {# Pushes}} in {weeks} Wochen",
+      "less": "weniger",
+      "more": "mehr"
+    }
+  },
+  "projects": {
+    "secure-auth-demo": {
+      "title": "Secure Auth Demo",
+      "kicker": "Vorgestelltes Projekt · PHP / MySQL",
+      "summary": "Ein Zero-Knowledge-verschlüsseltes Kontaktpostfach und ein Ende-zu-Ende-verschlüsselter Chat. Eine funktionierende App, die jede Sicherheitsaussage dieser Seite mit Code belegt, den du selbst ausführen kannst.",
+      "shots": [
+        {
+          "alt": "Registrierungsbildschirm der Secure Auth Demo",
+          "caption": "Registrierung: Dein Schlüsselpaar wird im Browser erzeugt"
+        }
+      ]
+    },
+    "security-assessment": {
+      "title": "Sicherheitsbewertung eines isolierten Netzwerks",
+      "kicker": "Sicherheit · Penetrationstest",
+      "summary": "Ein praktischer Penetrationstest gegen einen unbekannten Host: von einer bloßen IP-Adresse bis zur Root-Shell, mit Belegen für jeden Schritt.",
+      "shots": [
+        {
+          "alt": "Nmap-Scan aus der Sicherheitsbewertung des isolierten Netzwerks",
+          "caption": "Erste Nmap-Aufklärung"
+        },
+        {
+          "alt": "Metasploit-Sitzung mit Root-Zugriff auf das isolierte Ziel",
+          "caption": "Root-Shell über die ProFTPD-Backdoor"
+        }
+      ]
+    },
+    "cnn-custom-dataset": {
+      "title": "CNN auf einem eigenen Datensatz",
+      "kicker": "Maschinelles Lernen · Python",
+      "summary": "Ein Convolutional Network, ohne vortrainiertes Backbone von Grund auf trainiert, mit über 98 % Validierungsgenauigkeit über drei Klassen von Tiergesichtern.",
+      "shots": [
+        {
+          "alt": "Konfusionsmatrix mit der Klassifikationsgenauigkeit des CNN über drei Klassen",
+          "caption": "Konfusionsmatrix, Validierungsdatensatz mit 3 Klassen"
+        },
+        {
+          "alt": "Verlust- und Genauigkeitskurven aus dem Training des CNN",
+          "caption": "Trainings- vs. Validierungsverlust und -genauigkeit, 15 Epochen"
+        }
+      ]
+    },
+    "ans-hospital": {
+      "title": "ANS-Krankenhausverwaltungssystem",
+      "kicker": "Full-Stack · PHP / MySQL",
+      "summary": "Ein rollenbasiertes Krankenhaussystem für sensible Patientendaten, mit MVC-Architektur, serverseitigen Rollenprüfungen bei jeder Anfrage und durchgehend parametrisierten Abfragen.",
+      "shots": [
+        {
+          "alt": "Projektbanner von ANS Hospital",
+          "caption": "Projektbanner"
+        },
+        {
+          "alt": "Live-Anmeldebildschirm des ANS-Krankenhausverwaltungssystems",
+          "caption": "Live-Anmeldebildschirm"
+        }
+      ]
+    },
+    "somapura-mahavihara": {
+      "title": "Somapura Mahavihara",
+      "kicker": "Grafik · C++ / OpenGL",
+      "summary": "Eine Computergrafik-Rekonstruktion eines 1.200 Jahre alten Klosters auf der UNESCO-Welterbeliste, direkt auf OpenGL und FreeGLUT gebaut, ohne Game-Engine.",
+      "shots": []
+    },
+    "dx-ball": {
+      "title": "DX-Ball",
+      "kicker": "Anwendungen · Python",
+      "summary": "Ein Brick-Breaker, der seinem Prototyp entwachsen ist: fünf unterschiedliche Modi, ein Boost- und Combo-System und vollständig einstellbare, gespeicherte Optionen.",
+      "shots": [
+        {
+          "alt": "Hauptmenü von DX-Ball mit Spielmodi und Bestwerten",
+          "caption": "Modusauswahl mit Bestwert pro Modus"
+        },
+        {
+          "alt": "Spielszene aus DX-Ball mit Live-Punktestand und Boost-Übersicht",
+          "caption": "Mitten im Spiel, Classic-Modus"
+        },
+        {
+          "alt": "Einstellungsbildschirm von DX-Ball",
+          "caption": "Einstellungen"
+        }
+      ]
+    },
+    "mobile-shop-management": {
+      "title": "Handyladen-Verwaltung",
+      "kicker": "Anwendungen · C# / .NET",
+      "summary": "Eine Windows-Desktop-App für einen echten kleinen Handyladen: Bestand, Kunden und Belege, mit passwortgeschütztem Löschen, damit ein Fehlklick keine Daten vernichtet.",
+      "shots": []
+    },
+    "tourismo": {
+      "title": "Tourismo",
+      "kicker": "Anwendungen · Java",
+      "summary": "Eine Java-Desktop-App mit Login, Registrierung und Artikelansicht, gebaut, um objektorientierte Struktur mit einem Paket pro Zuständigkeit zu üben.",
+      "shots": []
+    }
+  },
+  "caseStudies": {
+    "secure-auth-demo": {
+      "headline": "Secure Auth Demo: die App, die jede Sicherheitsaussage dieser Seite belegt.",
+      "highlights": [
+        {
+          "label": "Zero-Knowledge",
+          "title": "Verschlüsseltes Kontaktpostfach",
+          "body": "Nachrichten werden im Browser des Besuchers mit meinem öffentlichen Schlüssel per RSA-OAEP + AES-256-GCM verschlüsselt. Der Server speichert nur Chiffretext, und es gibt keinen Codepfad, der ihn entschlüsseln könnte, selbst wenn ich das wollte."
+        },
+        {
+          "label": "Ende-zu-Ende",
+          "title": "Einladung zum Chat",
+          "body": "Ich kann Absender in einen privaten Chat einladen. Sie erhalten temporäre Zugangsdaten, setzen ihr eigenes Passwort, und ihr eigenes Schlüsselpaar wird clientseitig erzeugt. Jede Nachricht danach wird zweimal verschlüsselt, einmal pro Teilnehmer, bevor sie den Browser verlässt."
+        },
+        {
+          "label": "Gehärtet",
+          "title": "Echte Kontosicherheit",
+          "body": "Passwort-Hashing mit Argon2id/bcrypt, CSRF-Tokens bei jeder zustandsändernden Anfrage, Ratenbegrenzung mit Sperre nach fünf Fehlversuchen und ein serverseitig erzwungenes CAPTCHA, nicht bloß in der Oberfläche versteckt."
+        }
+      ],
+      "storyTitle": "Warum es das gibt",
+      "story": [
+        "Meine Sicherheitsberichte machen konkrete, überprüfbare Aussagen: Ratenbegrenzung, parametrisierte Abfragen, gehärtete Sitzungen, verschlüsselte Nachrichten. Ich hatte genug von Sicherheitsseiten, die so etwas in Prosa behaupten, ohne dass man es prüfen kann. Also habe ich eine echte App gebaut, die es belegt, statt einen weiteren Absatz über Best Practices zu schreiben.",
+        "Am stolzesten bin ich auf das Kontaktpostfach. Deine Nachricht wird mit der Web Crypto API in deinem Browser verschlüsselt, bevor sie überhaupt gesendet wird, mit einem Schlüsselpaar, dessen privater Teil den lokalen Speicher nie verlässt und durch einen Schlüssel geschützt ist, der aus meinem eigenen Login-Passwort abgeleitet wird. Ich kann phpMyAdmin öffnen, auf die rohen Datenbankzeilen starren und sehe nichts als Chiffretext. Erst in meinem Browser, nachdem ich mein Passwort eingegeben habe, wird daraus wieder Text.",
+        "Von dort geht es weiter zu einem Ende-zu-Ende-verschlüsselten Chat mit Sprache und Video über WebRTC (DTLS-SRTP, Peer-to-Peer), wobei sogar das Signalling für den Verbindungsaufbau wie eine Nachricht verschlüsselt wird. Auch Anhänge werden clientseitig verschlüsselt, einschließlich Dateiname. Die Aufgabe des Servers ist nur, Bytes zu speichern und weiterzuleiten, die er nicht lesen kann.",
+        "Dorthin zu kommen erforderte echte Kryptografie, die korrekt sein musste. Einen einmaligen AES-Schlüssel mit einem öffentlichen RSA-Schlüssel zu umhüllen und Padding, IV-Handhabung und Schlüsselableitung so hinzubekommen, dass sich die ursprüngliche Nachricht wieder entschlüsseln lässt, kostete mehrere Fehlversuche, die stillschweigend Datenmüll produzierten. Die Lösung kam größtenteils aus der Web-Crypto-Spezifikation, nicht aus der ersten Stack-Overflow-Antwort."
+      ]
+    },
+    "security-assessment": {
+      "headline": "Ein vollständiger Penetrationstest, von null Informationen bis Root, durchgehend dokumentiert.",
+      "highlights": [
+        {
+          "label": "Aufklärung",
+          "title": "Keine Vorabinformationen",
+          "body": "Gegeben war nur eine IP in einem isolierten virtuellen Netzwerk. Die Nmap-Enumeration fand drei offene Ports (FTP, SSH und HTTP). Alles Weitere begann dort."
+        },
+        {
+          "label": "Exploitation",
+          "title": "Eine echte Backdoor, wirklich genutzt",
+          "body": "Das Service-Fingerprinting identifizierte ProFTPD 1.3.3c, die Version, deren verteilter Quellcode mit einer Backdoor versehen war. Das passende Metasploit-Modul öffnete eine Shell, und whoami lieferte beim ersten Versuch root."
+        },
+        {
+          "label": "Belege",
+          "title": "Jeder Schritt festgehalten, nicht behauptet",
+          "body": "Wireshark-Mitschnitt, Exploit-Ausgabe und Befehlsverlauf stehen alle im Bericht. Es ist eine Schritt-für-Schritt-Dokumentation mit Belegen, keine plausibel klingende Zusammenfassung."
+        }
+      ],
+      "storyTitle": "Was die Bewertung tatsächlich abdeckte",
+      "story": [
+        "Die Ausgangslage war einfach: eine IP-Adresse in einem isolierten virtuellen Netzwerk, eine Kali-Linux-Angriffsmaschine, finde alles heraus, was du kannst, und sieh, wie weit du kommst. Keine Hinweise, kein Vorwissen über das Ziel.",
+        "Der erste Nmap-Scan fand drei offene Ports, und ein Service- und Versionsscan identifizierte den FTP-Daemon als ProFTPD 1.3.3c, die Version, deren Quell-Tarball mit einer Backdoor zur Befehlsausführung kompromittiert worden war. Metasploit hatte ein passendes Modul; es auszuführen öffnete eine Shell mit Root-Rechten.",
+        "Danach ging die Bewertung über „Shell bekommen“ hinaus. Ein Mitschnitt einer FTP-Sitzung lieferte Zugangsdaten im Klartext, was dazu führte, das Passwort eines Nicht-System-Kontos zu knacken, um das Risiko wiederverwendeter Zugangsdaten zu zeigen. Der Bericht schließt mit konkreten Gegenmaßnahmen: den veralteten FTP-Dienst patchen, das Netzwerk segmentieren und Passwörter nicht über Konten hinweg wiederverwenden.",
+        "Der Wert lag für mich nicht in „Ich habe ein Tool gestartet und es hat funktioniert“. Er lag darin, die Punkte zu verbinden: Aufklärung zeigt, was läuft, die Versionserkennung zeigt, was verwundbar ist, und die Exploitation funktioniert nur, weil die ersten beiden Schritte sauber erledigt wurden. Diese Denkweise prägt heute, wie ich Software baue und absichere."
+      ]
+    },
+    "cnn-custom-dataset": {
+      "headline": "Ein Convolutional Neural Network, von Grund auf trainiert, nicht von einem vortrainierten Modell feinjustiert.",
+      "highlights": [
+        {
+          "label": "Architektur",
+          "title": "Selbst gebaut, nicht geliehen",
+          "body": "Das CNN wurde ohne vortrainiertes Backbone von Grund auf entworfen und trainiert, also wurde jedes Gewicht allein auf diesem Datensatz gelernt."
+        },
+        {
+          "label": "Ergebnisse",
+          "title": "Über 98 % Validierungsgenauigkeit",
+          "body": "Über drei Klassen (Katzen-, Hunde- und Wildtiergesichter) ist die Konfusionsmatrix nahezu diagonal: eine Handvoll Fehlklassifikationen bei rund 1.500 Validierungsbildern."
+        },
+        {
+          "label": "Training",
+          "title": "Beobachtet, nicht angenommen",
+          "body": "Verlust und Genauigkeit wurden über 15 Epochen für Trainings- und Validierungsdaten verfolgt. Genau das zeigt, ob ein Modell lernt oder auswendig lernt."
+        }
+      ],
+      "storyTitle": "Was „von Grund auf“ hier wirklich bedeutet",
+      "story": [
+        "Für eine Aufgabe in Computer Vision und Mustererkennung sollte ein CNN auf einem eigenen Datensatz gebaut und trainiert werden, in diesem Fall Katzen-, Hunde- und Wildtiergesichter im Stil von AFHQ. Die entscheidende Vorgabe: kein vortrainiertes Backbone. Jeder Faltungsfilter lernte seine Gewichte allein aus diesem Datensatz, eine spürbar schwierigere Übung, als ein ResNet feinzujustieren.",
+        "Die Trainingskurven sind mir wichtiger als die finale Genauigkeit. Trainings- und Validierungsverlust sinken gemeinsam und flachen gemeinsam ab, ohne dass die Validierungskurve nach oben ausbricht. Das zeigt, dass das Modell generalisiert statt auswendig gelernt hat. Dorthin zu kommen hieß, Regularisierung und Datenaufteilung wirklich zu verstehen, statt mehr Epochen laufen zu lassen und zu hoffen.",
+        "Die Konfusionsmatrix bestätigt das. Von rund 500 Validierungsbildern pro Klasse landet die große Mehrheit auf der Diagonalen. Die Klasse „Wildtier“ wird etwas häufiger mit „Hund“ verwechselt als die anderen Paare, was plausibel ist: Mehrere Wildtierarten im Datensatz haben eine hundeähnliche Gesichtsstruktur."
+      ]
+    },
+    "ans-hospital": {
+      "headline": "ANS-Krankenhausverwaltungssystem, gebaut für echte Patientendaten, keine Spielzeug-CRUD-Demo.",
+      "highlights": [
+        {
+          "label": "Zugriff",
+          "title": "Rollenbasierte Mitarbeiterkonten",
+          "body": "Ärzte, Aufnahmepersonal und Administratoren sehen jeweils ein anderes Dashboard, serverseitig bei jeder Anfrage durchgesetzt, nicht nur in der Oberfläche versteckt."
+        },
+        {
+          "label": "Integrität",
+          "title": "Normalisierte Patientenakten",
+          "body": "Aufnahmen, Diagnosen und Abrechnungen liegen in einem sauber normalisierten Schema und sind nur über parametrisierte Abfragen erreichbar. Nirgends im Code gibt es per String zusammengebautes SQL."
+        },
+        {
+          "label": "Validierung",
+          "title": "Serverseitig bei jedem Schreibvorgang",
+          "body": "Jedes Formular (Registrierung, Termine, Diagnoseeingabe, Abrechnung) wird serverseitig erneut validiert, egal was der Client schon geprüft hat."
+        }
+      ],
+      "storyTitle": "Warum ich es so gebaut habe",
+      "story": [
+        "Es begann als Web-Technologie-Projekt an der Uni, zusammen mit einem Teamkollegen. Ich nutzte es, um etwas zu üben, über das ich ständig las, es aber nie gemacht hatte: eine MVC-Architektur mit echter Rollentrennung, statt einer Login-Prüfung, die über ein flaches Skript gestreut wird.",
+        "Die Mitarbeiterrollen haben wirklich unterschiedliche Befugnisse. Ärzte können Diagnosen eingeben und Patientenakten aktualisieren, das Empfangspersonal registriert Patienten und verwaltet Termine, und nur ein Admin kann andere Konten verwalten. Diese Trennung wird in der Controller-Schicht bei jeder Anfrage durchgesetzt, nicht durch ausgeblendete Buttons in der Ansicht.",
+        "Die meiste Zeit floss in die langweilig klingenden Teile: eine Sitzungsverwaltung, die ein Neuladen übersteht, ohne Zustand zwischen Rollen durchsickern zu lassen, ein Schema, das so normalisiert ist, dass die Aktualisierung eines Datensatzes keinen anderen unbemerkt aus dem Takt bringt, und eine Validierung, die so konsistent ist, dass eine fehlerhafte Anfrage per curl genauso abgewiesen wird wie ein fehlerhaft ausgefülltes Formular.",
+        "Es ist immer noch ein Studentenprojekt, kein HIPAA-konformes Produktivsystem. Aber die Gewohnheiten darin (parametrisierte Abfragen, Rollenprüfungen bei jeder Controller-Aktion, Sitzungsintegrität) sind in alles eingeflossen, was ich seitdem gebaut habe, auch in die Secure Auth Demo."
+      ]
+    },
+    "somapura-mahavihara": {
+      "headline": "Somapura Mahavihara: eine Computergrafik-Rekonstruktion eines 1.200 Jahre alten Klosters.",
+      "highlights": [
+        {
+          "label": "Rendering",
+          "title": "Direkt auf OpenGL gebaut",
+          "body": "Keine Game-Engine. Szenengraph, Kamera und Beleuchtung sind von Hand gegen rohes OpenGL und FreeGLUT geschrieben, also ist jede visuelle Entscheidung eine, die ich bewusst getroffen habe."
+        },
+        {
+          "label": "Szenen",
+          "title": "Mehrere wechselbare Ansichten",
+          "body": "Mehrere unterschiedliche Szenen des Klosterkomplexes, per Tastatur umschaltbar, jede mit eigener Kameraeinstellung und Beleuchtung."
+        },
+        {
+          "label": "Audio",
+          "title": "Kein stummes Rendering",
+          "body": "In die Szenen ist Umgebungsklang eingebettet, sodass man sich hindurchbewegt, statt nur ein statisches Modell zu betrachten."
+        }
+      ],
+      "storyTitle": "Warum einen Renderer bauen statt eine Game-Engine zu nutzen",
+      "story": [
+        "Somapura Mahavihara ist ein UNESCO-Welterbe in Bangladesch und eines der größten bekannten buddhistischen Klöster südlich des Himalaya. Ein echtes historisches Bauwerk zu rekonstruieren zwingt einen, sich mit Proportionen, Grundriss und Licht zu befassen, die richtig aussehen müssen, nicht nur ohne Absturz gerendert werden.",
+        "Ich habe es auf OpenGL und FreeGLUT gebaut, weil es darum ging, die Rendering-Pipeline selbst zu verstehen (Transformationen, Kameramatrizen, Beleuchtungsmodelle), nicht die Abstraktionsschicht einer Engine. Matrizen, die im Lehrbuch sauber aussehen, sind deutlich weniger sauber, wenn deine Szene kopfüber gerendert wird. Schuld sind nur du und die Mathematik.",
+        "Es ist das Projekt, das am weitesten von Sicherheitsarbeit entfernt ist, und genau deshalb steht es in der Liste: echtes, fertiges, nicht triviales C++ in einem völlig anderen Bereich."
+      ]
+    },
+    "dx-ball": {
+      "headline": "DX-Ball: ein Brick-Breaker, der seinem eigenen Prototyp entwachsen ist.",
+      "highlights": [
+        {
+          "label": "Modi",
+          "title": "Fünf unterschiedliche Spielweisen",
+          "body": "Classic für einen ausgewogenen Lauf, Speed für Risiko und Belohnung, Zen für entspanntes Überleben, Rapid Fire für Chaos und Gauntlet, bei dem die Schwierigkeit stetig steigt, je länger du überlebst."
+        },
+        {
+          "label": "Systeme",
+          "title": "Boosts und Punkte, die zählen",
+          "body": "Power-ups erscheinen mitten im Spiel (Extraleben, breiterer Schläger, langsamerer Ball, Punktemultiplikatoren, Bonuszeit), jedes mit eigenem visuellen Erkennungszeichen, dazu ein Combo-Multiplikator für aufeinanderfolgende Treffer."
+        },
+        {
+          "label": "Einstellungen",
+          "title": "Wirklich einstellbar",
+          "body": "Ballfarbe und -radius, Schlägergeschwindigkeit, Ton mit Lautstärkeregler, ein Schalter für Boost-Animationen und ein helles/dunkles Design, alles zwischen Sitzungen gespeichert."
+        }
+      ],
+      "storyTitle": "Warum fünf Modi statt einem",
+      "story": [
+        "DX-Ball begann als der Brick-Breaker-Klon, den jeder einmal baut: Schläger, Ball, Steine, an einem Nachmittag fertig. Was mich immer wieder zurückbrachte, war die Erkenntnis, dass „den Ball im Spiel halten“ viel mehr Abwechslung trägt als eine einzige Schwierigkeitskurve.",
+        "Jeder Modus ändert die eigentlichen Regeln, nicht nur einen Geschwindigkeitsfaktor. Zen ist bewusst nachsichtig, Rapid Fire setzt auf häufige Gefahren, und Gauntlet erhöht die Schwierigkeit stetig, sodass ein einziger Lauf ohne Levelwechsel von leicht bis wirklich schwer geht.",
+        "Den Einstellungsbildschirm ordentlich zu bauen hat sich gelohnt. Ballradius und Schlägergeschwindigkeit klingen nach kleinen Stellschrauben, verändern aber, wie sich ein Modus anfühlt. Sie zu speichern, zusammen mit einem Bestwert pro Modus, machte daraus ein echtes kleines Spiel statt eines Skripts, das man einmal startet und vergisst."
+      ]
+    },
+    "mobile-shop-management": {
+      "headline": "Handyladen-Verwaltung: eine Desktop-App für ein Problem, das ich jemanden wirklich habe erleben sehen.",
+      "highlights": [
+        {
+          "label": "Bestand",
+          "title": "Handys rein, Handys raus",
+          "body": "Neuen Bestand mit Modell, Preis und Menge erfassen. Die Ansicht aktualisiert sich live, wenn Einträge hinzugefügt, bearbeitet oder verkauft werden."
+        },
+        {
+          "label": "Kunden",
+          "title": "Ein echtes Kundenbuch",
+          "body": "Festhalten, wer was gekauft hat, Kontaktdaten speichern und die Historie eines Kunden aufrufen, ohne in Papierbelegen zu wühlen."
+        },
+        {
+          "label": "Geschützt",
+          "title": "Passwortgeschütztes Löschen",
+          "body": "Das Löschen eines Bestands- oder Kundeneintrags erfordert eine Passwortabfrage, damit ein Fehlklick in einer hektischen Schicht nicht unbemerkt Daten löscht."
+        }
+      ],
+      "storyTitle": "Warum eine Desktop-App und keine Web-App",
+      "story": [
+        "Das wurde für den Alltag eines kleinen Handyladens gebaut: Bestand erfassen, Verkäufe protokollieren, eine Kundenliste führen und nichts davon an eine abgestürzte Tabelle verlieren. Der Laden hat einen Computer, und der Inhaber wollte etwas, das sich öffnet und einfach funktioniert, also war eine Windows-Forms-App sinnvoller als eine Web-App.",
+        "Am meisten Sorgfalt habe ich auf die Funktion verwendet, die am unscheinbarsten klingt: Löschen ist passwortgeschützt. Ein versehentliches Löschen an einem hektischen Nachmittag ist ein echtes Problem, also erfordert jedes Entfernen eine bewusste Passworteingabe statt eines Bestätigungsdialogs, den man im Autopilot wegklickt.",
+        "Der Umfang ist bewusst auf das beschränkt, was der Laden brauchte, statt ein universelles Kassensystem zu sein. Keine Funktion existiert, weil sie beeindruckend zu bauen klang."
+      ]
+    },
+    "tourismo": {
+      "headline": "Tourismo: eine Java-Desktop-App, gebaut, um OOP zu üben, nicht nur zu benutzen.",
+      "highlights": [
+        {
+          "label": "Ablauf",
+          "title": "Login, Registrierung, Startseite",
+          "body": "Ein vollständiger Kontoablauf (bestehende Nutzer anmelden, neue registrieren, auf einer zentralen Startseite landen), mit jedem Schritt als eigenständigem, testbarem Modul."
+        },
+        {
+          "label": "Inhalte",
+          "title": "Acht Artikelmodule",
+          "body": "Ein modulares Artikelsystem mit acht separaten Inhaltsmodulen, jedes eine eigene Klasse: Komposition statt eines monolithischen Inhaltsblocks."
+        },
+        {
+          "label": "Struktur",
+          "title": "Ein Paket pro Zuständigkeit",
+          "body": "Getrennte Pakete für Articles, Homepage, LoginClass und Registration: die Struktur, die man sich in etwas Größerem wünscht, geübt in einer Größe, die man im Kopf behalten kann."
+        }
+      ],
+      "storyTitle": "Warum es hier um Struktur geht, nicht um Funktionen",
+      "story": [
+        "Tourismo ist bewusst funktional bescheiden. Es ging darum, objektorientierte Struktur zu üben, mit getrennten Paketen für Login, Registrierung, Startseite und Artikelinhalte statt eines Skripts, das alles erledigt.",
+        "Acht Artikelmodule existieren als acht Klassen statt als acht Datenbankzeilen oder acht if-Zweige. Das ist eine bewusste, vielleicht etwas überdimensionierte Entscheidung, denn die Aufgabe bestand darin, OOP-Prinzipien zu demonstrieren, und eine flache Struktur hätte das nicht gezeigt.",
+        "Es ist kleiner als die anderen Projekte hier. Ich behalte es, weil es ein sauberes Beispiel für eine konsequent angewandte Struktur mit einem Paket pro Zuständigkeit ist, eine Gewohnheit, die weit besser skaliert als das Projekt, in dem ich sie gelernt habe."
+      ]
+    }
+  },
+  "security": {
+    "method": [
+      {
+        "step": "Planen",
+        "body": "Bedrohungen vor dem Code entwerfen. Angriffsvektoren, Datenflüsse und Zugriffskontrollen von Anfang an kartieren."
+      },
+      {
+        "step": "Bauen",
+        "body": "Geprüfte Bibliotheken, parametrisierte Abfragen, Verschlüsselung. Jede Eingabe wird hinterfragt; die Standards sind sicher."
+      },
+      {
+        "step": "Prüfen",
+        "body": "Vor jeder Auslieferung auf Logikfehler, Injection, Session-Hijacking und Seitenkanäle testen."
+      },
+      {
+        "step": "Pflegen",
+        "body": "Patchen, Logs überwachen, Zugangsdaten rotieren und schnell auf Vorfälle reagieren."
+      }
+    ],
+    "pillars": {
+      "authentication": {
+        "title": "Authentifizierung",
+        "tagline": "Geprüft, bevor irgendetwas anderes passiert.",
+        "statement": "Ratenbegrenzte Logins, ein CAPTCHA, das sich nicht durch Ausblenden umgehen lässt, und Sitzungen, die bei jeder Rechteänderung rotieren. Authentifizierung ist kein Formular, das Feierabend macht, sobald ein Passwort passt; sie wird serverseitig durchgesetzt, jedes Mal, auf dieselbe Weise.",
+        "controls": [
+          {
+            "label": "Schutz",
+            "title": "Ratenbegrenzung",
+            "body": "Brute-Force-Versuche werden gedrosselt. Fünf fehlgeschlagene Logins sperren das Konto vorübergehend."
+          },
+          {
+            "label": "Sitzungen",
+            "title": "Sitzungsintegrität",
+            "body": "Tokens sind zeitlich begrenzt, werden bei Rechteänderungen rotiert und beim Logout vollständig gelöscht."
+          },
+          {
+            "label": "Zugriff",
+            "title": "Rollenbasierter Zugriff",
+            "body": "Jeder Kontotyp sieht nur, was ihm erlaubt ist, geprüft im Controller bei jeder Anfrage."
+          }
+        ],
+        "conviction": "Ich behandle Authentifizierung als Vertrag, nicht als Häkchen. Wenn dein Konto existiert, wird es verteidigt."
+      },
+      "validation": {
+        "title": "Validierung",
+        "tagline": "Nichts erreicht ungeprüft die Datenbank.",
+        "statement": "Jedes Feld wird serverseitig erneut geprüft, jede Abfrage ist parametrisiert, und jedes Zeichen, das als Skript durchgehen könnte, wird maskiert, bevor es gespeichert oder wieder angezeigt wird. Nirgends auf dem Weg gibt es eine Abkürzung, die dem Client vertraut.",
+        "controls": [
+          {
+            "label": "Serverseitig",
+            "title": "Auf dem Server erneut geprüft",
+            "body": "Jede Eingabe wird vor jeder Datenbankoperation erneut geprüft und bereinigt, egal was der Client schon geprüft hat."
+          },
+          {
+            "label": "Injection",
+            "title": "Parametrisierte Abfragen",
+            "body": "Benutzereingaben werden nie in SQL eingefügt, also hat Injection keinen Weg."
+          },
+          {
+            "label": "XSS",
+            "title": "Maskierte Ausgabe",
+            "body": "Sonderzeichen werden maskiert, damit aus gespeicherten oder angezeigten Daten keine Skripte ausgeführt werden."
+          }
+        ],
+        "conviction": "Validierung ist keine Höflichkeit, sondern eine Barriere. Jedes Feld wird hinterfragt, jede Übermittlung getestet."
+      },
+      "integrity": {
+        "title": "Datenintegrität",
+        "tagline": "Datensätze, die nicht unbemerkt falsch werden.",
+        "statement": "Strikte Schematypen, Constraints, die die Datenbank selbst durchsetzt, und Fremdschlüssel, die kaskadieren, statt verwaiste Zeilen zu hinterlassen. Korrektheit wird nicht im Nachhinein geprüft; die Struktur lässt gar nicht zu, dass sie bricht.",
+        "controls": [
+          {
+            "label": "Schema",
+            "title": "Striktes Design",
+            "body": "Jedes Feld hat festgelegte Typen, Längen und Regeln. Fehlerhafte Daten werden an der Grenze abgewiesen."
+          },
+          {
+            "label": "Abfragen",
+            "title": "Parametrisierte Sicherheit",
+            "body": "Sorgfältig aufgebaute Abfragen lassen SQL-Injection keinen Weg in die Datenbank."
+          },
+          {
+            "label": "Constraints",
+            "title": "Von der Datenbank erzwungen",
+            "body": "Schlüssel und Constraints halten Datensätze konsistent, selbst wenn der Anwendungscode einen schlechten Tag hat."
+          }
+        ],
+        "conviction": "Nachlässigkeit, Abkürzungen und ungeprüfte Praktiken dürfen deine Daten nicht gefährden. Darüber wird nicht verhandelt."
+      },
+      "messaging": {
+        "title": "Verschlüsselte Nachrichten",
+        "tagline": "Verschlossen durch Design, nicht durch Versprechen.",
+        "statement": "Text, Sprach- und Videoanrufe sowie Dateianhänge sind standardmäßig Ende-zu-Ende verschlüsselt, ohne Schalter, an den man denken muss. Nicht „im Ruhezustand verschlüsselt“ und nicht „auf unseren Servern verschlüsselt, die wir trotzdem lesen können“: verschlüsselt, bevor es dein Gerät verlässt, und nur auf dem Gerät der anderen Person entschlüsselt.",
+        "controls": [
+          {
+            "label": "Text",
+            "title": "RSA-OAEP + AES-256-GCM",
+            "body": "Jede Nachricht bekommt einen frischen AES-Schlüssel, der im Browser mit dem öffentlichen RSA-Schlüssel des Empfängers umhüllt wird, bevor irgendeine Anfrage gestellt wird. Die Datenbank speichert nur Chiffretext."
+          },
+          {
+            "label": "Anrufe",
+            "title": "DTLS-SRTP, Peer-to-Peer",
+            "body": "Audio und Video fließen über WebRTC direkt zwischen den Browsern, und auch das Signalling für den Verbindungsaufbau ist wie eine Nachricht verschlüsselt."
+          },
+          {
+            "label": "Dateien",
+            "title": "Anhänge, dieselbe Garantie",
+            "body": "Dateien werden vor dem Hochladen clientseitig verschlüsselt, einschließlich des Dateinamens. Der Server kann bestätigen, dass eine Datei existiert, nicht aber, was sie ist."
+          }
+        ],
+        "conviction": "Ich kann selbst phpMyAdmin öffnen, ich, der es gebaut hat, und nichts lesen. Das ist keine Richtlinie, deren Einhaltung ich verspreche; es ist das Einzige, was der Code kann."
+      }
+    },
+    "eyebrow": "Security by Design",
+    "title": "Sicherheit ist Teil des Designs, <muted>vom ersten Formularfeld bis zum zuletzt gespeicherten Datensatz.</muted>",
+    "lede": "Cybersicherheit ist mein Studienschwerpunkt. Jede Aussage unten ist in der Secure Auth Demo umgesetzt, und die Header dieser Seite lassen sich in den Labs live prüfen.",
+    "pillarsLabel": "Säulen der Sicherheit",
+    "deepDive": "Im Detail · {title}",
+    "seeIt": "Live in der Secure Auth Demo ansehen"
+  },
+  "defense": {
+    "layers": {
+      "tls": {
+        "name": "HTTPS + HSTS",
+        "what": "Alles wird verschlüsselt übertragen, und Browser werden angewiesen, hier nie einfaches HTTP zu versuchen: .app-Domains sind per HSTS vorgeladen, dazu kommt ein Header mit zwei Jahren Laufzeit."
+      },
+      "csp": {
+        "name": "Content Security Policy",
+        "what": "Bei jeder Antwort eine frische Nonce. Nur die eigenen Skripte und Styles der Seite tragen sie, also läuft eingeschleuster Code nie."
+      },
+      "headers": {
+        "name": "Sicherheits-Header",
+        "what": "Kein Einbetten in Frames, kein MIME-Sniffing, eine strikte Referrer-Policy, isolierte Fenster und Ressourcen und abgeschaltete mächtige Browser-APIs."
+      },
+      "origin": {
+        "name": "Same-Origin-Prüfung",
+        "what": "Der Kontakt-Endpunkt akzeptiert nur Anfragen, deren Origin diese Seite ist. Server Actions erhalten dieselbe Prüfung von Next.js."
+      },
+      "rate": {
+        "name": "Ratenlimit",
+        "what": "Zehn Versuche pro Minute und Adresse. IPv6 wird pro /64 gezählt, also setzt ein Adresswechsel innerhalb eines Netzes das Limit nicht zurück."
+      },
+      "bot": {
+        "name": "Bot-Prüfung",
+        "what": "Cloudflare Turnstile: eine unsichtbare Prüfung, die ein echter Browser besteht und ein Skript nicht."
+      },
+      "token": {
+        "name": "Signiertes Formular-Token",
+        "what": "Das Formular trägt ein HMAC-signiertes Einmal-Token der Seite, die es ausgeliefert hat, gültig von 2,5 Sekunden bis 2 Stunden nach dem Laden."
+      },
+      "sanitise": {
+        "name": "Bereinigung + Schema",
+        "what": "DOMPurify entfernt Markup, ein striktes Zod-Schema weist unbekannte Felder ab und begrenzt Längen, und ein verstecktes Honeypot-Feld fängt Bots, die Formulare ausfüllen."
+      },
+      "quota": {
+        "name": "Versandkontingent",
+        "what": "Höchstens 3 E-Mails pro 10 Minuten von einer Adresse und 20 pro Stunde von der gesamten Seite."
+      },
+      "inbox": {
+        "name": "Postfach",
+        "what": "Was bis hierher kommt, trifft als maskierter Klartext ein, versendet über das Mail-Relay."
+      }
+    },
+    "attacks": {
+      "downgrade": {
+        "name": "Downgrade auf HTTP",
+        "why": {
+          "tls": "Der Browser verweigert einfaches HTTP für diese Domain, also gibt es im Netz keine unverschlüsselte Anfrage, die man lesen oder verändern könnte."
+        }
+      },
+      "xss": {
+        "name": "Skript einschleusen",
+        "why": {
+          "csp": "Das eingeschleuste <script> trägt nicht die Nonce dieser Antwort, also verweigert der Browser die Ausführung."
+        }
+      },
+      "framing": {
+        "name": "Seite in einen Frame einbetten",
+        "why": {
+          "headers": "frame-ancestors 'none' und X-Frame-Options: DENY: Der Browser zeichnet diese Seite nicht in fremde Seiten, also gibt es nichts zu überlagern und kein Clickjacking."
+        }
+      },
+      "csrf": {
+        "name": "Seitenübergreifender Formular-Post",
+        "why": {
+          "origin": "Die Anfrage kommt von der Seite einer anderen Website, ihr Origin-Header verrät es, und der Endpunkt antwortet mit 403, bevor er den Inhalt liest."
+        }
+      },
+      "flood": {
+        "name": "Formular fluten",
+        "why": {
+          "rate": "Nach zehn Versuchen in einer Minute erhält diese Adresse 429 Too Many Requests, bis sich das Fenster wieder füllt."
+        }
+      },
+      "bot": {
+        "name": "Skriptgesteuerter Bot",
+        "why": {
+          "bot": "Der Post hat kein Turnstile-Token, denn nur eine echte Browsersitzung bekommt eins.",
+          "token": "Ein Skript, das direkt postet, hat kein signiertes Token, ein wiederverwendetes wird als Replay abgewiesen, und alles, was innerhalb von 2,5 Sekunden nach dem Laden gesendet wird, ist zu schnell für einen Menschen.",
+          "rate": "Turnstile und Formular-Tokens sind in diesem Deployment aus, also greift die Drosselung: zehn Versuche pro Minute und Adresse, danach begrenzt das Versandkontingent, was im Postfach ankommt."
+        }
+      },
+      "html": {
+        "name": "HTML in eine Nachricht schmuggeln",
+        "why": {
+          "sanitise": "Das Markup wird entfernt, bevor irgendetwas geprüft oder gespeichert wird, und die E-Mail wird aus maskiertem Text gebaut, also wird im Postfach nichts gerendert."
+        }
+      },
+      "spray": {
+        "name": "Spam von vielen Adressen",
+        "why": {
+          "quota": "Egal wie viele Adressen beteiligt sind, die Seite versendet insgesamt höchstens 20 E-Mails pro Stunde."
+        }
+      }
+    },
+    "outcome": {
+      "Blocked": "Blockiert auf Ebene {n} · {layer}",
+      "Throttled": "Gedrosselt auf Ebene {n} · {layer}",
+      "Capped": "Begrenzt auf Ebene {n} · {layer}"
+    },
+    "reached": "Im Postfach angekommen",
+    "noStop": "In diesem Deployment hält es nichts auf: Die dafür vorgesehene Schicht ist hier nicht aktiv.",
+    "passedOff": "Durchgelassen, hier aus: {layers}",
+    "tryAttack": "Angriff ausprobieren",
+    "clear": "Angriff zurücksetzen",
+    "inFlight": "{attack} → unterwegs…",
+    "pathLabel": "Anfragepfad · {count} Schichten",
+    "heading": "Zwischen dem offenen Internet und meinem Postfach.",
+    "intro": "Scrolle, um den Stack hinunterzugehen, oder schicke einen Angriff hindurch und sieh, welche Schicht ihn stoppt. Gestrichelte Platten sind Verteidigungen, die in diesem Deployment aus sind.",
+    "live": "{attack}: {outcome}. {why}",
+    "liveReached": "{attack}: im Postfach angekommen.",
+    "state": {
+      "unknown": "unbekannt",
+      "checking": "prüfe",
+      "offHttp": "hier aus (http)",
+      "off": "hier aus",
+      "shared": "an · gemeinsamer Speicher",
+      "perInstance": "an · pro Instanz",
+      "on": "an"
+    }
+  },
+  "skills": {
+    "groups": {
+      "ai": "KI / Vision",
+      "web": "Web-Architektur",
+      "systems": "Systeme & Daten",
+      "security": "Sicherheit"
+    },
+    "eyebrow": "Neuronaler Skill-Graph",
+    "title": "Der Stack ist ein Netzwerk, <muted>keine Liste.</muted>",
+    "lede": "PyTorch speist EfficientNet, EfficientNet speist TinyML, TinyML braucht C++, und C++ und OpenGL führen direkt zu WebGL. Fahre über einen Knoten, um zu sehen, mit welchen Fähigkeiten er verbunden ist.",
+    "connected": "Verbunden mit",
+    "inspector": "Knoten-Inspektor",
+    "inspectorHint": "Fahre über einen Knoten oder springe per Tab hindurch, um zu verfolgen, wie eine Fähigkeit Forschung und Engineering verbindet. Der Graph ist eine laufende Kraftsimulation: Die Disziplinen ziehen ihre Fähigkeiten zu Clustern zusammen, und die gemeinsamen Verbindungen halten sie zusammen.",
+    "depth": "Tiefe {weight} von 3",
+    "graphStats": "{nodes} Knoten · {edges} Kanten",
+    "labels": {
+      "Computer Vision": "Computer Vision",
+      "Threat modelling": "Bedrohungsmodellierung",
+      "Network forensics": "Netzwerkforensik",
+      "Applied cryptography": "Angewandte Kryptografie"
+    }
+  },
+  "meta": {
+    "about": "Wer Md. Faizal Alvi Sarker ist: die Geschichte, der akademische Werdegang mit Auszeichnungen, verifizierte Nachweise und eine 3D-Karte der Fähigkeiten.",
+    "labs": "Drei praktische Labs, die in deinem Browser laufen: eine Sandbox für Firewall-Regeln, ein Explorer für Modellkonfidenz und ein Live-Audit der Sicherheits-Header dieser Seite.",
+    "research": "Forschung zu Computer Vision, Krebsgenomik und Netzwerksicherheit, synchronisiert aus DataCite und OpenAlex, mit Zitationen zum Kopieren.",
+    "builds": "Acht Fallstudien mit Berichten, Screenshots und Quellcode, dazu ein Live-Feed aller weiteren Projekte auf GitHub.",
+    "security": "Wie diese Seite mehrschichtig verteidigt wird: CSP-Nonces pro Anfrage, gehärtete Header, Ratenbegrenzung, Bot-Prüfungen, signierte Formular-Tokens und Bereinigung.",
+    "contact": "Kontakt für Praktika, Forschungsassistenzen und Kooperationen, über einen ratenbegrenzten, bot-geprüften und bereinigten Kanal."
+  },
+  "project": {
+    "allBuilds": "Alle Projekte",
+    "type": "Typ",
+    "language": "Sprache",
+    "updated": "Aktualisiert",
+    "stack": "Stack",
+    "viewSource": "Quellcode ansehen",
+    "liveDemo": "Live-Demo ausprobieren",
+    "highlights": "Highlights",
+    "screenshots": "Screenshots",
+    "looksLike": "So sieht es tatsächlich aus",
+    "previous": "Vorheriges",
+    "next": "Nächstes",
+    "more": "Weitere Projekte",
+    "cta": "Soll so etwas für dich gebaut werden? Melde dich"
+  },
+  "ui": {
+    "display": {
+      "button": "Anzeigeeinstellungen",
+      "title": "Anzeige",
+      "close": "Anzeigeeinstellungen schließen",
+      "readable": "Lesbare Schrift",
+      "readableHint": "System-Sans-Serif, ohne Zeichenabstand",
+      "motion": "Weniger Bewegung",
+      "motionHint": "Stoppt sanftes Scrollen, WebGL und Animationen",
+      "contrast": "Hoher Kontrast",
+      "contrastHint": "Hellere Texte und Rahmen, keine Körnung"
+    },
+    "sound": {
+      "mute": "Oberflächentöne stummschalten",
+      "enable": "Oberflächentöne aktivieren",
+      "on": "Ton an",
+      "off": "Ton aus"
+    },
+    "intro": {
+      "boot": "ador-os · boot",
+      "skip": "klicke oder drücke Esc zum Überspringen"
+    },
+    "clock": {
+      "zone": "Dhaka · UTC+6",
+      "awake": "Arbeitszeit: Antwort innerhalb eines Tages",
+      "asleep": "Außerhalb der Arbeitszeit: Antwort morgen"
+    },
+    "notFound": {
+      "tag": "Signal verloren · 404",
+      "title": "Dieser Knoten ist nicht im Graphen.",
+      "back": "← Zurück zur Basis"
+    },
+    "portrait": {
+      "faceLock": "GESICHT ERFASST",
+      "hover": "ZUM SCANNEN DARÜBERFAHREN",
+      "scanning": "SCANNE",
+      "visual2d": "ANSICHT · 2D",
+      "mask": {
+        "idle": "HG-MASKE · BEREIT",
+        "segmenting": "HG-MASKE · SEGMENTIERT",
+        "ready": "HG-MASKE · FIXIERT",
+        "unavailable": "HG-MASKE · OFFLINE"
+      },
+      "subject": "SUBJEKT 01 · DHAKA"
     }
   }
 }

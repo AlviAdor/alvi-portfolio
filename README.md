@@ -53,7 +53,7 @@ Node ≥ 20.9.
 
 ## Pages
 
-Each page has its own 3D scroll scene. All of them fall back to a still layout with reduced motion (the OS setting or the site's own toggle), and the server renders that still layout.
+Each page has its own 3D scroll scene. All of them fall back to a still layout with reduced motion (the OS setting or the site's own toggle), and the server renders that still layout. Phones get the same scenes as desktop on a lighter budget (fewer particles, lower resolution). The WebGL scenes lower their resolution to hold the frame rate rather than switching off; only a missing WebGL 2, a software renderer, Save-Data or a lost GPU context drops them to their CSS versions.
 
 | Route | What's there | Scene |
 |---|---|---|
@@ -71,7 +71,7 @@ Press <kbd>`</kbd> anywhere for the terminal (`help`, `roadmap`, `certs`, `secur
 
 English, Español, Français, Deutsch, 日本語 and বাংলা, via `next-intl` with locale-prefixed routes (`/`, `/fr`, `/bn/projects/…`). Japanese and Bengali glyphs come from self-hosted Noto fallbacks.
 
-**Scope, stated plainly:** the interface, hero, roadmap, labs, credentials, contact, footer and terminal are fully translated (every interface string, with key parity across the six locales enforced by `npm run check:i18n`). The long-form narrative (About story, research summaries, case-study write-ups, security pillar text) stays in English, and non-English visitors see a one-time notice saying so. The translations have not had a native-speaker review yet; treat them as provisional, especially Japanese and Bengali.
+**Scope, stated plainly:** the whole site is translated: interface, hero, roadmap, labs, credentials, contact, footer, terminal and the long-form narrative (About story, research summaries, case-study write-ups, security pillar text). Key parity and placeholders across the six locales are enforced by `npm run check:i18n`. Names, paper titles, BibTeX and technical terms (CSP, Nmap, PyTorch, …) stay as written. Bengali headlines get looser leading, so vowel signs never run into the next line.
 
 Edit strings in `messages/<locale>.json`; `npm run check:i18n` catches missing keys and broken placeholders.
 

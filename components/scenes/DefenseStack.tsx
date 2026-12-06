@@ -2,6 +2,7 @@
 
 import gsap from "gsap";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { playCue } from "@/lib/audio";
 import { ATTACKS, LAYERS, layerStates, stoppedAt, type Attack, type AttackId, type Stop } from "@/lib/defense";
@@ -15,8 +16,10 @@ import { useScrollScene } from "@/lib/use-scroll-scene";
  * time; the attack buttons drop a packet through it, each plate checking it
  * in turn, until one stops it. Plates that depend on configuration are lit
  * from GET /api/status: a defence that's off on this deployment shows dashed
- * and the packet passes through it. Phones, tablets in portrait and reduced
- * motion get the same layers as a list, with the same attacks.
+ * and the packet passes through it. Below the large breakpoint the scene is
+ * a column (stack, then the layer's text, then the attacks as a swipeable
+ * row) that always fits one screen. Reduced motion gets the same layers as a
+ * list, with the same attacks.
  */
 
 type PlateState = "idle" | "lit" | "checked" | "bypassed" | "blocked" | "breached";
@@ -50,6 +53,13 @@ function useLiveStatus() {
 }
 
 export default function DefenseStack() {
+  const t = useTranslations("defense");
+  // the descriptions are prose with literal "<script>" and quotes: read raw, not as ICU messages
+  const raw = (key: string) => t.raw(key) as string;
+  const layerName = (id: string) => raw(`layers.${id}.name`);
+  const layerWhat = (id: string) => raw(`layers.${id}.what`);
+  const attackName = (id: AttackId) => raw(`attacks.${id}.name`);
+  const why = (attack: Attack, stop: Stop) => raw(`attacks.${attack.id}.why.${stop.layer}`);
   const { status, failed } = useLiveStatus();
   const [secure, setSecure] = useState(true);
   useEffect(() => setSecure(window.location.protocol === "https:"), []);
@@ -70,17 +80,17 @@ export default function DefenseStack() {
     // scrolling on to another layer puts a finished attack away
     setRun((r) => (r && r.reached === r.block ? null : r));
   }, []);
-  const { track, scene, still } = useScrollScene(onProgress, "(min-width: 1024px)");
+  const { track, scene, still } = useScrollScene(onProgress);
 
   useEffect(() => () => void timeline.current?.kill(), []);
 
   const statusText = (i: number) => {
     const layer = LAYERS[i]!;
     const state = on[layer.id];
-    if (state === null) return failed ? "unknown" : "checking";
-    if (!state) return layer.id === "tls" ? "off here (http)" : "off here";
-    if (layer.id === "rate" && status) return status.rateLimit === "upstash" ? "on · shared store" : "on · per instance";
-    return "on";
+    if (state === null) return failed ? t("state.unknown") : t("state.checking");
+    if (!state) return layer.id === "tls" ? t("state.offHttp") : t("state.off");
+    if (layer.id === "rate" && status) return status.rateLimit === "upstash" ? t("state.shared") : t("state.perInstance");
+    return t("state.on");
   };
 
   const plateState = (i: number): PlateState => {
@@ -128,23 +138,23 @@ export default function DefenseStack() {
   const stop = run?.stop ?? null;
   const passedOff = run && done ? LAYERS.slice(0, run.block).filter((l) => on[l.id] !== true) : [];
 
+  const outcome = run && blockLayer && stop ? t(`outcome.${stop.verb}`, { n: pad(run.block), layer: layerName(blockLayer.id) }) : null;
   const result = run && blockLayer && done && (
     <div>
       <p className="font-mono text-[10px] tracking-[0.18em] uppercase">
-        <span className="text-mute">{run.attack.name} →</span>{" "}
-        <span className="text-flare">
-          {stop ? `${stop.verb} at ${pad(run.block)} · ${blockLayer.name}` : "Reached the inbox"}
-        </span>
+        <span className="text-mute">{attackName(run.attack.id)} →</span> <span className="text-flare">{outcome ?? t("reached")}</span>
       </p>
-      <p className="mt-3 text-sm leading-relaxed text-ink/85">{stop ? stop.why : "Nothing on this deployment stops it: it's being served without the layer meant for it."}</p>
-      {passedOff.length > 0 && <p className="mt-3 font-mono text-[10px] leading-relaxed tracking-[0.12em] text-faint uppercase">Passed through, off here: {passedOff.map((l) => l.name).join(", ")}</p>}
+      <p className="mt-3 text-sm leading-relaxed text-ink/85">{stop ? why(run.attack, stop) : t("noStop")}</p>
+      {passedOff.length > 0 && (
+        <p className="mt-3 font-mono text-[10px] leading-relaxed tracking-[0.12em] text-faint uppercase">{t("passedOff", { layers: passedOff.map((l) => layerName(l.id)).join(", ") })}</p>
+      )}
     </div>
   );
 
   const console_ = (
     <div>
       <div className="flex items-center justify-between">
-        <p className="font-mono text-[10px] tracking-[0.2em] text-faint uppercase">Try an attack</p>
+        <p className="font-mono text-[10px] tracking-[0.2em] text-faint uppercase">{t("tryAttack")}</p>
         {run && (
           <button
             type="button"
@@ -152,14 +162,14 @@ export default function DefenseStack() {
               timeline.current?.kill();
               setRun(null);
             }}
-            aria-label="Clear the attack"
+            aria-label={t("clear")}
             className="grid size-7 place-items-center text-faint transition-colors hover:text-neon"
           >
             <X className="size-3.5" aria-hidden />
           </button>
         )}
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      <div className={still ? "mt-3 grid grid-cols-2 gap-2" : "attack-row mt-3"} data-lenis-prevent-horizontal>
         {ATTACKS.map((a) => (
           <button
             key={a.id}
@@ -171,12 +181,16 @@ export default function DefenseStack() {
               run?.attack.id === a.id ? "border-flare/60 bg-flare/[0.07] text-ink" : "border-line text-mute hover:border-neon/50 hover:text-ink"
             }`}
           >
-            {a.name}
+            {attackName(a.id)}
           </button>
         ))}
       </div>
       <p aria-live="polite" className="sr-only">
-        {run && blockLayer && done ? `${run.attack.name}: ${stop ? `${stop.verb.toLowerCase()} at ${blockLayer.name}. ${stop.why}` : "reached the inbox."}` : ""}
+        {run && blockLayer && done
+          ? stop && outcome
+            ? t("live", { attack: attackName(run.attack.id), outcome, why: why(run.attack, stop) })
+            : t("liveReached", { attack: attackName(run.attack.id) })
+          : ""}
       </p>
     </div>
   );
@@ -189,10 +203,10 @@ export default function DefenseStack() {
             <li key={layer.id} data-reveal className="defense-row border-b border-line px-1 py-4" data-state={plateState(i)} data-on={String(on[layer.id] === true)}>
               <p className="flex flex-wrap items-baseline gap-x-3 font-mono text-[10px] tracking-[0.18em] uppercase">
                 <span className="text-faint">{pad(i)}</span>
-                <span className="defense-name text-sm tracking-normal normal-case">{layer.name}</span>
+                <span className="defense-name text-sm tracking-normal normal-case">{layerName(layer.id)}</span>
                 <span className="ml-auto text-faint">{statusText(i)}</span>
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-mute">{layer.what}</p>
+              <p className="mt-2 text-sm leading-relaxed text-mute">{layerWhat(layer.id)}</p>
             </li>
           ))}
         </ol>
@@ -208,15 +222,17 @@ export default function DefenseStack() {
 
   return (
     <div ref={track} className="relative" style={{ height: `${100 + N * 18}svh` }}>
-      <div className="sticky top-0 flex h-[100svh] items-center pt-16 pb-6">
-        <div ref={scene} className="stack-scene grid w-full items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]" style={{ "--n": N } as CSSProperties}>
-          <div aria-hidden className="stack-stage relative">
+      <div className="sticky top-0 flex h-[100svh] pt-16 pb-5 lg:items-center lg:pb-6">
+        <div ref={scene} className="stack-scene flex w-full flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-center lg:gap-12" style={{ "--n": N } as CSSProperties}>
+          <div aria-hidden className="stack-stage relative shrink-0">
             <div className="stack">
               {LAYERS.map((layer, i) => (
                 <div key={layer.id} className="plate" data-state={plateState(i)} data-on={on[layer.id] === null ? "unknown" : String(on[layer.id])} data-inbox={layer.id === "inbox"} style={{ "--i": i } as CSSProperties}>
-                  <span className="plate-no">{pad(i)}</span>
-                  <span className="plate-name">{layer.name}</span>
-                  {on[layer.id] === false && <span className="plate-tag">off here</span>}
+                  <span className="plate-label">
+                    <span className="plate-no">{pad(i)}</span>
+                    <span className="plate-name">{layerName(layer.id)}</span>
+                    {on[layer.id] === false && <span className="plate-tag">{t("state.off")}</span>}
+                  </span>
                 </div>
               ))}
               <div ref={packet} className="packet">
@@ -225,11 +241,11 @@ export default function DefenseStack() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-8">
-            <div className="min-h-[13rem]">
+          <div className="flex min-h-0 flex-1 flex-col gap-4 lg:flex-none lg:gap-8">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:min-h-[13rem] lg:flex-none lg:overflow-visible">
               {result ??
                 (run ? (
-                  <p className="font-mono text-[10px] tracking-[0.18em] text-mute uppercase">{run.attack.name} → in flight…</p>
+                  <p className="font-mono text-[10px] tracking-[0.18em] text-mute uppercase">{t("inFlight", { attack: attackName(run.attack.id) })}</p>
                 ) : current ? (
                   <div>
                     <p className="font-mono text-[10px] tracking-[0.18em] uppercase">
@@ -238,14 +254,14 @@ export default function DefenseStack() {
                       </span>
                       <span className={on[current.id] === true ? "text-signal" : "text-mute"}>{statusText(tour)}</span>
                     </p>
-                    <h2 className="mt-3 text-3xl leading-tight font-semibold tracking-tight">{current.name}</h2>
-                    <p className="mt-4 text-sm leading-relaxed text-mute">{current.what}</p>
+                    <h2 className="mt-3 text-2xl leading-tight font-semibold tracking-tight lg:text-3xl">{layerName(current.id)}</h2>
+                    <p className="mt-4 text-sm leading-relaxed text-mute">{layerWhat(current.id)}</p>
                   </div>
                 ) : (
                   <div>
-                    <p className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">Request path · {N} layers</p>
-                    <h2 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance">Between the open internet and my inbox.</h2>
-                    <p className="mt-4 text-sm leading-relaxed text-mute">Scroll to walk down the stack, or send an attack through it and see which layer stops it. Dashed plates are defences that are off on this deployment.</p>
+                    <p className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">{t("pathLabel", { count: N })}</p>
+                    <h2 className="mt-3 text-2xl leading-tight font-semibold tracking-tight text-balance lg:text-3xl">{t("heading")}</h2>
+                    <p className="mt-4 text-sm leading-relaxed text-mute">{t("intro")}</p>
                   </div>
                 ))}
             </div>
@@ -256,7 +272,7 @@ export default function DefenseStack() {
           <ol className="sr-only">
             {LAYERS.map((layer, i) => (
               <li key={layer.id}>
-                {pad(i)} {layer.name} ({statusText(i)}): {layer.what}
+                {pad(i)} {layerName(layer.id)} ({statusText(i)}): {layerWhat(layer.id)}
               </li>
             ))}
           </ol>

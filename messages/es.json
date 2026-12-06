@@ -25,11 +25,11 @@
     "contact": "Contacto",
     "terminal": "Terminal",
     "login": "Acceder",
-    "menu": "Menú"
+    "menu": "Menú",
+    "primary": "Navegación principal"
   },
   "language": {
-    "label": "Idioma",
-    "notice": "Esta traducción aún no ha sido revisada por un hablante nativo. Las secciones narrativas principales permanecen en inglés por ahora."
+    "label": "Idioma"
   },
   "hero": {
     "badge": "Disponible para prácticas de ML / IA y colaboraciones de investigación",
@@ -44,7 +44,8 @@
     "modeDefense": "Defensa",
     "modeNeuralDesc": "Explorador de red neuronal",
     "modeDefenseDesc": "Matriz de defensa ante amenazas",
-    "hint": "mueve · clic · desplaza"
+    "hint": "mueve · clic · desplaza",
+    "sceneMode": "Modo de escena"
   },
   "proof": {
     "label": "Las pruebas, a tu ritmo",
@@ -228,8 +229,8 @@
       "byDefault": "deny por defecto",
       "byRule": "regla",
       "scoreTitle": "Resultado de la política",
-      "aligned": "de {total} coinciden con una base segura",
-      "exposed": "sobreexpuesto",
+      "aligned": "<score>{correct}</score> de {total} coinciden con una base segura",
+      "exposed": "{count, plural, one {# sobreexpuesto} other {# sobreexpuestos}}",
       "exposedHint": "Una política que permite algo que una denegación por defecto cuidadosa bloquearía.",
       "clean": "Sin sobreexposición. Política limpia.",
       "packets": {
@@ -241,7 +242,8 @@
         "egress-https": "Llamada API saliente (HTTPS)",
         "ping": "Echo entrante (ping)",
         "mssql": "Puerto de base de datos entrante (MSSQL)"
-      }
+      },
+      "removeRule": "Eliminar regla"
     },
     "fer": {
       "title": "Explorador del umbral de confianza",
@@ -266,7 +268,8 @@
         "fear": "Miedo",
         "disgust": "Asco",
         "anger": "Enfado"
-      }
+      },
+      "distribution": "Distribución de emociones"
     },
     "headers": {
       "title": "Audita las cabeceras de respuesta de este sitio",
@@ -401,7 +404,850 @@
       "hire": "ir al formulario de contacto",
       "sound": "activar/desactivar el sonido",
       "clear": "limpiar la pantalla",
-      "exit": "cerrar la terminal"
+      "exit": "cerrar la terminal",
+      "skills": "matriz de habilidades por disciplina",
+      "papers": "publicaciones y trabajo en curso",
+      "bib": "mostrar el BibTeX del artículo n",
+      "security": "cómo se integra la seguridad, cuatro pilares",
+      "open": "github | linkedin | researchgate | email | demo",
+      "whoami": "identificar la sesión actual"
+    },
+    "research": "investigación",
+    "engineering": "ingeniería",
+    "roadmapHint": "→ abre /about para ver la trayectoria interactiva",
+    "statusFetch": "consultando /api/status …",
+    "headersHint": "ejecuta el lab de Headers para la auditoría completa de cabeceras.",
+    "statusDown": "endpoint de estado inaccesible.",
+    "labsOpening": "abriendo los labs prácticos…",
+    "langsUsage": "uso: langs [{list}]",
+    "switching": "cambiando a {name}…",
+    "unknownLocale": "idioma desconocido: {code}",
+    "noPapers": "Aún no hay registros sincronizados.",
+    "cites": "{count, plural, one {# cita} other {# citas}}",
+    "bibHint": "bib [n] muestra una referencia.",
+    "bibUsage": "uso: bib [1-{count}]",
+    "copied": "✓ copiado al portapapeles",
+    "caseStudies": "casos de estudio",
+    "liveRepos": "en vivo en github · {count} repos",
+    "proof": "prueba: abre /projects/secure-auth-demo",
+    "contactHint": "escribe `hire` para abrir el formulario de contacto.",
+    "openUsage": "uso: open [{list}]",
+    "opening": "abriendo {target}…",
+    "hire": "redirigiendo al formulario de contacto…",
+    "soundOn": "sonido de la interfaz activado",
+    "soundOff": "sonido de la interfaz silenciado",
+    "whoami": "guest@{host}: sesión de visitante, solo lectura. El modo reclutador se desbloquea con `hire`.",
+    "sudo": "buen intento. permiso denegado: este incidente se reportará a /dev/null",
+    "notFound": "comando no encontrado: {cmd}. Prueba `help`.",
+    "input": "Comando de la terminal",
+    "dialog": "Terminal interactiva",
+    "close": "Cerrar la terminal"
+  },
+  "site": {
+    "roles": [
+      "Ingeniero de ciberseguridad y DevSecOps",
+      "Investigador en IA / visión por computador",
+      "Arquitecto full-stack"
+    ],
+    "location": "Dhaka, Bangladés",
+    "education": "Grado (B.Sc.) en Ingeniería Informática (CSE), American International University–Bangladesh (especialidad en ciberseguridad, mención en ML)",
+    "portraitAlt": "Retrato de Md. Faizal Alvi Sarker con traje gris claro y camisa negra",
+    "title": "Ciberseguridad × investigación en IA",
+    "description": "Md. Faizal Alvi Sarker (Alvi Ador): ingeniero de ciberseguridad y DevSecOps e investigador en IA y visión por computador. Un portafolio reforzado, multilingüe e interactivo.",
+    "skip": "Saltar al contenido"
+  },
+  "about": {
+    "lede": "Estudiante de Ingeniería Informática con una obsesión muy concreta: software que aguanta cuando alguien intenta romperlo de verdad, no solo cuando una demo sale bien. Al principio de mi carrera, autodidacta en casi todo lo que importa, y alérgico a afirmar que algo funciona sin haberlo comprobado.",
+    "securityBody": "Construyo los sistemas que rodean a los modelos: back-ends PHP/MySQL con roles separados, una bandeja de entrada y un chat cifrados de conocimiento cero construidos sobre la Web Crypto API, herramientas de escritorio en .NET, un monasterio en OpenGL y front-ends WebGL como este. La seguridad es la lente con la que miro cada proyecto, porque es el campo donde «parece que funciona» y «funciona de verdad» están más peligrosamente lejos.",
+    "aiBody": "Construyo modelos de visión y los pongo a prueba bajo restricciones reales: presupuestos de parámetros pequeños, clases desequilibradas y evaluación honesta. Entrené una CNN desde cero hasta más del 98 % de precisión en validación sin un backbone preentrenado, y soy coautor de un trabajo sobre reconocimiento de emociones faciales ligero y sensible al coste para uso en tiempo real en salud y vigilancia. Ahora mismo: Cancer Sense, mi trabajo de fin de grado sobre si se puede confiar en clasificadores pan-cáncer entrenados con TCGA ante datos RNA-seq de otras cohortes, y una CNN multiescala consciente de las confusiones para OCT de retina. Mi benchmark de detección de balizas C2 estratificado por intervalo ha sido aceptado para presentación oral en ICCIT 2026.",
+    "fieldNotes": [
+      {
+        "title": "Criptografía que tenía que ser correcta de verdad",
+        "body": "Leer sobre RSA-OAEP y AES-256-GCM es una cosa. Conseguir que un navegador envuelva una clave de un solo uso con una clave pública, con el relleno, el manejo del IV y la derivación de claves lo bastante bien como para descifrar el mensaje original, me costó varios intentos fallidos que producían basura en silencio, y mucha lectura de la especificación de Web Crypto en lugar de la primera respuesta de Stack Overflow."
+      },
+      {
+        "title": "Un pipeline de renderizado sin red de seguridad",
+        "body": "Somapura Mahavihara fue mi primer proyecto gráfico de verdad, construido sobre OpenGL puro. Las matrices de transformación y las matemáticas de cámara se ven limpias en un libro de texto, y mucho menos cuando tu escena se dibuja al revés. No hay capa de abstracción a la que culpar: solo tú y las matemáticas."
+      },
+      {
+        "title": "Una prueba de penetración sin pistas",
+        "body": "Una dirección IP y nada más. Ninguna vulnerabilidad conocida que confirmar, ninguna guía. Solo Nmap, mucha lectura sobre qué era en realidad un demonio FTP desactualizado, y el lento trabajo de confirmar que un exploit funcionaría antes de probarlo de verdad."
+      },
+      {
+        "title": "Un modelo que tenía que generalizar, no memorizar",
+        "body": "Es fácil llevar la precisión de entrenamiento de una CNN cerca del 100 %, y eso suele significar que algo va mal. Conseguir que las curvas de entrenamiento y validación se siguieran significó entender de verdad la regularización y la división de datos, no lanzar más épocas y cruzar los dedos."
+      },
+      {
+        "title": "Las asignaturas, más proyectos que nadie me pidió",
+        "body": "Casi nada de lo que hay en este sitio era obligatorio para una nota. Construirlo igualmente, encima de una carga lectiva completa, supuso muchas noches largas decidiendo que un proyecto propio importaba más que terminar pronto. Volvería a elegir lo mismo cada vez."
+      }
+    ],
+    "eyebrow": "Perfil e historia",
+    "title": "Dos disciplinas, <muted>una obsesión:</muted> sistemas inteligentes que de verdad funcionan.",
+    "portraitHint": "Pasa el cursor o toca para un escaneo facial. El cambio de fondo se ejecuta por completo en tu navegador.",
+    "securityTrack": "Línea de seguridad",
+    "securityTitle": "Sistemas construidos para entradas hostiles",
+    "aiTrack": "Línea de IA",
+    "aiTitle": "Modelos de visión bajo restricciones reales",
+    "stats": {
+      "papers": "{count, plural, one {artículo registrado} other {artículos registrados}}",
+      "inProgress": "líneas de investigación en curso",
+      "builds": "proyectos documentados"
+    },
+    "fieldNotesTitle": "Notas de campo · lo que no funcionó a la primera"
+  },
+  "research": {
+    "papers": {
+      "fer-cost-sensitive-2026": {
+        "venue": "Preprint en ResearchGate",
+        "summary": "Un pipeline compacto de reconocimiento de emociones faciales al estilo de EfficientNet, entrenado con un objetivo sensible al coste para que las expresiones poco frecuentes pero clínicamente importantes no queden ahogadas por las clases mayoritarias. Está diseñado para inferencia en tiempo real en hardware modesto, en monitorización sanitaria y videovigilancia inteligente.",
+        "tags": [
+          "Reconocimiento de emociones faciales",
+          "EfficientNet",
+          "Aprendizaje sensible al coste",
+          "Tiempo real"
+        ]
+      },
+      "cancersense": {
+        "venue": "Trabajo de fin de grado (en curso)",
+        "note": "Manuscrito para revista en preparación",
+        "summary": "Comprueba si los clasificadores de tipo de cáncer entrenados con la expresión génica de TCGA se sostienen ante datos RNA-seq de otras cohortes. Diez modelos alcanzan entre un 95,7 y un 98,3 % de precisión dentro de TCGA, pero todos caen en cohortes externas (el ensemble de referencia hasta el 66,6 % en las metástasis de MET500), y ni la mezcla de tipos de cáncer ni los errores de etiquetado explican la diferencia. El estudio abarca la calibración, las listas conformes al 99 % y cómo repararlas, la detección de cánceres desconocidos y el entrenamiento con tejido normal mezclado, que mejora la precisión fuera de TCGA.",
+        "tags": [
+          "Genómica del cáncer",
+          "RNA-seq",
+          "Predicción conforme",
+          "Cambio de distribución"
+        ]
+      },
+      "oct-c8-multiscale": {
+        "venue": "Manuscrito en preparación",
+        "summary": "Un backbone CNN multiescala con una cabeza auxiliar consciente de las confusiones para las ocho clases de OCT-C8 (AMD, CNV, CSR, DME, DR, Drusen, MH, Normal), evaluado con un conjunto de prueba reservado que nunca interviene en la selección del modelo, comparaciones promediadas sobre varias semillas y explicaciones Grad-CAM.",
+        "tags": [
+          "Imagen médica",
+          "CNN multiescala",
+          "Grad-CAM",
+          "PyTorch"
+        ]
+      },
+      "quiet-signal-c2": {
+        "venue": "ICCIT 2026",
+        "note": "Aceptado para presentación oral",
+        "summary": "Compara las firmas de Suricata con Random Forest, kNN y gradient boosting por histogramas en IoT-23, CTU-13 y un corpus sintético con intervalo de baliza y jitter conocidos. Los resultados se estratifican por intervalo de baliza para mostrar dónde se degradan los detectores a medida que el tráfico de mando y control se vuelve más lento y silencioso.",
+        "tags": [
+          "Seguridad de redes",
+          "Balizas C2",
+          "Gradient boosting",
+          "IoT-23"
+        ]
+      }
+    },
+    "eyebrow": "Investigación",
+    "title": "Modelos ligeros, <muted>evaluación honesta.</muted>",
+    "lede": "Reconocimiento eficiente de emociones faciales, imagen médica y ML para seguridad de redes. Los registros se sincronizan automáticamente desde el registro DOI en el que publica ResearchGate, con recuentos de citas y PDF de acceso abierto de OpenAlex.",
+    "allCitations": "Todas las referencias (.bib)",
+    "profile": "Perfil de ResearchGate ↗",
+    "synced": "Sincronizado vía {via}",
+    "curated": "registros seleccionados",
+    "liveUnavailable": "Sincronización en vivo no disponible; se muestran los registros seleccionados.",
+    "status": {
+      "published": "Publicado",
+      "accepted": "Aceptado",
+      "preprint": "Preprint",
+      "inProgress": "En curso"
+    },
+    "citations": "{count, plural, one {# cita} other {# citas}}",
+    "noDate": "s. f.",
+    "fullRecord": "Registro completo",
+    "copyBibtex": "Copiar BibTeX",
+    "back": "Volver al artículo",
+    "papersNav": "Artículos",
+    "affiliations": {
+      "aiub": "American International University–Bangladesh (AIUB)"
+    }
+  },
+  "builds": {
+    "category": {
+      "security": "Seguridad",
+      "fullstack": "Full-stack",
+      "ml": "Aprendizaje automático",
+      "graphics": "Gráficos",
+      "apps": "Aplicaciones"
+    },
+    "notes": {
+      "shopify-3d-store": "Experimento de tienda en 3D hecho con TypeScript.",
+      "Demo-Shop": "Una tienda de demostración que muestra a los clientes cómo podría verse su sitio antes de escribir una sola línea de código de producción.",
+      "Sales-Intelligence-Data-Analysis": "Limpieza, análisis y visualización de un conjunto de datos de ventas con Pandas, NumPy y Matplotlib.",
+      "lumina-dental": "Sitio web en PHP para una clínica dental.",
+      "portfolio": "El portafolio anterior, centrado en seguridad, junto con el código PHP de la Secure Auth Demo en demos/secure-auth."
+    },
+    "eyebrow": "Proyectos y arquitectura web",
+    "title": "Cosas concretas que existen, <muted>funcionan y hacen lo que prometen.</muted>",
+    "lede": "Ocho casos de estudio, cada uno con el informe completo, capturas y código fuente, además de un feed en vivo de todo lo demás en GitHub, actualizado en el edge cada hora.",
+    "allCaseStudies": "Todos los casos de estudio",
+    "alsoOnGithub": "También en GitHub · en vivo",
+    "sourceOnGithub": "Código fuente en GitHub.",
+    "updated": "actualizado {ago}",
+    "degraded": "Sincronización con GitHub degradada. Se muestra la lista de proyectos en caché.",
+    "ring": {
+      "prev": "Caso de estudio anterior",
+      "next": "Siguiente caso de estudio",
+      "hint": "Desplaza o arrastra el anillo"
+    },
+    "matrix": {
+      "title": "Actividad de commits · últimas {weeks} semanas",
+      "commitsUnit": "{count, plural, one {commit} other {commits}}",
+      "pushesUnit": "{count, plural, one {push} other {pushes}}",
+      "commits": "commits",
+      "pushes": "pushes",
+      "activeDays": "días activos",
+      "streak": "mejor racha",
+      "rateLimited": "GitHub limitó las peticiones; la matriz se actualiza en menos de una hora.",
+      "hover": "Pasa el cursor por una celda para ver un día.",
+      "aria": "{count, plural, one {# commit} other {# commits}} en {weeks} semanas",
+      "ariaPushes": "{count, plural, one {# push} other {# pushes}} en {weeks} semanas",
+      "less": "menos",
+      "more": "más"
+    }
+  },
+  "projects": {
+    "secure-auth-demo": {
+      "title": "Secure Auth Demo",
+      "kicker": "Proyecto destacado · PHP / MySQL",
+      "summary": "Una bandeja de contacto cifrada de conocimiento cero y un chat cifrado de extremo a extremo. Una aplicación funcional que respalda cada afirmación de seguridad de este sitio con código que puedes ejecutar.",
+      "shots": [
+        {
+          "alt": "Pantalla de registro de la Secure Auth Demo",
+          "caption": "Registro: tu par de claves se genera en el navegador"
+        }
+      ]
+    },
+    "security-assessment": {
+      "title": "Evaluación de seguridad de una red aislada",
+      "kicker": "Seguridad · Prueba de penetración",
+      "summary": "Una prueba de penetración práctica contra un host desconocido: de una simple dirección IP hasta una shell de root, con pruebas en cada paso.",
+      "shots": [
+        {
+          "alt": "Escaneo de Nmap de la evaluación de seguridad de la red aislada",
+          "caption": "Reconocimiento inicial con Nmap"
+        },
+        {
+          "alt": "Sesión de Metasploit que muestra el acceso root obtenido en el objetivo aislado",
+          "caption": "Shell de root mediante la puerta trasera de ProFTPD"
+        }
+      ]
+    },
+    "cnn-custom-dataset": {
+      "title": "CNN con un conjunto de datos propio",
+      "kicker": "Aprendizaje automático · Python",
+      "summary": "Una red convolucional entrenada desde cero, sin backbone preentrenado, que alcanza más del 98 % de precisión en validación en tres clases de caras de animales.",
+      "shots": [
+        {
+          "alt": "Matriz de confusión con la precisión de clasificación de la CNN en tres clases",
+          "caption": "Matriz de confusión, conjunto de validación de 3 clases"
+        },
+        {
+          "alt": "Curvas de pérdida y precisión del entrenamiento de la CNN",
+          "caption": "Pérdida y precisión de entrenamiento y validación, 15 épocas"
+        }
+      ]
+    },
+    "ans-hospital": {
+      "title": "Sistema de gestión hospitalaria ANS",
+      "kicker": "Full-stack · PHP / MySQL",
+      "summary": "Un sistema hospitalario basado en roles para datos sensibles de pacientes, con arquitectura MVC, comprobaciones de rol en el servidor en cada petición y consultas parametrizadas en todo el código.",
+      "shots": [
+        {
+          "alt": "Banner del proyecto ANS Hospital",
+          "caption": "Banner del proyecto"
+        },
+        {
+          "alt": "Pantalla de inicio de sesión en vivo del sistema de gestión hospitalaria ANS",
+          "caption": "Pantalla de inicio de sesión en vivo"
+        }
+      ]
+    },
+    "somapura-mahavihara": {
+      "title": "Somapura Mahavihara",
+      "kicker": "Gráficos · C++ / OpenGL",
+      "summary": "Una recreación por ordenador de un monasterio de 1200 años declarado Patrimonio de la Humanidad por la UNESCO, construida directamente sobre OpenGL y FreeGLUT, sin motor de juego.",
+      "shots": []
+    },
+    "dx-ball": {
+      "title": "DX-Ball",
+      "kicker": "Aplicaciones · Python",
+      "summary": "Un rompeladrillos que superó su prototipo: cinco modos distintos, un sistema de potenciadores y combos, y ajustes totalmente configurables que se guardan.",
+      "shots": [
+        {
+          "alt": "Menú principal de DX-Ball con los modos de juego y las mejores puntuaciones",
+          "caption": "Selección de modo, con la mejor puntuación de cada uno"
+        },
+        {
+          "alt": "Captura de DX-Ball en partida con la puntuación en vivo y la guía de potenciadores",
+          "caption": "En plena partida, modo Clásico"
+        },
+        {
+          "alt": "Pantalla de ajustes de DX-Ball",
+          "caption": "Ajustes"
+        }
+      ]
+    },
+    "mobile-shop-management": {
+      "title": "Gestión de una tienda de móviles",
+      "kicker": "Aplicaciones · C# / .NET",
+      "summary": "Una aplicación de escritorio para Windows hecha para una pequeña tienda de móviles real: inventario, clientes y registros, con borrado protegido por contraseña para que un clic equivocado no pueda eliminar datos.",
+      "shots": []
+    },
+    "tourismo": {
+      "title": "Tourismo",
+      "kicker": "Aplicaciones · Java",
+      "summary": "Una aplicación de escritorio en Java con inicio de sesión, registro y lectura de artículos, creada para practicar la estructura orientada a objetos con un paquete por responsabilidad.",
+      "shots": []
+    }
+  },
+  "caseStudies": {
+    "secure-auth-demo": {
+      "headline": "Secure Auth Demo: la aplicación que respalda cada afirmación de seguridad de este sitio.",
+      "highlights": [
+        {
+          "label": "Conocimiento cero",
+          "title": "Bandeja de contacto cifrada",
+          "body": "Los mensajes se cifran con RSA-OAEP + AES-256-GCM en el navegador del visitante usando mi clave pública. El servidor solo guarda texto cifrado, y no existe ninguna ruta de código que pudiera descifrarlo, aunque yo quisiera."
+        },
+        {
+          "label": "De extremo a extremo",
+          "title": "Invitación al chat",
+          "body": "Puedo invitar a quien me escribe a un chat privado. Recibe credenciales temporales, elige su propia contraseña y su propio par de claves se genera en el cliente. Desde entonces, cada mensaje se cifra dos veces, una por participante, antes de salir del navegador."
+        },
+        {
+          "label": "Reforzado",
+          "title": "Seguridad de cuentas de verdad",
+          "body": "Hash de contraseñas con Argon2id/bcrypt, tokens CSRF en cada petición que cambia el estado, límite de intentos con bloqueo tras cinco fallos y un CAPTCHA impuesto en el servidor, no solo escondido en la interfaz."
+        }
+      ],
+      "storyTitle": "Por qué existe",
+      "story": [
+        "Mis informes de seguridad hacen afirmaciones concretas y comprobables: límite de intentos, consultas parametrizadas, sesiones reforzadas, mensajería cifrada. Estaba cansado de las páginas de seguridad que afirman estas cosas en prosa sin ninguna forma de verificarlas, así que construí una aplicación real que las respalda en lugar de escribir otro párrafo sobre buenas prácticas.",
+        "De lo que más orgulloso estoy es de la bandeja de contacto. Tu mensaje se cifra en tu navegador con la Web Crypto API antes de enviarse, usando un par de claves cuya mitad privada nunca sale del almacenamiento local y está protegida por una clave derivada de mi propia contraseña de acceso. Puedo abrir phpMyAdmin, mirar las filas crudas de la base de datos y no ver más que texto cifrado. Solo vuelve a ser texto legible en mi navegador, después de que escribo mi contraseña.",
+        "A partir de ahí se amplía a un chat cifrado de extremo a extremo, con voz y vídeo por WebRTC (DTLS-SRTP, entre pares), en el que incluso la señalización para establecer la llamada se cifra igual que un mensaje. Los adjuntos también se cifran en el cliente, nombre de archivo incluido. El trabajo del servidor es solo guardar y retransmitir bytes que no puede leer.",
+        "Llegar hasta ahí exigió criptografía de verdad, que tenía que ser correcta. Envolver una clave AES de un solo uso con una clave pública RSA, y conseguir el relleno, el manejo del IV y la derivación de claves lo bastante bien como para descifrar el mensaje original, me costó varios intentos fallidos que producían basura en silencio. La mayor parte de la solución salió de leer la especificación de Web Crypto, no la primera respuesta de Stack Overflow."
+      ]
+    },
+    "security-assessment": {
+      "headline": "Una prueba de penetración completa, de cero información a root, documentada de principio a fin.",
+      "highlights": [
+        {
+          "label": "Reconocimiento",
+          "title": "Sin información previa",
+          "body": "Con solo una IP en una red virtual aislada, la enumeración con Nmap encontró tres puertos abiertos (FTP, SSH y HTTP). Todo lo demás partió de ahí."
+        },
+        {
+          "label": "Explotación",
+          "title": "Una puerta trasera real, usada de verdad",
+          "body": "La identificación de servicios reveló ProFTPD 1.3.3c, la versión cuyo código fuente distribuido llevaba una puerta trasera. El módulo correspondiente de Metasploit abrió una shell, y whoami devolvió root al primer intento."
+        },
+        {
+          "label": "Pruebas",
+          "title": "Cada paso capturado, no afirmado",
+          "body": "La captura de paquetes de Wireshark, la salida del exploit y el historial de comandos están en el informe. Es un recorrido con pruebas en cada paso, no un resumen que suena convincente."
+        }
+      ],
+      "storyTitle": "Qué cubrió realmente la evaluación",
+      "story": [
+        "La premisa era sencilla: aquí tienes una dirección IP en una red virtual aislada, aquí tienes una máquina de ataque con Kali Linux, averigua todo lo que puedas y mira hasta dónde llegas. Sin pistas ni conocimiento previo del objetivo.",
+        "El primer escaneo de Nmap encontró tres puertos abiertos, y un escaneo de servicios y versiones identificó el demonio FTP como ProFTPD 1.3.3c, la versión cuyo tarball de código fuente fue comprometido con una puerta trasera de ejecución de comandos. Metasploit tenía un módulo correspondiente; al ejecutarlo se abrió una shell con privilegios de root.",
+        "A partir de ahí la evaluación fue más allá de «conseguí una shell». Una captura de paquetes de una sesión FTP permitió recuperar credenciales en texto plano, lo que llevó a descifrar la contraseña de una cuenta que no era del sistema para demostrar el riesgo de reutilizar credenciales. El informe termina con medidas concretas: parchear el servicio FTP desactualizado, segmentar la red y dejar de reutilizar contraseñas entre cuentas.",
+        "Para mí el valor no fue «ejecuté una herramienta y funcionó». Fue unir los puntos: el reconocimiento te dice qué se está ejecutando, la identificación de versiones te dice qué es vulnerable, y la explotación solo funciona porque los dos primeros pasos se hicieron bien. Esa forma de pensar se nota hoy en cómo construyo y protejo software."
+      ]
+    },
+    "cnn-custom-dataset": {
+      "headline": "Una red neuronal convolucional entrenada desde cero, no ajustada a partir de un modelo preentrenado.",
+      "highlights": [
+        {
+          "label": "Arquitectura",
+          "title": "Construida, no prestada",
+          "body": "La CNN se diseñó y entrenó desde cero, sin backbone preentrenado, así que cada uno de sus pesos se aprendió solo con este conjunto de datos."
+        },
+        {
+          "label": "Resultados",
+          "title": "Más del 98 % de precisión en validación",
+          "body": "En tres clases (caras de gatos, perros y animales salvajes), la matriz de confusión es casi diagonal: apenas un puñado de errores de clasificación entre unas 1500 imágenes de validación."
+        },
+        {
+          "label": "Entrenamiento",
+          "title": "Observado, no supuesto",
+          "body": "La pérdida y la precisión se siguieron durante 15 épocas en los conjuntos de entrenamiento y validación, que es lo que realmente muestra si un modelo aprende o memoriza."
+        }
+      ],
+      "storyTitle": "Qué significa realmente «desde cero» aquí",
+      "story": [
+        "Para un trabajo de Visión por Computador y Reconocimiento de Patrones, el encargo era construir y entrenar una CNN con un conjunto de datos propio, en este caso imágenes de caras de gatos, perros y fauna salvaje al estilo de AFHQ. La restricción importante: nada de backbone preentrenado. Cada filtro convolucional aprendió sus pesos solo con este conjunto de datos, un ejercicio bastante más difícil que ajustar una ResNet.",
+        "Las curvas de entrenamiento me importan más que la precisión final. La pérdida de entrenamiento y la de validación bajan y se estabilizan juntas sin que la curva de validación se dispare hacia arriba, lo que indica que el modelo generalizó en lugar de memorizar. Llegar ahí significó entender de verdad la regularización y la división de datos, no lanzar más épocas y cruzar los dedos.",
+        "La matriz de confusión lo confirma. De unas 500 imágenes de validación por clase, la gran mayoría cae en la diagonal. La clase «salvaje» se confunde algo más con «perro» que los otros pares, lo cual tiene sentido: varias especies salvajes del conjunto tienen una estructura facial parecida a la del perro."
+      ]
+    },
+    "ans-hospital": {
+      "headline": "Sistema de gestión hospitalaria ANS, hecho para datos reales de pacientes, no una demo CRUD de juguete.",
+      "highlights": [
+        {
+          "label": "Acceso",
+          "title": "Cuentas de personal por roles",
+          "body": "Médicos, personal de admisión y administradores ven cada uno un panel distinto, impuesto en el servidor en cada petición, no solo escondido en la interfaz."
+        },
+        {
+          "label": "Integridad",
+          "title": "Historias clínicas normalizadas",
+          "body": "Ingresos, diagnósticos y facturación viven en un esquema bien normalizado, al que solo se accede mediante consultas parametrizadas. No hay SQL construido con cadenas en ninguna parte del código."
+        },
+        {
+          "label": "Validación",
+          "title": "En el servidor en cada escritura",
+          "body": "Cada formulario (registro, citas, introducción de diagnósticos, facturación) se vuelve a validar en el servidor, haya comprobado lo que haya comprobado el cliente."
+        }
+      ],
+      "storyTitle": "Por qué lo construí así",
+      "story": [
+        "Empezó como un proyecto universitario de Tecnologías Web junto a un compañero. Lo usé para practicar algo sobre lo que no paraba de leer pero nunca había hecho: una arquitectura MVC con una separación de roles real, no una comprobación de inicio de sesión espolvoreada sobre un script plano.",
+        "Los roles del personal tienen capacidades realmente distintas. Un médico puede introducir diagnósticos y actualizar historias clínicas, recepción registra pacientes y gestiona citas, y solo un administrador puede gestionar otras cuentas. Esa separación se impone en la capa de controladores en cada petición, no ocultando botones en la vista.",
+        "La mayor parte del tiempo se fue en las partes que suenan aburridas: un manejo de sesiones que sobrevive a una recarga sin filtrar estado entre roles, un esquema lo bastante normalizado para que actualizar un registro no pueda desincronizar otro en silencio, y una validación tan coherente que una petición mal formada enviada con curl se rechaza exactamente igual que un formulario mal rellenado.",
+        "Sigue siendo un proyecto de estudiante, no un sistema de producción conforme a HIPAA. Pero los hábitos que me dejó (consultas parametrizadas, comprobaciones de rol en cada acción de controlador, integridad de sesión) pasaron a todo lo que he construido después, incluida la Secure Auth Demo."
+      ]
+    },
+    "somapura-mahavihara": {
+      "headline": "Somapura Mahavihara: la recreación por ordenador de un monasterio de 1200 años.",
+      "highlights": [
+        {
+          "label": "Renderizado",
+          "title": "Construido directamente sobre OpenGL",
+          "body": "Sin motor de juego. El grafo de escena, la cámara y la iluminación están escritos a mano sobre OpenGL puro y FreeGLUT, así que cada decisión visual es una que tomé de forma explícita."
+        },
+        {
+          "label": "Escenas",
+          "title": "Varias vistas intercambiables",
+          "body": "Varias escenas distintas del complejo monástico, que se cambian con el teclado, cada una con su propio encuadre de cámara e iluminación."
+        },
+        {
+          "label": "Audio",
+          "title": "No es un render mudo",
+          "body": "Las escenas llevan sonido ambiente, así que es una experiencia que se recorre y no un visor de modelos estático."
+        }
+      ],
+      "storyTitle": "Por qué construir un renderizador en lugar de usar un motor de juego",
+      "story": [
+        "Somapura Mahavihara es Patrimonio de la Humanidad de la UNESCO en Bangladés y uno de los mayores monasterios budistas conocidos al sur del Himalaya. Reconstruir una estructura histórica real obliga a lidiar con proporciones, distribución e iluminación que tienen que verse bien, no solo renderizarse sin fallar.",
+        "Lo construí sobre OpenGL y FreeGLUT porque el objetivo era entender el propio pipeline de renderizado (transformaciones, matrices de cámara, modelos de iluminación), no la capa de abstracción de un motor. Las matrices que se ven limpias en un libro de texto lo son mucho menos cuando tu escena se dibuja al revés. No hay a quién culpar salvo a ti y a las matemáticas.",
+        "Es el proyecto más alejado del trabajo de seguridad, y precisamente por eso lo mantengo en la lista: es C++ real, terminado y nada trivial, en un campo completamente distinto."
+      ]
+    },
+    "dx-ball": {
+      "headline": "DX-Ball: un rompeladrillos que superó su propio prototipo.",
+      "highlights": [
+        {
+          "label": "Modos",
+          "title": "Cinco formas distintas de jugar",
+          "body": "Clásico para una partida equilibrada, Velocidad para el riesgo y la recompensa, Zen para sobrevivir con calma, Fuego rápido para el caos, y Gauntlet, donde la dificultad sube sin parar cuanto más aguantas."
+        },
+        {
+          "label": "Sistemas",
+          "title": "Potenciadores y puntuación que importan",
+          "body": "En plena partida aparecen potenciadores (vida extra, pala más ancha, bola más lenta, multiplicadores de puntuación, tiempo extra), cada uno con su propia señal visual, además de un multiplicador de combo por recogidas consecutivas."
+        },
+        {
+          "label": "Ajustes",
+          "title": "Configurable de verdad",
+          "body": "Color y radio de la bola, velocidad de la pala, sonido con control de volumen, un interruptor para las animaciones de los potenciadores y tema claro/oscuro, todo guardado entre sesiones."
+        }
+      ],
+      "storyTitle": "Por qué cinco modos en lugar de uno",
+      "story": [
+        "DX-Ball empezó como el clon de rompeladrillos que todo el mundo hace alguna vez: pala, bola, ladrillos, listo en una tarde. Lo que me hizo volver una y otra vez fue darme cuenta de que «mantener la bola en juego» admite mucha más variedad que una sola curva de dificultad.",
+        "Cada modo cambia las reglas de verdad, no solo un multiplicador de velocidad. Zen es deliberadamente indulgente, Fuego rápido apuesta por peligros frecuentes y Gauntlet sube la dificultad de forma continua, así que una sola partida pasa de fácil a realmente difícil sin cambiar de nivel.",
+        "Valió la pena hacer bien la pantalla de ajustes. El radio de la bola y la velocidad de la pala parecen valores menores, pero cambian cómo se siente un modo. Guardarlos, junto con la mejor puntuación de cada modo, es lo que lo convirtió en un pequeño juego de verdad y no en un script que se ejecuta una vez y se olvida."
+      ]
+    },
+    "mobile-shop-management": {
+      "headline": "Gestión de una tienda de móviles: una aplicación de escritorio para un problema que vi sufrir a alguien de verdad.",
+      "highlights": [
+        {
+          "label": "Inventario",
+          "title": "Móviles que entran, móviles que salen",
+          "body": "Añade existencias con modelo, precio y cantidad. La vista se actualiza al momento cuando se añaden, editan o venden registros."
+        },
+        {
+          "label": "Clientes",
+          "title": "Un registro de clientes real",
+          "body": "Lleva la cuenta de quién compró qué, guarda los datos de contacto y consulta el historial de un cliente sin rebuscar entre tiques de papel."
+        },
+        {
+          "label": "Protegido",
+          "title": "Borrado protegido por contraseña",
+          "body": "Eliminar un registro de inventario o de cliente exige introducir una contraseña, para que un clic equivocado en plena jornada no borre datos sin que nadie se dé cuenta."
+        }
+      ],
+      "storyTitle": "Por qué una aplicación de escritorio y no una web",
+      "story": [
+        "Se hizo para el día a día de una pequeña tienda de móviles: añadir existencias, registrar ventas, mantener una lista de clientes y no perder nada de eso por una hoja de cálculo que se cuelga. La tienda tiene un solo ordenador y el dueño quería algo que se abriera y funcionara sin más, así que una aplicación de Windows Forms tenía más sentido que una web.",
+        "La función a la que dediqué más cuidado es la que suena más menor: el borrado está protegido por contraseña. Un borrado accidental en una tarde con mucho movimiento es un problema real, así que eliminar cualquier cosa exige introducir la contraseña a propósito, en lugar de un diálogo de confirmación que se acepta en piloto automático.",
+        "Su alcance se limita deliberadamente a lo que la tienda necesitaba, en lugar de ser un sistema de punto de venta genérico. Ninguna función existe porque sonara impresionante construirla."
+      ]
+    },
+    "tourismo": {
+      "headline": "Tourismo: una aplicación de escritorio en Java creada para practicar la POO, no solo para usarla.",
+      "highlights": [
+        {
+          "label": "Flujo",
+          "title": "Inicio de sesión, registro, portada",
+          "body": "Un flujo de cuenta completo (autenticar a usuarios existentes, registrar a nuevos y llegar a una portada central), con cada paso como un módulo independiente y comprobable."
+        },
+        {
+          "label": "Contenido",
+          "title": "Ocho módulos de artículos",
+          "body": "Un sistema de artículos modular con ocho módulos de contenido separados, cada uno en su propia clase: composición en lugar de un bloque de contenido monolítico."
+        },
+        {
+          "label": "Estructura",
+          "title": "Un paquete por responsabilidad",
+          "body": "Paquetes separados para Articles, Homepage, LoginClass y Registration: la estructura que querrías en algo más grande, practicada a un tamaño que cabe en la cabeza."
+        }
+      ],
+      "storyTitle": "Por qué este trata de estructura y no de funciones",
+      "story": [
+        "Tourismo es modesto a propósito en lo funcional. El objetivo era practicar la estructura orientada a objetos, con paquetes separados para el inicio de sesión, el registro, la portada y el contenido de los artículos, en lugar de un script que lo hace todo.",
+        "Los ocho módulos de artículos existen como ocho clases, no como ocho filas en una base de datos ni ocho ramas if. Es una decisión deliberada, quizá algo sobrediseñada, porque el trabajo consistía en demostrar los principios de la POO y una estructura plana no lo habría mostrado.",
+        "Es más pequeño que los demás proyectos. Lo mantengo porque es un ejemplo limpio de una estructura de un paquete por responsabilidad aplicada con coherencia, un hábito que escala mucho mejor que el proyecto en el que lo aprendí."
+      ]
+    }
+  },
+  "security": {
+    "method": [
+      {
+        "step": "Planificar",
+        "body": "Diseñar las amenazas antes que el código. Trazar desde el principio los vectores de ataque, los flujos de datos y los controles de acceso."
+      },
+      {
+        "step": "Construir",
+        "body": "Bibliotecas verificadas, consultas parametrizadas, cifrado. Cada entrada se cuestiona; los valores por defecto son seguros."
+      },
+      {
+        "step": "Auditar",
+        "body": "Buscar fallos de lógica, inyección, secuestro de sesiones y canales laterales antes de publicar nada."
+      },
+      {
+        "step": "Mantener",
+        "body": "Aplicar parches, vigilar los registros, rotar credenciales y responder rápido a los incidentes."
+      }
+    ],
+    "pillars": {
+      "authentication": {
+        "title": "Autenticación",
+        "tagline": "Verificado antes de que pase nada más.",
+        "statement": "Inicios de sesión con límite de intentos, un CAPTCHA que no se puede saltar ocultándolo y sesiones que se renuevan con cada cambio de privilegios. La autenticación no es un formulario que da el trabajo por hecho en cuanto coincide una contraseña; se aplica en el servidor, siempre, de la misma manera.",
+        "controls": [
+          {
+            "label": "Protección",
+            "title": "Límite de intentos",
+            "body": "Los ataques de fuerza bruta se frenan. Cinco inicios de sesión fallidos bloquean la cuenta temporalmente."
+          },
+          {
+            "label": "Sesiones",
+            "title": "Integridad de sesión",
+            "body": "Los tokens caducan, se renuevan al cambiar de privilegios y se borran por completo al cerrar sesión."
+          },
+          {
+            "label": "Acceso",
+            "title": "Acceso por roles",
+            "body": "Cada tipo de cuenta ve solo lo que tiene permitido, comprobado en el controlador en cada petición."
+          }
+        ],
+        "conviction": "Trato la autenticación como un contrato, no como una casilla. Si tu cuenta existe, está defendida."
+      },
+      "validation": {
+        "title": "Validación",
+        "tagline": "Nada llega a la base de datos sin revisar.",
+        "statement": "Cada campo se vuelve a verificar en el servidor, cada consulta está parametrizada y cada carácter que pudiera pasar por un script se escapa antes de guardarse o mostrarse. No hay ni un solo atajo que confíe en el cliente en todo el recorrido.",
+        "controls": [
+          {
+            "label": "Servidor",
+            "title": "Reverificado en el servidor",
+            "body": "Cada entrada se vuelve a comprobar y sanear antes de cualquier operación en la base de datos, revise lo que revise el cliente."
+          },
+          {
+            "label": "Inyección",
+            "title": "Consultas parametrizadas",
+            "body": "La entrada del usuario nunca se concatena en el SQL, así que la inyección no tiene por dónde entrar."
+          },
+          {
+            "label": "XSS",
+            "title": "Escapado de salida",
+            "body": "Los caracteres especiales se escapan, para que ningún script se ejecute desde datos guardados o mostrados."
+          }
+        ],
+        "conviction": "La validación no es una cortesía, es una barrera. Cada campo se cuestiona y cada envío se pone a prueba."
+      },
+      "integrity": {
+        "title": "Integridad de datos",
+        "tagline": "Registros que no pueden desviarse en silencio.",
+        "statement": "Tipos de esquema estrictos, restricciones que aplica la propia base de datos y claves foráneas que actúan en cascada en lugar de dejar filas huérfanas. La exactitud no se comprueba a posteriori; la estructura no permite que se rompa.",
+        "controls": [
+          {
+            "label": "Esquema",
+            "title": "Diseño estricto",
+            "body": "Cada campo tiene tipos, longitudes y reglas definidos. Los datos mal formados se rechazan en la frontera."
+          },
+          {
+            "label": "Consultas",
+            "title": "Seguridad parametrizada",
+            "body": "Una construcción cuidadosa de las consultas no deja a la inyección SQL ningún camino hacia la base de datos."
+          },
+          {
+            "label": "Restricciones",
+            "title": "Impuestas por la base de datos",
+            "body": "Las claves y restricciones mantienen los registros coherentes aunque el código de la aplicación tenga un mal día."
+          }
+        ],
+        "conviction": "Ni el descuido, ni los atajos, ni las prácticas sin verificar pueden poner tus datos en riesgo. Eso no se negocia."
+      },
+      "messaging": {
+        "title": "Mensajería cifrada",
+        "tagline": "Cerrada por diseño, no por promesa.",
+        "statement": "Los mensajes, las llamadas de voz y vídeo y los archivos adjuntos se cifran de extremo a extremo por defecto, sin ningún interruptor que recordar. No «cifrado en reposo», ni «cifrado en nuestros servidores, que aun así podemos leer»: cifrado antes de salir de tu dispositivo y descifrado solo en el de la otra persona.",
+        "controls": [
+          {
+            "label": "Texto",
+            "title": "RSA-OAEP + AES-256-GCM",
+            "body": "Cada mensaje recibe una clave AES nueva, envuelta en el navegador con la clave pública RSA del destinatario antes de hacer ninguna petición. La base de datos solo guarda texto cifrado."
+          },
+          {
+            "label": "Llamadas",
+            "title": "DTLS-SRTP, entre pares",
+            "body": "El audio y el vídeo viajan directamente entre navegadores por WebRTC, y la señalización para establecer la llamada también se cifra como un mensaje."
+          },
+          {
+            "label": "Archivos",
+            "title": "Adjuntos, la misma garantía",
+            "body": "Los archivos se cifran en el cliente antes de subirse, incluido el nombre. El servidor puede confirmar que un archivo existe, no qué es."
+          }
+        ],
+        "conviction": "Puedo abrir phpMyAdmin yo mismo, que soy quien lo construyó, y no leer nada. No es una política que prometa cumplir; es lo único que el código sabe hacer."
+      }
+    },
+    "eyebrow": "Seguridad desde el diseño",
+    "title": "La seguridad es parte del diseño, <muted>desde el primer campo del formulario hasta el último registro guardado.</muted>",
+    "lede": "La ciberseguridad es mi especialidad. Cada afirmación de abajo está implementada en la Secure Auth Demo, y las cabeceras de este sitio se pueden auditar en vivo en los Labs.",
+    "pillarsLabel": "Pilares de seguridad",
+    "deepDive": "En detalle · {title}",
+    "seeIt": "Verlo funcionando en la Secure Auth Demo"
+  },
+  "defense": {
+    "layers": {
+      "tls": {
+        "name": "HTTPS + HSTS",
+        "what": "Todo viaja cifrado, y los navegadores saben que aquí nunca deben intentar HTTP sin cifrar: los dominios .app vienen precargados con HSTS, y además hay una cabecera de dos años."
+      },
+      "csp": {
+        "name": "Content Security Policy",
+        "what": "Un nonce nuevo en cada respuesta. Solo los scripts y estilos propios del sitio lo llevan, así que el código inyectado nunca se ejecuta."
+      },
+      "headers": {
+        "name": "Cabeceras de seguridad",
+        "what": "Sin incrustación en frames, sin detección de MIME, una política de referente estricta, ventanas y recursos aislados, y las API potentes del navegador desactivadas."
+      },
+      "origin": {
+        "name": "Comprobación de mismo origen",
+        "what": "El endpoint de contacto solo acepta peticiones cuyo Origin es este sitio. Las Server Actions reciben la misma comprobación de Next.js."
+      },
+      "rate": {
+        "name": "Límite de peticiones",
+        "what": "Diez intentos por minuto y dirección. IPv6 se cuenta por /64, así que cambiar de dirección dentro de una misma red no lo reinicia."
+      },
+      "bot": {
+        "name": "Verificación de bots",
+        "what": "Cloudflare Turnstile: un desafío invisible que un navegador real supera y un script no."
+      },
+      "token": {
+        "name": "Token de formulario firmado",
+        "what": "El formulario lleva un token de un solo uso firmado con HMAC por la página que lo sirvió, válido desde 2,5 segundos hasta 2 horas después de cargarla."
+      },
+      "sanitise": {
+        "name": "Saneamiento + esquema",
+        "what": "DOMPurify elimina el marcado, un esquema Zod estricto rechaza campos desconocidos y limita longitudes, y un campo trampa oculto atrapa a los bots que rellenan formularios."
+      },
+      "quota": {
+        "name": "Cuota de envío",
+        "what": "Como máximo 3 correos cada 10 minutos desde una misma dirección, y 20 por hora en todo el sitio."
+      },
+      "inbox": {
+        "name": "Bandeja de entrada",
+        "what": "Lo que llega hasta aquí entra como texto plano escapado, enviado a través del relé de correo."
+      }
+    },
+    "attacks": {
+      "downgrade": {
+        "name": "Degradar a HTTP",
+        "why": {
+          "tls": "El navegador rechaza HTTP sin cifrar para este dominio, así que en la red no hay ninguna petición sin cifrar que leer o alterar."
+        }
+      },
+      "xss": {
+        "name": "Inyectar un script",
+        "why": {
+          "csp": "El <script> inyectado no lleva el nonce de esta respuesta, así que el navegador se niega a ejecutarlo."
+        }
+      },
+      "framing": {
+        "name": "Incrustar el sitio en un frame",
+        "why": {
+          "headers": "frame-ancestors 'none' y X-Frame-Options: DENY: el navegador no dibuja este sitio dentro de la página de otro, así que no hay nada que superponer ni con qué hacer clickjacking."
+        }
+      },
+      "csrf": {
+        "name": "Envío de formulario entre sitios",
+        "why": {
+          "origin": "La petición viene de la página de otro sitio, su cabecera Origin lo delata y el endpoint responde 403 antes de leer el cuerpo."
+        }
+      },
+      "flood": {
+        "name": "Inundar el formulario",
+        "why": {
+          "rate": "Tras diez intentos en un minuto, esa dirección recibe 429 Too Many Requests hasta que la ventana se recarga."
+        }
+      },
+      "bot": {
+        "name": "Bot automatizado",
+        "why": {
+          "bot": "El envío no tiene token de Turnstile, porque solo una sesión de navegador real consigue uno.",
+          "token": "Un script que envía directamente no tiene token firmado, uno reutilizado se rechaza como repetido, y cualquier envío en los 2,5 segundos posteriores a la carga es demasiado rápido para una persona.",
+          "rate": "Turnstile y los tokens de formulario están desactivados en este despliegue, así que lo frena el límite: diez intentos por minuto y dirección, y después la cuota de envío limita lo que llega a la bandeja."
+        }
+      },
+      "html": {
+        "name": "Colar HTML en un mensaje",
+        "why": {
+          "sanitise": "El marcado se elimina antes de comprobar o guardar nada, y el correo se construye con texto escapado, así que nada se renderiza en la bandeja de entrada."
+        }
+      },
+      "spray": {
+        "name": "Spam desde muchas direcciones",
+        "why": {
+          "quota": "Participen las direcciones que participen, el sitio envía como máximo 20 correos por hora en total."
+        }
+      }
+    },
+    "outcome": {
+      "Blocked": "Bloqueado en la capa {n} · {layer}",
+      "Throttled": "Frenado en la capa {n} · {layer}",
+      "Capped": "Limitado en la capa {n} · {layer}"
+    },
+    "reached": "Llegó a la bandeja de entrada",
+    "noStop": "Nada lo detiene en este despliegue: se está sirviendo sin la capa pensada para ello.",
+    "passedOff": "Pasó; desactivadas aquí: {layers}",
+    "tryAttack": "Prueba un ataque",
+    "clear": "Borrar el ataque",
+    "inFlight": "{attack} → en curso…",
+    "pathLabel": "Ruta de la petición · {count} capas",
+    "heading": "Entre el internet abierto y mi bandeja de entrada.",
+    "intro": "Desplázate para recorrer la pila, o envía un ataque a través de ella y mira qué capa lo detiene. Las placas con borde discontinuo son defensas desactivadas en este despliegue.",
+    "live": "{attack}: {outcome}. {why}",
+    "liveReached": "{attack}: llegó a la bandeja de entrada.",
+    "state": {
+      "unknown": "desconocido",
+      "checking": "comprobando",
+      "offHttp": "desactivado aquí (http)",
+      "off": "desactivado aquí",
+      "shared": "activo · almacén compartido",
+      "perInstance": "activo · por instancia",
+      "on": "activo"
+    }
+  },
+  "skills": {
+    "groups": {
+      "ai": "IA / visión",
+      "web": "Arquitectura web",
+      "systems": "Sistemas y datos",
+      "security": "Seguridad"
+    },
+    "eyebrow": "Grafo neuronal de habilidades",
+    "title": "El stack es una red, <muted>no una lista.</muted>",
+    "lede": "PyTorch alimenta a EfficientNet, EfficientNet alimenta a TinyML, TinyML necesita C++, y C++ y OpenGL llevan directamente a WebGL. Pasa el cursor por un nodo para ver con qué habilidades se conecta.",
+    "connected": "Conectado con",
+    "inspector": "Inspector de nodos",
+    "inspectorHint": "Pasa el cursor por un nodo o recórrelos con Tab para seguir cómo una habilidad conecta investigación e ingeniería. El grafo es una simulación de fuerzas en vivo: las disciplinas agrupan sus habilidades en clústeres y los enlaces compartidos las mantienen unidas.",
+    "depth": "Nivel {weight} de 3",
+    "graphStats": "{nodes} nodos · {edges} enlaces",
+    "labels": {
+      "Computer Vision": "Visión por computador",
+      "Threat modelling": "Modelado de amenazas",
+      "Network forensics": "Análisis forense de redes",
+      "Applied cryptography": "Criptografía aplicada"
+    }
+  },
+  "meta": {
+    "about": "Quién es Md. Faizal Alvi Sarker: su historia, su trayectoria académica y de méritos, credenciales verificadas y un mapa 3D de habilidades.",
+    "labs": "Tres labs prácticos que se ejecutan en tu navegador: un entorno de reglas de firewall, un explorador de confianza de modelos y una auditoría en vivo de las cabeceras de seguridad de este sitio.",
+    "research": "Investigación en visión por computador, genómica del cáncer y seguridad de redes, sincronizada desde DataCite y OpenAlex, con referencias para copiar.",
+    "builds": "Ocho casos de estudio con informes, capturas y código fuente, además de un feed en vivo de todo lo demás en GitHub.",
+    "security": "Cómo se defiende este sitio en profundidad: nonces CSP por petición, cabeceras reforzadas, límite de peticiones, verificación de bots, tokens de formulario firmados y saneamiento.",
+    "contact": "Escríbeme sobre prácticas, ayudantías de investigación y colaboraciones, a través de un canal con límite de peticiones, verificación de bots y saneamiento."
+  },
+  "project": {
+    "allBuilds": "Todos los proyectos",
+    "type": "Tipo",
+    "language": "Lenguaje",
+    "updated": "Actualizado",
+    "stack": "Stack",
+    "viewSource": "Ver código fuente",
+    "liveDemo": "Probar la demo en vivo",
+    "highlights": "Puntos clave",
+    "screenshots": "Capturas de pantalla",
+    "looksLike": "Cómo se ve en realidad",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "more": "Más proyectos",
+    "cta": "¿Quieres algo así? Escríbeme"
+  },
+  "ui": {
+    "display": {
+      "button": "Ajustes de pantalla",
+      "title": "Pantalla",
+      "close": "Cerrar ajustes de pantalla",
+      "readable": "Fuente legible",
+      "readableHint": "Sans-serif del sistema, sin espaciado entre letras",
+      "motion": "Movimiento reducido",
+      "motionHint": "Detiene el desplazamiento suave, WebGL y las animaciones",
+      "contrast": "Alto contraste",
+      "contrastHint": "Texto y bordes más brillantes, sin grano"
+    },
+    "sound": {
+      "mute": "Silenciar los sonidos de la interfaz",
+      "enable": "Activar los sonidos de la interfaz",
+      "on": "Sonido activado",
+      "off": "Sonido desactivado"
+    },
+    "intro": {
+      "boot": "ador-os · boot",
+      "skip": "haz clic o pulsa Esc para saltar"
+    },
+    "clock": {
+      "zone": "Dhaka · UTC+6",
+      "awake": "Horario laboral: respuesta en menos de un día",
+      "asleep": "Fuera de horario: respuesta mañana"
+    },
+    "notFound": {
+      "tag": "señal perdida · 404",
+      "title": "Este nodo no está en el grafo.",
+      "back": "← Volver a la base"
+    },
+    "portrait": {
+      "faceLock": "ROSTRO FIJADO",
+      "hover": "PASA EL CURSOR PARA ESCANEAR",
+      "scanning": "ESCANEANDO",
+      "visual2d": "MODO VISUAL · 2D",
+      "mask": {
+        "idle": "MÁSCARA · EN ESPERA",
+        "segmenting": "MÁSCARA · SEGMENTANDO",
+        "ready": "MÁSCARA · FIJADA",
+        "unavailable": "MÁSCARA · SIN CONEXIÓN"
+      },
+      "subject": "SUJETO 01 · DHAKA"
     }
   }
 }

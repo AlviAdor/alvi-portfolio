@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { scrollBus } from "@/lib/scroll";
 import { greetings, site } from "@/lib/site";
@@ -16,6 +17,8 @@ const HOLD_MS = 2600;
  * should play, so returning visitors never see a flash of it.
  */
 export default function Intro() {
+  const t = useTranslations("ui.intro");
+  const ts = useTranslations("site");
   const [i, setI] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const done = useRef(false);
@@ -62,17 +65,17 @@ export default function Intro() {
       className={`intro-overlay fixed inset-0 z-[80] place-items-center bg-abyss transition-[opacity,filter] duration-700 ${leaving ? "pointer-events-none opacity-0 blur-sm" : "opacity-100"}`}
     >
       <div className="text-center">
-        <p className="font-mono text-[10px] tracking-[0.3em] text-faint uppercase">ador-os · boot</p>
+        <p className="font-mono text-[10px] tracking-[0.3em] text-faint uppercase">{t("boot")}</p>
         <p className="mt-6 min-h-[1.2em] text-5xl font-semibold tracking-tight transition-colors duration-200 sm:text-7xl" style={{ color: ACCENTS[i % ACCENTS.length] }}>
           {greetings[i]}
         </p>
         <p className="mt-6 font-mono text-[11px] tracking-[0.2em] text-mute uppercase">
-          {site.handle} · {site.roles[0]}
+          {site.handle} · {(ts.raw("roles") as string[])[0]}
         </p>
         <div className="mx-auto mt-10 h-px w-48 overflow-hidden bg-line">
           <div className="intro-progress h-full bg-neon" />
         </div>
-        <p className="mt-6 font-mono text-[10px] text-faint">click or press esc to skip</p>
+        <p className="mt-6 font-mono text-[10px] text-faint">{t("skip")}</p>
       </div>
     </div>
   );

@@ -139,7 +139,7 @@ export default function Hero() {
           </div>
 
           {/* mode toggle */}
-          <div data-hero-fade role="group" aria-label="Scene mode" className="mt-8 inline-flex w-fit gap-1 border border-line p-1">
+          <div data-hero-fade role="group" aria-label={t("sceneMode")} className="mt-8 inline-flex w-fit gap-1 border border-line p-1">
             {modes.map(({ id, icon: Icon, label, desc }) => (
               <button
                 key={id}
@@ -155,7 +155,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div data-hero-fade className="hidden lg:block">
+        <div data-hero-fade>
           <SecurityStatus />
         </div>
       </div>

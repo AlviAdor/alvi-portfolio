@@ -61,7 +61,7 @@ const DIRECTION: Record<string, Direction> = {
 
 interface Shot {
   id: string;
-  title: string | null;
+  /** Case study the artefact comes from; its title is messages → projects.<slug>.title. */
   slug: string | null;
   src: string | null;
   ar: number;
@@ -72,8 +72,8 @@ interface Shot {
 }
 
 const SHOTS: Shot[] = [
-  ...evidenceChapters.map((c) => ({ id: c.id, title: c.title, slug: c.slug, src: c.shot.src, ar: c.shot.width / c.shot.height, detail: c.detail, plot: c.plot, figure: c.figure, readout: c.readout })),
-  { id: "languages", title: null, slug: null, src: null, ar: 1.6, detail: [0.5, 0.5], plot: false, figure: { value: locales.length } },
+  ...evidenceChapters.map((c) => ({ id: c.id, slug: c.slug, src: c.shot.src, ar: c.shot.width / c.shot.height, detail: c.detail, plot: c.plot, figure: c.figure, readout: c.readout })),
+  { id: "languages", slug: null, src: null, ar: 1.6, detail: [0.5, 0.5], plot: false, figure: { value: locales.length } },
 ];
 
 // timeline, in seconds of film
@@ -166,6 +166,7 @@ function Languages() {
 
 export default function Hypermotion() {
   const t = useTranslations("proof");
+  const tp = useTranslations("projects");
   const reducedPref = useSceneStore((s) => s.reducedMotion);
 
   const track = useRef<HTMLDivElement>(null);
@@ -383,11 +384,12 @@ export default function Hypermotion() {
     }
   }, []);
 
+  const caseTitle = (shot: Shot | undefined) => (shot?.slug ? tp(`${shot.slug}.title`) : null);
   const titleOf = (i: number) => {
     if (i === 0) return t("hookA");
     if (i === CHAPTERS.length - 1) return t("endA");
     const shot = SHOTS[i - 1];
-    return shot?.title ?? t(`claims.${shot?.id ?? "languages"}`);
+    return caseTitle(shot) ?? t(`claims.${shot?.id ?? "languages"}`);
   };
   const current = SHOTS[active - 1];
   const caseLink = "inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-ink uppercase transition-colors hover:text-neon";
@@ -398,10 +400,10 @@ export default function Hypermotion() {
       {SHOTS.map((shot) => (
         <li key={shot.id}>
           {figureText(shot.figure)} {t(`claims.${shot.id}`)}
-          {shot.slug && shot.title && (
+          {shot.slug && (
             <>
               {" "}
-              <Link href={`/projects/${shot.slug}`}>{t("openCase", { title: shot.title })}</Link>
+              <Link href={`/projects/${shot.slug}`}>{t("openCase", { title: caseTitle(shot) ?? "" })}</Link>
             </>
           )}
         </li>
@@ -432,8 +434,8 @@ export default function Hypermotion() {
             );
             return (
               <li key={shot.id} data-reveal="flip" className="glass noise overflow-hidden">
-                {shot.slug && shot.title ? (
-                  <Link href={`/projects/${shot.slug}`} aria-label={t("openCase", { title: shot.title })} className="block transition-colors hover:bg-white/[0.02]">
+                {shot.slug ? (
+                  <Link href={`/projects/${shot.slug}`} aria-label={t("openCase", { title: caseTitle(shot) ?? "" })} className="block transition-colors hover:bg-white/[0.02]">
                     {body}
                   </Link>
                 ) : (
@@ -579,9 +581,9 @@ export default function Hypermotion() {
               </ol>
               <div className="hidden w-56 shrink-0 justify-end md:flex">
                 {active === 0 && <span className="font-mono text-[10px] tracking-[0.16em] text-faint uppercase">{t("hint")}</span>}
-                {current?.slug && current.title && (
-                  <Link href={`/projects/${current.slug}`} aria-label={t("openCase", { title: current.title })} className={caseLink}>
-                    {current.title} <ArrowUpRight className="size-3.5" aria-hidden />
+                {current?.slug && (
+                  <Link href={`/projects/${current.slug}`} aria-label={t("openCase", { title: caseTitle(current) ?? "" })} className={caseLink}>
+                    {caseTitle(current)} <ArrowUpRight className="size-3.5" aria-hidden />
                   </Link>
                 )}
               </div>

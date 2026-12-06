@@ -75,7 +75,7 @@ export default function FirewallLab() {
                 }}
                 className="w-full bg-transparent text-ink outline-none placeholder:text-faint"
               />
-              <button type="button" onClick={() => remove(r.id)} aria-label="Remove rule" className="text-faint hover:text-flare">
+              <button type="button" onClick={() => remove(r.id)} aria-label={t("removeRule")} className="text-faint hover:text-flare">
                 <Trash2 className="size-3.5" />
               </button>
             </div>
@@ -121,11 +121,11 @@ export default function FirewallLab() {
           <div>
             <p className="font-mono text-[10px] tracking-[0.18em] text-faint uppercase">{t("scoreTitle")}</p>
             <p className="mt-1 text-sm text-ink">
-              <span className="text-lg font-semibold">{score.correct}</span> {t("aligned", { total: score.total })}
+              {t.rich("aligned", { correct: score.correct, total: score.total, score: (chunks) => <span className="text-lg font-semibold">{chunks}</span> })}
             </p>
             {score.overExposed > 0 ? (
               <p className="mt-1 text-xs text-flare">
-                {score.overExposed} {t("exposed")} — {t("exposedHint")}
+                {t("exposed", { count: score.overExposed })} — {t("exposedHint")}
               </p>
             ) : (
               <p className="mt-1 text-xs text-signal">{t("clean")}</p>
