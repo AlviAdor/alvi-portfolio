@@ -1,7 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import Hero from "@/components/sections/Hero";
+import Hypermotion from "@/components/sections/Hypermotion";
 import Portals from "@/components/sections/Portals";
-import Proof from "@/components/sections/Proof";
 import { routing } from "@/i18n/routing";
 import { site } from "@/lib/site";
 
@@ -31,7 +31,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <main id="main">
       <Hero />
-      <Proof />
+      <Hypermotion />
       <Portals />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </main>

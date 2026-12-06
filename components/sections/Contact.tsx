@@ -137,7 +137,7 @@ export default function Contact() {
       />
 
       <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
-        <form ref={formRef} action={action} onSubmit={onSubmit} noValidate data-reveal className="glass-strong noise relative p-6 sm:p-9">
+        <form ref={formRef} action={action} onSubmit={onSubmit} noValidate data-reveal="flip" className="glass-strong noise relative p-6 sm:p-9">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
             <span>{encrypting ? t("channelE2e") : t("channelStd")}</span>
             <span className={busy ? "text-neon" : "text-signal"}>{busy ? (e2e.status === "sending" ? t("encrypting") : t("transmitting")) : t("ready")}</span>
@@ -228,7 +228,7 @@ export default function Contact() {
         </form>
 
         <aside className="flex flex-col gap-4">
-          <div data-reveal className="glass p-6">
+          <div data-reveal="flip" className="glass p-6">
             <DhakaClock />
           </div>
           <div data-reveal className="flex flex-col gap-3">

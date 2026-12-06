@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import CommitMatrix from "@/components/ui/CommitMatrix";
 import SectionHeading from "@/components/ui/SectionHeading";
 import TiltCard from "@/components/ui/TiltCard";
+import ProjectRing from "@/components/scenes/ProjectRing";
 import { ago, LANG_COLOR } from "@/lib/format";
 import { caseStudyRepos, categoryLabel, projects, type Project } from "@/lib/projects";
 import type { GitHubData, RepoSummary } from "@/lib/types";
@@ -85,20 +86,41 @@ export default function Builds({ data }: { data: GitHubData }) {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {featured.map((p) => (
-          <div key={p.slug} data-reveal data-velocity="0.5">
-            <ProjectCard project={p} live={p.repo ? byRepo.get(p.repo) : undefined} now={now} large />
-          </div>
-        ))}
-      </div>
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {others.map((p) => (
-          <div key={p.slug} data-reveal data-velocity="0.5">
-            <ProjectCard project={p} live={p.repo ? byRepo.get(p.repo) : undefined} now={now} large={false} />
-          </div>
-        ))}
-      </div>
+      <ProjectRing
+        projects={projects}
+        fallback={
+          <>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {featured.map((p) => (
+                <div key={p.slug} data-reveal data-velocity="0.5">
+                  <ProjectCard project={p} live={p.repo ? byRepo.get(p.repo) : undefined} now={now} large />
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {others.map((p) => (
+                <div key={p.slug} data-reveal data-velocity="0.5">
+                  <ProjectCard project={p} live={p.repo ? byRepo.get(p.repo) : undefined} now={now} large={false} />
+                </div>
+              ))}
+            </div>
+          </>
+        }
+      />
+
+      {/* every case study as a plain link, for scanning and for assistive tech */}
+      <nav aria-label="All case studies" className="mt-12">
+        <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+          {projects.map((p) => (
+            <li key={p.slug} className="border-b border-line">
+              <Link href={`/projects/${p.slug}`} className="group flex items-baseline justify-between gap-3 py-3 text-sm text-ink transition-colors hover:text-neon">
+                {p.title}
+                <span className="shrink-0 font-mono text-[10px] tracking-[0.14em] text-faint uppercase group-hover:text-neon">{categoryLabel[p.category]}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div data-reveal className="mt-16">
         <CommitMatrix days={data.activity} weeks={data.weeks} total={data.totalCommits} source={data.activitySource} />

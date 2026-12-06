@@ -27,7 +27,7 @@ export default function Portals() {
       </h2>
       <ul className="mt-12 grid gap-4 [perspective:1600px] sm:grid-cols-2 lg:grid-cols-3">
         {PORTALS.map(({ key, href, icon: Icon }) => (
-          <li key={key} data-reveal>
+          <li key={key} data-reveal="flip">
             <TiltCard max={7} className="h-full">
               <Link
                 href={href}

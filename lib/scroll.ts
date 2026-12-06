@@ -32,6 +32,19 @@ export const scrollBus = {
     if (lenis) lenis.scrollTo(lenis.scroll + delta, { immediate: true, force: true });
     else window.scrollBy({ top: delta, behavior: "instant" });
   },
+  /**
+   * Scroll to `top` at a constant speed over `seconds`: a scrubbed timeline
+   * then plays like a film. Returns false without smooth scrolling.
+   */
+  play(top: number, seconds: number, onDone?: () => void) {
+    if (!lenis) return false;
+    lenis.scrollTo(top, { duration: seconds, easing: (t: number) => t, force: true, onComplete: () => onDone?.() });
+    return true;
+  },
+  /** Stop a programmatic scroll where it is. */
+  halt() {
+    if (lenis) lenis.scrollTo(lenis.scroll, { immediate: true, force: true });
+  },
   stop() {
     lenis?.stop();
   },
