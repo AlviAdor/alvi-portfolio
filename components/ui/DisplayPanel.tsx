@@ -83,7 +83,9 @@ export default function DisplayPanel() {
   ];
 
   return (
-    <div className="relative">
+    // on phones the panel is placed against the (full-width) navigation bar
+    // rather than this button, so it spans the screen instead of running off it
+    <div className="relative max-sm:static">
       <button
         ref={trigger}
         type="button"
@@ -106,7 +108,7 @@ export default function DisplayPanel() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-11 right-0 w-72 border border-line bg-panel p-5 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9)]"
+            className="absolute top-11 right-0 w-72 border border-line bg-panel p-5 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9)] max-sm:inset-x-5 max-sm:top-[4.5rem] max-sm:max-h-[calc(100svh-5.5rem)] max-sm:w-auto max-sm:overflow-y-auto max-sm:overscroll-contain"
           >
             <div className="mb-4 flex items-center justify-between">
               <p className="font-mono text-[10px] tracking-[0.2em] text-neon uppercase">{t("title")}</p>

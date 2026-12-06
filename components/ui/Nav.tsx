@@ -70,64 +70,81 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${scrolled || open ? "border-b border-line bg-obsidian/95 shadow-[0_20px_60px_-30px_rgb(0_0_0/0.9)] backdrop-blur-md" : "border-b border-transparent"}`}>
-      <nav aria-label={t("primary")} className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href="/" onClick={() => playCue("click")} className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase" aria-current={pathname === "/" ? "page" : undefined}>
-          <span className="grid size-8 place-items-center border border-neon/50 text-neon">AA</span>
-          <span className="hidden text-ink xl:inline">{site.handle}</span>
-        </Link>
-
-        <ul className="hidden items-center gap-8 lg:flex">
-          {NAV_LINKS.map(([key, href]) => {
-            const active = isActive(pathname, href);
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  onClick={() => playCue("click")}
-                  onMouseEnter={() => playCue("hover")}
-                  aria-current={active ? "page" : undefined}
-                  className={`relative font-mono text-[11px] tracking-[0.16em] uppercase transition-colors ${active ? "text-neon" : "text-mute hover:text-ink"}`}
-                >
-                  {t(key)}
-                  <span className={`absolute -bottom-1.5 left-0 h-px bg-neon transition-all duration-500 ${active ? "w-full" : "w-0"}`} />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="flex items-center gap-3 sm:gap-4">
-          <LanguageSwitcher compact />
-          <DisplayPanel />
-          <button
-            type="button"
-            onClick={() => setTerminalOpen(true)}
-            className="flex h-8 items-center gap-2 border border-line px-3 font-mono text-[11px] tracking-[0.14em] text-ink uppercase transition-colors hover:border-neon hover:text-neon"
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${scrolled || open ? "border-b border-line bg-obsidian/95 shadow-[0_20px_60px_-30px_rgb(0_0_0/0.9)] backdrop-blur-md" : "border-b border-transparent"}`}
+      >
+        <nav aria-label={t("primary")} className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+          <Link
+            href="/"
+            onClick={() => playCue("click")}
+            className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase"
+            aria-current={pathname === "/" ? "page" : undefined}
           >
-            <SquareTerminal className="size-3.5" aria-hidden />
-            <span className="hidden sm:inline">{t("terminal")}</span>
-            <kbd className="hidden text-faint xl:inline">`</kbd>
-          </button>
-          <button
-            ref={toggle}
-            type="button"
-            onClick={() => {
-              playCue(open ? "close" : "open");
-              setOpen((v) => !v);
-            }}
-            aria-expanded={open}
-            aria-controls="site-menu"
-            aria-label={open ? tc("close") : t("menu")}
-            className="grid size-8 place-items-center border border-line text-ink transition-colors hover:border-neon hover:text-neon lg:hidden"
-          >
-            {open ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
-          </button>
-        </div>
-      </nav>
+            <span className="grid size-8 place-items-center border border-neon/50 text-neon">AA</span>
+            <span className="hidden text-ink xl:inline">{site.handle}</span>
+          </Link>
 
+          <ul className="hidden items-center gap-8 lg:flex">
+            {NAV_LINKS.map(([key, href]) => {
+              const active = isActive(pathname, href);
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    onClick={() => playCue("click")}
+                    onMouseEnter={() => playCue("hover")}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative font-mono text-[11px] tracking-[0.16em] uppercase transition-colors ${active ? "text-neon" : "text-mute hover:text-ink"}`}
+                  >
+                    {t(key)}
+                    <span className={`absolute -bottom-1.5 left-0 h-px bg-neon transition-all duration-500 ${active ? "w-full" : "w-0"}`} />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex items-center gap-3 sm:gap-4">
+            <LanguageSwitcher compact />
+            <DisplayPanel />
+            <button
+              type="button"
+              onClick={() => setTerminalOpen(true)}
+              className="flex h-8 items-center gap-2 border border-line px-3 font-mono text-[11px] tracking-[0.14em] text-ink uppercase transition-colors hover:border-neon hover:text-neon"
+            >
+              <SquareTerminal className="size-3.5" aria-hidden />
+              <span className="hidden sm:inline">{t("terminal")}</span>
+              <kbd className="hidden text-faint xl:inline">`</kbd>
+            </button>
+            <button
+              ref={toggle}
+              type="button"
+              onClick={() => {
+                playCue(open ? "close" : "open");
+                setOpen((v) => !v);
+              }}
+              aria-expanded={open}
+              aria-controls="site-menu"
+              aria-label={open ? tc("close") : t("menu")}
+              className="grid size-8 place-items-center border border-line text-ink transition-colors hover:border-neon hover:text-neon lg:hidden"
+            >
+              {open ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* a sibling of the header, not a child: the bar's backdrop blur would
+          otherwise become the containing block of this fixed panel and
+          squeeze it into the bar's 64px */}
       {open && (
-        <div ref={panel} id="site-menu" className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-line bg-abyss/97 px-5 pt-8 pb-12 sm:px-8 lg:hidden" data-lenis-prevent>
+        <div
+          ref={panel}
+          id="site-menu"
+          className="fixed inset-x-0 top-16 bottom-0 z-[39] overflow-y-auto overscroll-contain border-t border-line bg-abyss px-5 pt-8 pb-12 sm:px-8 lg:hidden"
+          data-lenis-prevent
+        >
           <ul className="mx-auto flex max-w-7xl flex-col">
             {[["home", "/"] as const, ...NAV_LINKS].map(([key, href]) => {
               const active = href === "/" ? pathname === "/" : isActive(pathname, href);
@@ -148,6 +165,6 @@ export default function Nav() {
           </ul>
         </div>
       )}
-    </header>
+    </>
   );
 }
